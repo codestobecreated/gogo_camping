@@ -1,0 +1,16 @@
+@config "../../tailwind/site.config.js";
+
+/* Page styles (from the original page) */
+
+    body { font-family: 'DM Sans', sans-serif; color: #23402F; background: #EDE6D6; }
+    .fn-display { font-family: 'Chelsea Market', 'DM Sans', sans-serif; }
+    .fn-hand { font-family: 'Caveat', cursive; }
+    .fn-label { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .fn-input { width: 100%; background: transparent; border: 0; border-bottom: 1.5px solid #b9b19b; padding: 10px 2px; font-size: 15px; outline: none; }
+    .fn-input:focus { border-color: #23402F; }
+    .fn-paper { background: #F6F2E8; background-image: repeating-linear-gradient(transparent 0 33px, #e3dccb 33px 34px); }
+
+/* Tailwind comes after the page styles, as it did with the Tailwind CDN */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

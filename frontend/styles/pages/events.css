@@ -1,0 +1,9 @@
+@config "../../tailwind/site.config.js";
+
+/* Page styles (from the original page) */
+body { font-family: 'DM Sans', sans-serif; } .font-serif { font-family: 'Fraunces', Georgia, serif; }
+
+/* Tailwind comes after the page styles, as it did with the Tailwind CDN */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

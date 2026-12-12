@@ -1,0 +1,30 @@
+@config "../../tailwind/site.config.js";
+
+/* Page styles (from the original page) */
+
+    :root { --fn-ink: #23402F; --fn-cream: #EDE6D6; --fn-paper: #F6F2E8; --fn-sage: #A8B691; --fn-forest: #253D2F; --fn-rust: #8A5242; --fn-body: #4f554c; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--fn-ink); background: var(--fn-cream); }
+    .fn-display { font-family: 'Chelsea Market', 'DM Sans', sans-serif; font-weight: 400; }
+    .fn-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .02em; }
+    .fn-hand { font-family: 'Caveat', cursive; }
+    .fn-label { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .fn-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 14px; color: var(--fn-ink); }
+    .fn-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .fn-tag { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; background: #FBF8F0; padding: 6px 10px; box-shadow: 0 2px 6px rgba(0,0,0,.12); color: #2a2f28; }
+    .fn-polaroid { background: #FBF8F0; padding: 10px 10px 34px; box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
+    .fn-tape { position: absolute; height: 22px; background: rgba(214, 205, 182, .75); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .fn-chip { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding: 8px 14px; border-radius: 999px; background: #EFE9DA; color: #2f3a2f; transition: background .2s, color .2s; }
+    .fn-chip:hover { background: #E4DCC7; }
+    .fn-chip.is-on { background: var(--fn-ink); color: #F6F2E8; padding: 10px 16px; }
+    .fn-note { transition: opacity .25s; }
+    .fn-note.is-hidden { display: none; }
+    .fn-card-img { overflow: hidden; }
+    .fn-card-img img { transition: transform .6s ease; }
+    .fn-note:hover .fn-card-img img, .fn-place:hover .fn-card-img img { transform: scale(1.04); }
+    .fn-check { width: 20px; height: 20px; border: 1.5px solid #5d6359; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff8; }
+    .fn-check.is-on { background: #7a7f73; border-color: #6a6f63; color: #fff; }
+
+/* Tailwind comes after the page styles, as it did with the Tailwind CDN */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

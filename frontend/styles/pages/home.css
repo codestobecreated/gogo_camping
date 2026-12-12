@@ -1,0 +1,186 @@
+@config "../../tailwind/home.config.js";
+
+/* Page styles (from the original page) */
+
+    /* Custom Styling & Aesthetics */
+    body {
+      background-color: #F1EBDD;
+      color: #222521;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .font-caveat {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-dmsans {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* Subtle Paper Grain Effect */
+    .paper-texture {
+      background-color: #F1EBDD;
+      background-image: radial-gradient(rgba(23, 61, 43, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Green Canvas Texture */
+    .green-canvas {
+      background-color: #173D2B;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Soft Card Shadow */
+    .camp-card {
+      background-color: #FBF9F4;
+      border: 1px solid rgba(23, 61, 43, 0.1);
+      box-shadow: 0 10px 30px -5px rgba(23, 61, 43, 0.05);
+    }
+
+    /* Custom Selection */
+    ::selection {
+      background-color: #85831A;
+      color: #F8F4EA;
+    }
+
+    /* Stargazing twinkling stars animation */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+    .star-twinkle {
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    .star-twinkle-delay-1 { animation-delay: 0.9s; }
+    .star-twinkle-delay-2 { animation-delay: 1.8s; }
+    .star-twinkle-delay-3 { animation-delay: 2.5s; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EBDD;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #173D2B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8462D;
+    }
+
+
+    /* Sticky navbar: transparent over the hero, solid once the page scrolls */
+    #siteHeader { transition: background-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease; }
+    #siteNav { transition: padding .3s ease; }
+    #siteHeader.is-scrolled {
+      background-color: rgba(23, 61, 43, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    }
+    #siteHeader.is-scrolled #siteNav { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+    #siteHeader.is-scrolled a[href="book/"] { background-color: #A8462D; }
+
+
+    /* ===== Figma "GOGO Redesign" home page ===== */
+    .gg-hero-bg { filter: url(#paintedPhoto) saturate(0.9); transform: scale(1.04); object-position: center 62%; }
+    .gg-weather { border: 1.5px solid rgba(255,255,255,.85); border-radius: 999px; transform: rotate(-1.5deg); }
+
+    /* Torn paper edge at the bottom of the hero */
+    .gg-torn-bottom { position: absolute; left: -2%; right: -2%; bottom: -8px; height: 22px; background: var(--torn-color); filter: url(#tornEdge); z-index: 5; }
+
+    /* Torn paper cards: the background sits on a pseudo element so the text stays crisp */
+    .gg-torn-card { position: relative; }
+    .gg-torn-card::before { content: ""; position: absolute; inset: -2px; background: rgba(255,255,255,.55); filter: url(#tornEdgeRim) drop-shadow(0 8px 18px rgba(0,0,0,.12)); }
+    .gg-torn-card::after { content: ""; position: absolute; inset: 0; background: var(--card-bg); filter: url(#tornEdge); box-shadow: inset 0 0 40px rgba(120,105,70,.12); }
+    /* "When the sun goes down" card: frosted glass with rounded corners. The night sky above the
+       card shows through blurred, then the glass settles into cream where the section changes. */
+    .gg-frost-card { position: relative; isolation: isolate; border-radius: 32px; }
+    .gg-frost-card::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit;
+      -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
+      /* the card starts 150px up in the night sky: stars show through at the top, and the tint
+         is nearly solid around 150px so the sky/cream edge behind the glass melts away */
+      background: linear-gradient(to bottom,
+        rgba(24,26,36,.22) 0, rgba(30,31,40,.34) 60px, rgba(70,68,70,.62) 105px,
+        rgba(150,144,132,.94) 140px, rgba(206,199,184,.96) 162px, rgba(236,230,216,.93) 200px,
+        rgba(241,235,221,.88) 260px, rgba(242,237,224,.90) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.55),          /* light catching the top edge */
+        inset 0 0 0 1px rgba(255,255,255,.22),        /* thin glass rim */
+        inset 0 -24px 48px -24px rgba(255,255,255,.45),
+        0 40px 70px -34px rgba(40,32,18,.32),          /* soft lift off the page */
+        0 12px 28px -14px rgba(0,0,0,.22); }
+    /* frost: fine grain plus a soft sheen across the top */
+    .gg-frost-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+      background:
+        radial-gradient(120% 55% at 50% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 62%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .35; mix-blend-mode: soft-light; }
+    @media (max-width: 640px) { .gg-frost-card { border-radius: 24px; } }
+
+    /* "What happens when you GOGO?" card: frosted glass over the cream/green background (Figma) */
+    .gg-glass-card::before { display: none; }
+    .gg-glass-card::after { background: rgba(244,239,226,.06); -webkit-backdrop-filter: blur(28px) saturate(1.05); backdrop-filter: blur(28px) saturate(1.05); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4), inset 0 0 50px rgba(110,95,60,.10); filter: url(#tornEdge) drop-shadow(0 8px 18px rgba(0,0,0,.12)); }
+    /* Fog where the cream meets the green, centred on the split line (set by placeGlassSplit) */
+    .gg-glass-fog { position: absolute; left: 0; right: 0; top: calc(var(--gg-split-card, 600px) - 115px); height: 230px; pointer-events: none; z-index: 1; /* behind the card content, so the photos stay clear */
+      background: linear-gradient(to bottom, rgba(240,234,220,0) 0%, rgba(240,234,220,.42) 45%, rgba(205,212,182,.22) 62%, rgba(120,140,95,0) 100%); filter: blur(8px); }
+
+    .gg-pill { display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 44px 0 20px; border: 1px solid #CFC8B6; border-radius: 999px; background: #F4EFE2; font-size: 15px; font-weight: 700; text-transform: uppercase; color: #1d211c; }
+    .gg-pill svg { width: 19px; height: 19px; stroke-width: 2.2; color: #1d211c; }
+
+    .gg-book-box { position: relative; display: flex; align-items: center; gap: 14px; min-height: 82px; padding: 0 18px; border: 1px solid #D4CBB6; border-radius: 10px; background: #FCFAF4; cursor: pointer; transition: border-color .2s; }
+    .gg-book-box:hover { border-color: #1B3D2A; }
+    .gg-book-label { display: block; font-size: 8.5px; font-weight: 700; text-transform: uppercase; color: #55594f; letter-spacing: .02em; }
+    .gg-book-value { display: block; font-size: 14px; font-weight: 700; color: #151815; margin: 3px 0 4px; }
+    .gg-book-sub { display: block; font-size: 10px; color: #6b6d64; }
+    .gg-date-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    /* Photo collage: drawn at the Figma size (1440 wide) and scaled down on smaller screens */
+    /* Photo collage carousel: one 1640px tile of photos, repeated three times, slides right to left.
+       Moving exactly one tile width per loop makes the restart seamless. */
+    .gg-collage-wrap { position: relative; height: 500px; overflow: hidden; }
+    .gg-collage { position: absolute; top: 0; left: 0; height: 560px; transform-origin: top left; }
+    .gg-collage-track { display: flex; width: max-content; animation: gg-collage-scroll 70s linear infinite; will-change: transform; }
+    .gg-collage-tile { position: relative; flex: none; width: 1640px; height: 560px; }
+    .gg-collage img { position: absolute; object-fit: cover; border-radius: 9px; }
+    @keyframes gg-collage-scroll { from { transform: translateX(-89px); } to { transform: translateX(-1729px); } }
+    .gg-collage-wrap:hover .gg-collage-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .gg-collage-track { animation: none; transform: translateX(-89px); } }
+    @media (max-width: 1100px) { .gg-collage-wrap { height: 420px; } .gg-collage { transform: scale(.75); } }
+    @media (max-width: 760px)  { .gg-collage-wrap { height: 280px; } .gg-collage { transform: scale(.5); } }
+    @media (max-width: 480px)  { .gg-collage-wrap { height: 215px; } .gg-collage { transform: scale(.38); } }
+
+    .gg-note h3 { display: flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: #F2EEE4; margin-bottom: 18px; }
+    .gg-note h3 svg { width: 20px; height: 20px; color: #C9643F; }
+    .gg-note p { font-size: 14.5px; line-height: 22px; color: #B8BCB2; }
+    .gg-note p + p { margin-top: 10px; }
+
+    .gg-season { padding: 4px 22px; border-left: 1px solid rgba(255,255,255,.18); }
+    .gg-season b { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; color: #F2EEE4; }
+    .gg-season b i { display: block; width: 22px; height: 3px; border-radius: 2px; }
+    .gg-season span { display: block; font-size: 12px; color: #B8BCB2; margin-top: 8px; }
+    @media (max-width: 767px) { .gg-season { padding: 10px 16px; } }
+    /* ===== Blogs section ===== */
+    .gg-blogs { position: relative; overflow-x: clip; overflow-y: visible; }
+    .gg-blog-card { transition: transform .35s ease; }
+    .gg-blog-tilt-l { transform: rotate(-1.2deg); }
+    .gg-blog-tilt-r { transform: rotate(1deg); }
+    .gg-blog-card:hover { transform: rotate(0deg) translateY(-6px); }
+    .gg-blog-card:hover img { transform: scale(1.06); }
+    .gg-tape { position: absolute; top: -14px; left: 50%; width: 92px; height: 26px; z-index: 2;
+      transform: translateX(-50%) rotate(-3deg); background: rgba(228, 218, 58, .55);
+      box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+    @media (max-width: 767px) { .gg-blog-tilt-l, .gg-blog-tilt-r { transform: none; } }
+
+/* Tailwind comes after the page styles, as it did with the Tailwind CDN */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
