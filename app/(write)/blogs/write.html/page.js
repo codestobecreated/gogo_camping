@@ -1,4 +1,5 @@
 import LegacyPage from "@/components/LegacyPage";
+import SiteNav from "@/components/SiteNav";
 import "@/styles/pages/blogs-write.css";
 
 export const metadata = {
@@ -7,5 +8,10 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <LegacyPage file="blogs-write.html" />;
+  return (
+    <>
+      <SiteNav variant="solid" current="blogs" />
+      <LegacyPage file="blogs-write.html" />
+    </>
+  );
 }

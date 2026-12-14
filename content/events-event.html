@@ -4,15 +4,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
 
-  <header class="bg-[#1B3D2A] text-[#F8F4EA]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="../" class="text-2xl font-black tracking-tight">GOGO<span class="font-medium">Camping</span></a>
-      <nav class="flex items-center gap-4 text-sm font-semibold">
-        <a href="../rental/" class="hidden sm:inline hover:text-white/80">Camping</a>
-        <a href="./" class="text-amber-300 flex items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> All events</a>
-      </nav>
-    </div>
-  </header>
+    <!-- Navbar: the shared home page navbar (components/SiteNav.js) is rendered above this page -->
 
   <!-- Not found -->
   <main id="notFound" class="hidden flex-1 max-w-xl mx-auto px-4 py-16 text-center">
@@ -62,15 +54,15 @@
       <aside class="lg:col-span-2 lg:sticky lg:top-6">
         <div class="bg-white rounded-3xl p-5 border border-black/5 shadow-sm space-y-4">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[#A8462D]">Add to your camping booking</p>
-            <h2 class="font-serif text-2xl font-bold mt-1">Join this event</h2>
-            <p class="text-sm text-[#55594f] mt-1">Online booking for this event is coming soon.</p>
+            <p id="sideKicker" class="text-xs font-bold uppercase tracking-wider text-[#A8462D]">Add to your camping booking</p>
+            <h2 id="sideTitle" class="font-serif text-2xl font-bold mt-1">Join this event</h2>
+            <p id="sideText" class="text-sm text-[#55594f] mt-1">Online booking for this event is coming soon.</p>
           </div>
           <div class="flex items-center gap-2 text-sm font-semibold text-[#1B3D2A]"><i data-lucide="calendar" class="w-4 h-4"></i><span id="sideDates"></span></div>
           <button type="button" id="pickBtn" class="w-full py-3 rounded-xl border-2 font-bold flex items-center justify-center gap-2"></button>
           <button type="button" id="nextBtn" class="w-full bg-[#1B3D2A] hover:bg-[#214a33] text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">Next <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
           <p id="pickedNote" class="text-xs text-[#55594f] text-center"></p>
-          <a href="./" class="block text-center text-sm font-bold underline text-[#1B3D2A]">Choose more events</a>
+          <a href="./" class="block text-center text-sm font-bold underline text-[#1B3D2A]">See all events</a>
         </div>
       </aside>
     </div>
@@ -79,13 +71,13 @@
   <footer class="text-center text-xs text-[#55594f] py-6">© 2026 GOGOCamping · Jawadhu Hills</footer>
 
 
-  <!-- Coming soon popup (event booking is not open yet) -->
+  <!-- Coming soon popup (for events whose booking opens later) -->
   <div id="comingSoon" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
       <span class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto"><i data-lucide="hourglass" class="w-7 h-7"></i></span>
       <p class="mt-3 text-xs font-bold uppercase tracking-wider text-[#A8462D]">Coming soon</p>
       <h3 class="font-serif text-2xl font-bold mt-1" id="comingSoonTitle">Event booking is coming soon</h3>
-      <p class="text-sm text-[#55594f] mt-2">Online booking for events &amp; activities opens soon. Meanwhile you can book a regular camping stay.</p>
+      <p class="text-sm text-[#55594f] mt-2">Online booking for this event opens soon. Meanwhile you can book a regular camping stay.</p>
       <div class="mt-5 flex flex-col gap-2">
         <a href="../rental/" class="bg-[#1B3D2A] hover:bg-[#214a33] text-white font-bold py-3 rounded-xl">Book regular camping</a>
         <button type="button" id="comingSoonClose" class="py-3 rounded-xl border border-gray-300 font-bold text-gray-700 hover:bg-gray-50">OK</button>
@@ -93,7 +85,7 @@
     </div>
   </div>
 
-  <script src="events-data.js?v=3"></script>
+  <script src="events-data.js?v=4"></script>
   <script>
   (function () {
     var E = window.GogoEvents;
@@ -120,22 +112,31 @@
     $("evWhatsApp").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi GOGOCamping, I'd like a group booking for " + ev.name + " (" + E.dateRange(ev) + ").");
 
     $("sideDates").textContent = E.dateRange(ev);
+    var TYPE = E.booking(ev);
+    var SIDE = {
+      book: ["Book this event", "Join this event", "Your spot is added to a camping booking for these dates."],
+      soon: ["Add to your camping booking", "Join this event", "Online booking for this event is coming soon."],
+      free: ["Free event", "No booking needed", "Open to everyone camping with us on these dates – just book a regular stay and enjoy it."]
+    }[TYPE];
+    $("sideKicker").textContent = SIDE[0]; $("sideTitle").textContent = SIDE[1]; $("sideText").textContent = SIDE[2];
     function render() {
       var left = E.seatsLeft(ev);
-      var on = E.getPicked().some(function (x) { return x.id === ev.id; });
       var past = !E.isUpcoming(ev);
-      $("evSeatsPill").textContent = past ? "Event over" : left ? left + " of " + ev.seats + " spots left" : "Full";
+      $("evSeatsPill").textContent = past ? "Event over" : TYPE === "free" ? "Free event" : TYPE === "soon" ? "Booking coming soon" : left ? left + " of " + ev.seats + " spots left" : "Full";
       var pick = $("pickBtn");
-      pick.disabled = false;
-      pick.className = "w-full py-3 rounded-xl border-2 font-bold flex items-center justify-center gap-2 " + (on ? "bg-emerald-50 border-[#1B3D2A] text-[#1B3D2A]" : "border-[#1B3D2A]/30 text-[#1B3D2A] hover:border-[#1B3D2A]") + (pick.disabled ? " opacity-40 cursor-not-allowed" : "");
-      pick.innerHTML = '<i data-lucide="hourglass" class="w-5 h-5"></i> Booking coming soon';
-      var all = E.getPicked();
+      pick.disabled = past || (TYPE === "book" && !left);
+      var filled = "w-full py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 bg-[#1B3D2A] hover:bg-[#214a33] text-white";
+      var outline = "w-full py-3 rounded-xl border-2 font-bold flex items-center justify-center gap-2 border-[#1B3D2A]/30 text-[#1B3D2A] hover:border-[#1B3D2A]";
+      if (TYPE === "book") { pick.className = filled; pick.innerHTML = left ? 'Book Now <i data-lucide="arrow-right" class="w-5 h-5"></i>' : "Fully booked"; }
+      else if (TYPE === "free") { pick.className = filled; pick.innerHTML = '<i data-lucide="tent" class="w-5 h-5"></i> Book a camping stay'; }
+      else { pick.className = outline; pick.innerHTML = '<i data-lucide="hourglass" class="w-5 h-5"></i> Coming Soon'; }
+      if (pick.disabled) pick.className += " opacity-40 cursor-not-allowed";
       $("nextBtn").classList.add("hidden");
-      $("pickedNote").textContent = all.length ? "Selected: " + all.map(function (x) { return x.name; }).join(", ") : "";
+      $("pickedNote").textContent = "";
       window.lucide && lucide.createIcons();
     }
 
-    // Event / activity booking is not open yet – clicking shows "Coming soon"
+    // Coming Soon events show a popup
     function comingSoon(name) {
       document.getElementById("comingSoonTitle").textContent = (name ? name + " – " : "") + "coming soon";
       document.getElementById("comingSoon").classList.remove("hidden");
@@ -143,7 +144,11 @@
     }
     document.getElementById("comingSoonClose").addEventListener("click", function () { document.getElementById("comingSoon").classList.add("hidden"); });
     document.getElementById("comingSoon").addEventListener("click", function (e) { if (e.target.id === "comingSoon") e.target.classList.add("hidden"); });
-    $("pickBtn").onclick = function () { comingSoon(ev.name); };
+    $("pickBtn").onclick = function () {
+      if (TYPE === "book") { if (!E.seatsLeft(ev)) return; E.setPicked([ev.id]); location.href = "../rental/?from=events"; }
+      else if (TYPE === "free") location.href = "../rental/";
+      else comingSoon(ev.name);
+    };
     $("nextBtn").onclick = function () { comingSoon(ev.name); };
     E.onChange(render);
     render();

@@ -140,7 +140,11 @@ function renderPricingUI() {
   }
   const maxDiscount = priceQuote(cfg.tiers[cfg.tiers.length - 1].min).discountPct;
   const badge = document.getElementById("pricingBadge");
-  if (badge) badge.textContent = `+ ${cfg.gstPct}% GST${maxDiscount > 0 ? ` · Group discounts up to ${maxDiscount}%` : ""}`;
+  // GST is already shown under the price at the top, so the badge only shows the group discount
+  if (badge) {
+    badge.textContent = maxDiscount > 0 ? `Group discounts up to ${maxDiscount}%` : "";
+    badge.parentElement.classList.toggle("hidden", !(maxDiscount > 0));
+  }
 }
 
 // Add-on Quantity Helper Functions
@@ -248,6 +252,7 @@ function updateAddonCardsUI() {
 
 // Update Total Price
 function updatePrice() {
+  syncFoodToCampers();
   const addonsSum = getAddonsTotalSum();
   const camperSubtotal = priceQuote(camperCount).subtotal;
   const grandTotal = camperSubtotal + addonsSum;
@@ -808,6 +813,7 @@ function setTripDate(iso) {
   if (text) text.textContent = iso ? formatTripDate(iso) : "Not selected";
   renderBookingCalendar();
   if (typeof renderOtherCampers === "function") renderOtherCampers(iso);
+  renderKidsStatus(); // children's ages are counted on the check-in date
 }
 function calMessage(msg) {
   const el = document.getElementById("calMessage");
@@ -943,34 +949,106 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// ===== Food preference (Veg / Non-Veg, included in the package price) =====
-let selectedFood = null;
-const foodCards = document.querySelectorAll(".food-card");
-function setFood(food) {
-  selectedFood = food;
-  foodCards.forEach((card) => {
-    const on = card.getAttribute("data-food") === food;
-    card.classList.toggle("border-2", on);
-    card.classList.toggle("border-[#164e3f]", on);
-    card.classList.toggle("bg-emerald-50/50", on);
-    card.classList.toggle("border-gray-200", !on);
-    card.classList.toggle("bg-white", !on);
-    const r = card.querySelector(".food-radio");
-    if (r) {
-      r.innerHTML = on ? "✓" : "";
-      r.className = on
-        ? "food-radio w-4 h-4 rounded-full bg-[#164e3f] flex items-center justify-center text-white text-[10px] shrink-0"
-        : "food-radio w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-white text-[10px] shrink-0";
+// ===== Food preference: number of Veg and Non-Veg meals (included in the package price) =====
+// A group can mix Veg and Non-Veg. The two counts must add up to the number of campers.
+// "var" because updatePrice() (which keeps these in step with the camper count) can run before this line.
+var vegMeals = 0, nonVegMeals = 0, foodCampers = null;
+function foodTotal() { return vegMeals + nonVegMeals; }
+function foodComplete() { return camperCount > 0 && foodTotal() === camperCount; }
+// Stored on the booking as food: "Veg" | "Non-Veg" | "Mixed" (with vegCount / nonVegCount)
+function foodType() {
+  if (!foodComplete()) return null;
+  return nonVegMeals === 0 ? "Veg" : vegMeals === 0 ? "Non-Veg" : "Mixed";
+}
+function mealSplitText(veg, nonVeg) {
+  const parts = [];
+  if (veg) parts.push(veg + " Veg");
+  if (nonVeg) parts.push(nonVeg + " Non-Veg");
+  return parts.join(" · ");
+}
+function foodLabel() { return foodTotal() ? mealSplitText(vegMeals, nonVegMeals) : "Not selected"; }
+// Text for a saved booking (older bookings only have food: "Veg" / "Non-Veg")
+function bookingFoodText(b) {
+  if (b && (b.vegCount || b.nonVegCount)) return mealSplitText(b.vegCount || 0, b.nonVegCount || 0);
+  return (b && b.food) || "-";
+}
+function renderFood() {
+  if (typeof vegMeals !== "number") return;
+  const total = foodTotal(), left = camperCount - total, full = total >= camperCount;
+  const counts = { veg: vegMeals, nonveg: nonVegMeals };
+  ["veg", "nonveg"].forEach((key) => {
+    const el = document.getElementById(key + "MealCount");
+    if (el) el.textContent = counts[key];
+    const dec = document.querySelector('[data-food-dec="' + key + '"]');
+    if (dec) dec.disabled = counts[key] <= 0;
+    const inc = document.querySelector('[data-food-inc="' + key + '"]');
+    if (inc) inc.disabled = full;
+    const card = document.querySelector('[data-food-card="' + key + '"]');
+    if (card) {
+      const on = counts[key] > 0;
+      card.classList.toggle("border-[#164e3f]", on);
+      card.classList.toggle("bg-emerald-50/50", on);
+      card.classList.toggle("border-gray-200", !on);
+      card.classList.toggle("bg-white", !on);
     }
   });
+  document.querySelectorAll(".food-all-btn").forEach((btn) => {
+    const key = btn.getAttribute("data-food-all");
+    const on = foodComplete() && counts[key] === camperCount;
+    btn.classList.toggle("bg-[#164e3f]", on);
+    btn.classList.toggle("text-white", on);
+    btn.classList.toggle("border-[#164e3f]", on);
+    btn.classList.toggle("bg-white", !on);
+    btn.classList.toggle("text-gray-700", !on);
+  });
+  const status = document.getElementById("foodStatus");
+  if (status) {
+    if (foodComplete()) {
+      status.textContent = "✓ All " + camperCount + " camper" + (camperCount > 1 ? "s" : "") + " covered";
+      status.className = "ml-auto text-[11px] font-bold text-emerald-700";
+    } else {
+      status.textContent = total + " of " + camperCount + " meals chosen · " + left + " left";
+      status.className = "ml-auto text-[11px] font-bold text-amber-700";
+    }
+  }
   const hint = document.getElementById("foodHint");
-  if (hint && food) hint.classList.add("hidden");
-  const label = food || "Not selected";
-  ["payModalFood", "cartFoodDisplay"].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = label; });
+  if (hint && foodComplete()) hint.classList.add("hidden");
+  ["payModalFood", "cartFoodDisplay"].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = foodLabel(); });
   const footer = document.getElementById("cartFoodFooter");
-  if (footer) footer.textContent = food || "—";
+  if (footer) footer.textContent = foodTotal() ? foodLabel() : "—";
 }
-foodCards.forEach((card) => card.addEventListener("click", () => setFood(card.getAttribute("data-food"))));
+function setMeals(veg, nonVeg) {
+  vegMeals = Math.max(0, veg);
+  nonVegMeals = Math.max(0, nonVeg);
+  // never more meals than campers
+  while (foodTotal() > camperCount) { if (nonVegMeals > 0) nonVegMeals--; else vegMeals--; }
+  renderFood();
+}
+// Keep the meals in step when the number of campers changes (called from updatePrice)
+function syncFoodToCampers() {
+  if (typeof vegMeals !== "number") return;
+  if (foodCampers === null || camperCount === foodCampers) { foodCampers = camperCount; renderFood(); return; }
+  const wasComplete = foodCampers > 0 && foodTotal() === foodCampers;
+  const diff = camperCount - foodCampers;
+  // more campers: if every camper had a meal, give the new ones the group's main choice
+  if (diff > 0 && wasComplete) { if (nonVegMeals > vegMeals) nonVegMeals += diff; else vegMeals += diff; }
+  // fewer campers: take meals away from the bigger group first
+  while (foodTotal() > camperCount) { if (vegMeals >= nonVegMeals && vegMeals > 0) vegMeals--; else nonVegMeals--; }
+  foodCampers = camperCount;
+  renderFood();
+}
+document.querySelectorAll("[data-food-inc]").forEach((btn) => btn.addEventListener("click", () => {
+  if (foodTotal() >= camperCount) return;
+  if (btn.getAttribute("data-food-inc") === "veg") setMeals(vegMeals + 1, nonVegMeals); else setMeals(vegMeals, nonVegMeals + 1);
+}));
+document.querySelectorAll("[data-food-dec]").forEach((btn) => btn.addEventListener("click", () => {
+  if (btn.getAttribute("data-food-dec") === "veg") setMeals(vegMeals - 1, nonVegMeals); else setMeals(vegMeals, nonVegMeals - 1);
+}));
+document.querySelectorAll("[data-food-all]").forEach((btn) => btn.addEventListener("click", () => {
+  if (btn.getAttribute("data-food-all") === "veg") setMeals(camperCount, 0); else setMeals(0, camperCount);
+}));
+foodCampers = camperCount;
+renderFood();
 // ===== Children under 4: free, not part of the headcount price =====
 let kidsUnder4 = 0;
 const KIDS_MAX = 10;
@@ -979,17 +1057,96 @@ function setKids(n) {
   ["kidsCount", "payModalKids", "cartKidsDisplay"].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = kidsUnder4; });
   const dec = document.getElementById("kidsDecBtn");
   if (dec) dec.disabled = kidsUnder4 <= 0;
+  while (kidsDob.length < kidsUnder4) kidsDob.push("");
+  kidsDob.length = kidsUnder4;
+  renderKidsAges();
+}
+
+// ===== Children's age check: one date of birth per child, under 4 on the check-in date =====
+// "var" because setTripDate() refreshes the status and can run before this line.
+var kidsDob = [];
+function todayIso() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function kidsCheckInIso() { return selectedTripDate() || todayIso(); }
+// full years between a date of birth and a day (both YYYY-MM-DD)
+function ageOn(dobIso, dayIso) {
+  const [by, bm, bd] = dobIso.split("-").map(Number), [ty, tm, td] = dayIso.split("-").map(Number);
+  let age = ty - by;
+  if (tm < bm || (tm === bm && td < bd)) age--;
+  return age;
+}
+// null when fine, else the problem for that child
+function kidProblem(i) {
+  const dob = kidsDob[i];
+  if (!dob) return "Add the date of birth of child " + (i + 1) + ".";
+  if (dob > todayIso()) return "Child " + (i + 1) + "'s date of birth is in the future.";
+  const age = ageOn(dob, kidsCheckInIso());
+  if (age >= 4) return "Child " + (i + 1) + " is " + age + " on the check-in date – only children under 4 are free. Please book them as a camper.";
+  return null;
+}
+function kidsProblems() {
+  const out = [];
+  for (let i = 0; i < kidsUnder4; i++) { const pr = kidProblem(i); if (pr) out.push(pr); }
+  return out;
+}
+function renderKidsStatus() {
+  if (!Array.isArray(kidsDob)) return;
+  const onText = selectedTripDate() ? "on check-in" : "today";
+  for (let i = 0; i < kidsUnder4; i++) {
+    const el = document.querySelector('[data-kid-status="' + i + '"]');
+    if (!el) continue;
+    const dob = kidsDob[i];
+    if (!dob) { el.textContent = "Add date of birth"; el.className = "mt-1 block text-[11px] font-bold text-gray-500"; continue; }
+    const pr = kidProblem(i);
+    if (pr) { el.textContent = dob > todayIso() ? "Date is in the future" : ageOn(dob, kidsCheckInIso()) + " yrs " + onText + " – not free"; el.className = "mt-1 block text-[11px] font-bold text-red-600"; continue; }
+    const age = ageOn(dob, kidsCheckInIso());
+    el.textContent = "✓ " + (age < 1 ? "Under 1 yr" : age + " yr" + (age > 1 ? "s" : "")) + " " + onText + " · free";
+    el.className = "mt-1 block text-[11px] font-bold text-emerald-700";
+  }
+  const hint = document.getElementById("kidsHint");
+  if (hint && !kidsProblems().length) hint.classList.add("hidden");
+}
+function renderKidsAges() {
+  if (!Array.isArray(kidsDob)) return;
+  const box = document.getElementById("kidsAgeBox"), list = document.getElementById("kidsAgeList");
+  if (!box || !list) return;
+  box.classList.toggle("hidden", kidsUnder4 === 0);
+  list.innerHTML = kidsDob.map((dob, i) =>
+    '<label class="block">' +
+      '<span class="text-[11px] font-bold text-gray-700">Child ' + (i + 1) + ' – date of birth</span>' +
+      '<input type="date" data-kid="' + i + '" value="' + dob + '" max="' + todayIso() + '" class="kid-dob mt-1 w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 focus:border-[#164e3f] focus:outline-none">' +
+      '<span data-kid-status="' + i + '" class="mt-1 block text-[11px] font-bold"></span>' +
+    "</label>").join("");
+  list.querySelectorAll(".kid-dob").forEach((input) => input.addEventListener("input", () => {
+    kidsDob[Number(input.getAttribute("data-kid"))] = input.value;
+    renderKidsStatus();
+  }));
+  renderKidsStatus();
+}
+function requireKidsAge() {
+  const problems = kidsProblems();
+  if (!problems.length) return true;
+  const hint = document.getElementById("kidsHint");
+  if (hint) { hint.textContent = problems[0]; hint.classList.remove("hidden"); }
+  document.getElementById("kidsAgeBox")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  showToast("👶 " + problems[0]);
+  return false;
 }
 document.getElementById("kidsDecBtn")?.addEventListener("click", () => setKids(kidsUnder4 - 1));
 document.getElementById("kidsIncBtn")?.addEventListener("click", () => setKids(kidsUnder4 + 1));
 
 function requireFood() {
-  if (selectedFood) return true;
+  if (foodComplete()) return true;
+  const left = camperCount - foodTotal();
   const hint = document.getElementById("foodHint");
   if (hint) hint.classList.remove("hidden");
+  const hintText = document.getElementById("foodHintText");
+  if (hintText) hintText.textContent = "Choose a Veg or Non-Veg meal for every camper – " + left + " of " + camperCount + " still to choose.";
   const sec = document.getElementById("foodSection");
   if (sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
-  showToast("🍽 Please choose Veg or Non-Veg food");
+  showToast("🍽 Meals for " + foodTotal() + " of " + camperCount + " campers chosen – please choose the rest");
   return false;
 }
 
@@ -997,6 +1154,7 @@ bookNowBtn.addEventListener("click", () => {
   if (!requirePolicy()) return;
   if (!requireTripDate()) return;
   if (!requireFood()) return;
+  if (!requireKidsAge()) return;
   if (!currentUser.isLoggedIn) {
     pendingAction = "booking";
     openLoginModal();
@@ -1009,7 +1167,7 @@ bookNowBtn.addEventListener("click", () => {
   // Food choice (+ picked events) in booking modal summary
   modalAddonsContainer.classList.remove("hidden");
   const evNames = pickedNames().join(", ");
-  modalAddonsContainer.innerHTML = `<span class="text-gray-500 block text-xs">Food</span><span class="font-bold text-gray-900">${selectedFood}</span> <span class="text-emerald-700 font-bold">· included</span>` +
+  modalAddonsContainer.innerHTML = `<span class="text-gray-500 block text-xs">Food</span><span class="font-bold text-gray-900">${foodLabel()}</span> <span class="text-emerald-700 font-bold">· included</span>` +
     (evNames ? `<span class="text-gray-500 block text-xs mt-1">Events &amp; activities</span><span class="font-bold text-purple-800">${evNames.replace(/</g, "&lt;")}</span>` : "");
 
   updateBookingModalTotal();
@@ -1399,6 +1557,20 @@ if (payNowBtn) {
         requireTripDate();
         return;
       }
+      // every camper needs a Veg or Non-Veg meal (the counts follow the camper count)
+      if (!foodComplete()) {
+        payNowBtn.disabled = false;
+        if (paymentModal) paymentModal.classList.add("hidden");
+        requireFood();
+        return;
+      }
+      // children must be under 4 on the check-in date to be free
+      if (kidsProblems().length) {
+        payNowBtn.disabled = false;
+        if (paymentModal) paymentModal.classList.add("hidden");
+        requireKidsAge();
+        return;
+      }
       const payQuote = priceQuote(camperCount);
       const camperSubtotal = payQuote.subtotal;
       const totalAddonsSum = getAddonsTotalSum();
@@ -1437,7 +1609,7 @@ if (payNowBtn) {
       if (successPackageName) successPackageName.textContent = selectedPackage.name;
       if (successCamperCount) successCamperCount.textContent = `${camperCount} Person`;
       if (successAddonsText) {
-        successAddonsText.textContent = `${selectedFood || "—"} (included)`;
+        successAddonsText.textContent = `${foodTotal() ? foodLabel() : "—"} (included)`;
       }
       const evPicked = pickedNames();
       const successEvents = document.getElementById("successEvents");
@@ -1470,7 +1642,9 @@ if (payNowBtn) {
           email: leadEmail,
           packageName: selectedPackage.name,
           camperCount: camperCount,
-          food: selectedFood,
+          food: foodType(),
+          vegCount: vegMeals,
+          nonVegCount: nonVegMeals,
           events: pickedEvents().map((ev) => ({ id: ev.id, slug: ev.slug, name: ev.name, startDate: ev.startDate, endDate: ev.endDate })),
           activities: pickedActivities().map((a) => ({ id: a.id, name: a.name })),
           altPhone: lead.alt || "",
@@ -1481,6 +1655,7 @@ if (payNowBtn) {
           idReminderAt: lead.tripDate && otherCamperCount() > 0 ? idReminderTime(lead.tripDate).toISOString() : null,
           idReminderStatus: otherCamperCount() > 0 ? "Scheduled" : "Not needed",
           kidsUnder4: kidsUnder4,
+          kidsDob: kidsDob.slice(0, kidsUnder4),
           addons: addonsFormatted,
           camperSubtotal: camperSubtotal,
           addonsSubtotal: totalAddonsSum,
@@ -1556,7 +1731,8 @@ function ticketLines(bk) {
     ["Check-in date", bk.tripDate ? formatTripDate(bk.tripDate) + " (12:00 noon)" : "-"],
     ["Package", bk.packageName],
     ["Campers", String(bk.camperCount) + (bk.kidsUnder4 ? " + " + bk.kidsUnder4 + " child(ren) under 4 (free)" : "")],
-    ["Food", (bk.food || "-") + " (included)"],
+    ...(Array.isArray(bk.kidsDob) && bk.kidsDob.length ? [["Children's date of birth", bk.kidsDob.map((d) => formatTripDate(d)).join(", ") + " – bring age proof"]] : []),
+    ["Food", bookingFoodText(bk) + " (included)"],
     ["Events & activities", extras.length ? extras.join(", ") : "-"],
     ["Subtotal (excl. GST)", rs(bk.camperSubtotal)],
     ["GST (" + (bk.gstRate || 18) + "%)", rs(bk.gstAmount)],
@@ -2107,7 +2283,7 @@ function renderBookingHistory(filter = 'all') {
     const card = document.createElement("div");
     card.className = "p-4 rounded-2xl border border-gray-200 bg-white shadow-2xs hover:border-[#164e3f]/40 transition space-y-3";
 
-    let addonsText = b.food ? `Food: ${b.food} (included)${b.kidsUnder4 ? ` · ${b.kidsUnder4} child${b.kidsUnder4 > 1 ? "ren" : ""} under 4 (free)` : ""}` : (b.addons && b.addons.length > 0 
+    let addonsText = b.food ? `Food: ${bookingFoodText(b)} (included)${b.kidsUnder4 ? ` · ${b.kidsUnder4} child${b.kidsUnder4 > 1 ? "ren" : ""} under 4 (free)` : ""}` : (b.addons && b.addons.length > 0 
       ? b.addons.map(a => `${a.name} (${a.qty}×)`).join(", ") 
       : "No Extra Gear");
 

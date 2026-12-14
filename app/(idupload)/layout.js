@@ -4,7 +4,7 @@ import RootShell from "@/components/RootShell";
 export default function Layout({ children }) {
   return (
     <RootShell
-      bodyClassName="bg-[#f4f5f8] min-h-screen text-gray-900"
+      bodyClassName="bg-[#F0EADD] min-h-screen text-gray-900"
     >
       {children}
     </RootShell>

@@ -77,17 +77,6 @@
     }
 
 
-    /* Sticky navbar: transparent over the hero, solid once the page scrolls */
-    #siteHeader { transition: background-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease; }
-    #siteNav { transition: padding .3s ease; }
-    #siteHeader.is-scrolled {
-      background-color: rgba(23, 61, 43, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
-    }
-    #siteHeader.is-scrolled #siteNav { padding-top: 0.9rem; padding-bottom: 0.9rem; }
-    #siteHeader.is-scrolled a[href="book/"] { background-color: #A8462D; }
 
 
     /* ===== Figma "GOGO Redesign" home page ===== */

@@ -2,7 +2,9 @@
 
 /* Page styles (from the original page) */
 
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+body { font-family: 'DM Sans', sans-serif; background-color: #F0EADD; }
+/* Same fonts as the rest of the site: Fraunces for page and section headings ([class] lifts it above Tailwind font-bold) */
+h1[class], h2[class], h3[class*="text-lg"], h3[class*="text-xl"], h3[class*="text-2xl"] { font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
 
 /* Tailwind comes after the page styles, as it did with the Tailwind CDN */
 @tailwind base;

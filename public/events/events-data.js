@@ -6,6 +6,13 @@
   var KEY = "gogo_events";
   var BOOKINGS_KEY = "gogo_bookings_db";
   var CATEGORIES = ["Astro", "Biker", "Music", "Workshop", "Other"];
+  // What the event's button does: "free" = awareness only (e.g. a meteor shower – nothing to book),
+  // "soon" = booking opens later, "book" = book it now (added to a camping booking for those dates)
+  var BOOKING = [
+    { key: "free", label: "Free Event" },
+    { key: "soon", label: "Coming Soon" },
+    { key: "book", label: "Book Now" }
+  ];
   var IMAGES = [
     "assests/figma/gal-telescope.jpg", "assests/figma/sky.jpg", "assests/figma/gal-bikers.jpg",
     "assests/figma/act-campfire.jpg", "assests/figma/gal-tent-sunset.jpg", "assests/figma/hero-bg.jpg",
@@ -19,7 +26,7 @@
       tagline: "Watch up to 100 meteors an hour under the darkest skies near Chennai",
       description: "Spend the peak night of the Geminids at our high-altitude campsite. Our astronomy guide sets up telescopes, walks you through the winter constellations and keeps the campfire going till the last meteor.",
       highlights: ["Guided night-sky walk with an astronomer", "Telescope viewing of Jupiter & the Orion Nebula", "Campfire dinner + breakfast included", "Tent stay with sleeping bags"],
-      image: "assests/figma/gal-telescope.jpg", featured: true, status: "Published"
+      image: "assests/figma/gal-telescope.jpg", featured: true, status: "Published", booking: "free"
     },
     {
       id: "ev-bikers-weekend", slug: "jawadhu-bikers-weekend", name: "Jawadhu Bikers' Weekend",
@@ -27,7 +34,7 @@
       tagline: "Ghat roads, a campfire and a ride-out with fellow bikers",
       description: "A weekend for riding clubs and solo riders: an evening ride-in through the Jawadhu ghats, a bikers' campfire night with music, and a sunrise ride to the viewpoint.",
       highlights: ["Secure parking for bikes", "Campfire night with music", "Sunrise ride to the viewpoint", "Dinner + breakfast included"],
-      image: "assests/figma/gal-bikers.jpg", featured: true, status: "Published"
+      image: "assests/figma/gal-bikers.jpg", featured: true, status: "Published", booking: "soon"
     }
   ];
 
@@ -65,6 +72,13 @@
     return all().filter(function (e) { return e.status === "Published" && isUpcoming(e); })
       .sort(function (a, b) { return a.startDate < b.startDate ? -1 : 1; });
   }
+  // the event's button type; events saved before this field existed use the sample's value, else "Coming Soon"
+  function booking(ev) {
+    var k = ev && ev.booking;
+    if (!k && ev) { var s = SAMPLE.find(function (x) { return x.id === ev.id; }); k = s && s.booking; }
+    return BOOKING.some(function (b) { return b.key === k; }) ? k : "soon";
+  }
+  function bookingLabel(ev) { var k = booking(ev); return BOOKING.find(function (b) { return b.key === k; }).label; }
   function featured() { return published().filter(function (e) { return e.featured; }); }
 
   // seats taken = campers in bookings that picked this event (normal camping bookings with events added)
@@ -82,7 +96,7 @@
     var ids = read(PICK_KEY, []);
     var list = all();
     return (Array.isArray(ids) ? ids : []).map(function (id) { return list.find(function (e) { return e.id === id; }); })
-      .filter(function (e) { return e && e.status === "Published" && isUpcoming(e); });
+      .filter(function (e) { return e && e.status === "Published" && isUpcoming(e) && booking(e) === "book"; });
   }
   function setPicked(ids) {
     try { localStorage.setItem(PICK_KEY, JSON.stringify(ids)); } catch (e) {}
@@ -162,7 +176,7 @@
   }
 
   window.GogoEvents = {
-    KEY: KEY, CATEGORIES: CATEGORIES, IMAGES: IMAGES,
+    KEY: KEY, CATEGORIES: CATEGORIES, IMAGES: IMAGES, BOOKING: BOOKING, booking: booking, bookingLabel: bookingLabel,
     all: all, saveAll: saveAll, upsert: upsert, remove: remove, bySlug: bySlug, slugify: slugify,
     published: published, featured: featured, isUpcoming: isUpcoming,
     seatsBooked: seatsBooked, seatsLeft: seatsLeft, getPicked: getPicked, setPicked: setPicked, togglePicked: togglePicked,

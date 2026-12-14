@@ -1,27 +1,19 @@
 <!-- Converted from rental/index.html: the original <head> scripts and links come first, then the <body>. -->
 <script src="../tablet-zoom.js?v=3"></script>
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: DM Sans + Fraunces (same as the rest of the site) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
-  <!-- ================= TOP NAV ACCENT BAR ================= -->
-  <div class="h-1.5 w-full bg-[#27384a]"></div>
-
-  <!-- ================= GOGOCAMPING NAVBAR ================= -->
-  <header class="bg-[#f7f3e8] border-b border-[#eae4d3] sticky top-0 z-40 shadow-xs">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-      
-      <!-- Brand Logo -->
-      <a href="../" class="flex items-center group" title="Go to GOGO Camping home">
-        <span class="text-2xl sm:text-3xl font-black tracking-tight text-[#164e3f] group-hover:opacity-90 transition">
-          GOGOCamping
-        </span>
-      </a>
+  <!-- ================= ACCOUNT BAR =================
+       Cart, login and profile for the booking page. The site navbar above it is the shared
+       home page navbar (components/SiteNav.js). -->
+  <div class="bg-[#F0EADD] border-b border-[#e2d9c5] relative z-40">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-end gap-6">
 
       <!-- Desktop Navigation Menu -->
       <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[15px]">
@@ -139,11 +131,7 @@
 
     <!-- Mobile Drawer Menu -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-[#eae4d3] bg-[#f7f3e8] px-6 py-5 space-y-3 shadow-inner">
-      <a href="../" class="block py-2 text-base text-[#a0907e] font-medium">Home</a>
-      <a href="../#experience" class="block py-2 text-base text-[#164e3f] font-semibold">Activities</a>
-      <a href="#" class="block py-2 text-base text-[#164e3f] font-semibold">Rental</a>
-      <a href="../#about" class="block py-2 text-base text-[#164e3f] font-semibold">About Us</a>
-      <a href="../#gallery" class="block py-2 text-base text-[#164e3f] font-semibold">Gallery</a>
+      <!-- page links are in the site navbar menu above -->
       
       <!-- Mobile Profile Card (shown when logged in) -->
       <div id="mobileUserProfileCard" class="hidden pt-3 border-t border-[#eae4d3] space-y-2">
@@ -183,7 +171,7 @@
         </button>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- ================= MAIN CONTAINER ================= -->
   <main class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow">
@@ -329,122 +317,16 @@
         </div>
 
 
-        <!-- Explore Categories (Desktop: fills the space under the video in the left column) -->
-        <section class="hidden lg:block mt-2 bg-white p-4 rounded-2xl border border-gray-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h2 class="text-base font-bold text-gray-900">Explore Outdoor Categories</h2>
-              <p class="text-xs text-gray-500 mt-0.5">Find camping gear, campfire kits, safety apparel, and outdoor party essentials</p>
-            </div>
-            <a href="#" class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-800 transition">
-              <span>View All</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-      
-          <div class="grid grid-cols-2 gap-3">
-        
-            <!-- Category 1: Camping -->
-            <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-                  <img src="cat_camping.jpg" alt="Camping" class="w-full h-full object-cover group-hover:scale-105 transition">
-                </div>
-                <div class="min-w-0">
-                  <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Camping</h3>
-                  <p class="text-[11px] text-gray-500 truncate">Tents, Sleeping Bags, Gear</p>
-                </div>
-              </div>
-              <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </div>
-            </a>
 
-            <!-- Category 2: Fire -->
-            <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-                  <img src="cat_fire.jpg" alt="Fire" class="w-full h-full object-cover group-hover:scale-105 transition">
-                </div>
-                <div class="min-w-0">
-                  <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Fire</h3>
-                  <p class="text-[11px] text-gray-500 truncate">Stoves, Firewood, Accessories</p>
-                </div>
-              </div>
-              <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </div>
-            </a>
-
-            <!-- Category 3: Party -->
-            <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-                  <img src="cat_party.jpg" alt="Party" class="w-full h-full object-cover group-hover:scale-105 transition">
-                </div>
-                <div class="min-w-0">
-                  <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Party</h3>
-                  <p class="text-[11px] text-gray-500 truncate">Lighting, Games, Decor</p>
-                </div>
-              </div>
-              <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </div>
-            </a>
-
-            <!-- Category 4: Safety Jackets -->
-            <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-                  <img src="cat_safety.jpg" alt="Safety Jackets" class="w-full h-full object-cover group-hover:scale-105 transition">
-                </div>
-                <div class="min-w-0">
-                  <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Safety Jackets</h3>
-                  <p class="text-[11px] text-gray-500 truncate">Reflective, Riding, Industrial</p>
-                </div>
-              </div>
-              <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </div>
-            </a>
-
-            <!-- Category 5: Others -->
-            <a href="#" class="col-span-2 flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-                  <img src="cat_others.jpg" alt="Others" class="w-full h-full object-cover group-hover:scale-105 transition">
-                </div>
-                <div class="min-w-0">
-                  <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Others</h3>
-                  <p class="text-[11px] text-gray-500 truncate">Tools, Accessories, More</p>
-                </div>
-              </div>
-              <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </div>
-            </a>
-
-          </div>
-        </section>
-
-        <!-- Promo banner (desktop: fills the space under categories) -->
-        <a href="../events/event.html?e=astro-night-geminids" id="astroBanner" class="hidden lg:block mt-2 relative rounded-2xl overflow-hidden group min-h-[200px] shadow-xs">
-          <img src="../assests/figma/sky.jpg" alt="Milky Way over the Jawadhu Hills" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          <span class="absolute inset-0 bg-gradient-to-r from-[#0b1a14]/90 via-[#0b1a14]/60 to-transparent"></span>
-          <span class="relative flex flex-col justify-between h-full min-h-[200px] p-5 text-white">
-            <span>
-              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-[#0b1a14] px-2.5 py-1 rounded-full"><i data-lucide="telescope" class="w-3.5 h-3.5"></i> Astro camping</span>
-              <span class="block text-[22px] font-extrabold leading-tight mt-2.5 max-w-[460px]">Some of the darkest skies near Chennai &amp; Bangalore</span>
-              <span class="block text-[13px] text-white/80 mt-1.5 max-w-[460px]">Every stay comes with a night under the stars – telescope, campfire and a guide who knows the constellations.</span>
-            </span>
-            <span class="flex flex-wrap items-center gap-2 mt-4">
-              <span class="text-[11px] font-bold bg-white/15 border border-white/25 px-2.5 py-1 rounded-full">🔭 Telescope session</span>
-              <span class="text-[11px] font-bold bg-white/15 border border-white/25 px-2.5 py-1 rounded-full">🔥 Campfire</span>
-              <span class="text-[11px] font-bold bg-white/15 border border-white/25 px-2.5 py-1 rounded-full">🍽 Meals included</span>
-              <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-bold bg-white text-[#164e3f] px-4 py-2 rounded-xl group-hover:gap-2.5 transition-all">Explore astro night <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-            </span>
+        <!-- Astro camping (desktop, under the video): the photo at its own 3:2 shape so all of it shows,
+             with just the badge and the button. The whole card opens the astro night (the link stretches over it). -->
+        <div id="astroBanner" class="hidden lg:block mt-2 relative aspect-[3/2] rounded-2xl overflow-hidden group bg-[#05080d] shadow-xs">
+          <img src="../assests/rental/milky-way-camp.webp" alt="Milky Way over a lit tent and campfire at the Jawadhu Hills camp" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <span class="relative flex flex-col items-start justify-between h-full p-5">
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-[#0b1a14] px-2.5 py-1 rounded-full shadow-sm"><i data-lucide="telescope" class="w-3.5 h-3.5"></i> Astro camping</span>
+            <a href="../events/event.html?e=astro-night-geminids" class="self-end inline-flex items-center gap-2 text-sm font-bold bg-white text-[#0b1a14] px-4 py-2 rounded-xl shadow-md group-hover:gap-3 transition-all after:absolute after:inset-0 after:content-['']">Explore astro night <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
           </span>
-        </a>
+        </div>
       </div>
 
       <!-- ================= RIGHT COLUMN: PRODUCT INFO & ADD-ONS ================= -->
@@ -552,7 +434,7 @@
               </label>
               <span
                 class="text-[11px] font-black text-[#164e3f] bg-[#f7f3e8] border border-[#164e3f]/30 px-3 py-0.5 rounded-full flex items-center gap-1">
-                <span id="pricingBadge">+ 18% GST · Group discounts</span>
+                <span id="pricingBadge">Group discounts</span>
               </span>
             </div>
             
@@ -761,11 +643,11 @@
               <div class="flex items-center gap-2">
                 <span class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
                 <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-gray-900 leading-tight">Your events &amp; activities</h3>
+                  <h3 class="text-sm sm:text-base font-extrabold text-gray-900 leading-tight">Your events</h3>
                   <p class="text-[11px] text-gray-600">Added to this booking · no extra charge</p>
                 </div>
               </div>
-              <a href="../events/" class="text-xs font-bold text-purple-700 underline shrink-0">+ Add more</a>
+              <a href="../events/" class="text-xs font-bold text-purple-700 underline shrink-0">See events</a>
             </div>
             <div id="pickedEventsList" class="flex flex-wrap gap-2"></div>
           </div>
@@ -816,12 +698,13 @@
 
             <div class="p-4 space-y-4">
               <div>
-                <div class="flex items-baseline justify-between mb-2">
+                <div class="flex items-baseline justify-between gap-2 mb-2">
                   <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-800">Food preference <span class="text-red-600">*</span></span>
-                  <span class="text-[11px] text-gray-500">Choose one for your group</span>
+                  <span class="text-[11px] text-gray-500 text-right">Choose the number of Veg and Non-Veg meals</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                  <button type="button" data-food="Veg" class="food-card p-3 rounded-xl border border-gray-200 bg-white text-left hover:border-[#164e3f]/60 hover:shadow-xs transition select-none flex items-center gap-3 focus:outline-none">
+                <!-- Veg + Non-Veg meals must add up to the number of campers (logic in app.js) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div data-food-card="veg" class="food-counter p-3 rounded-xl border border-gray-200 bg-white flex items-center gap-3 transition">
                     <span class="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center shrink-0">
                       <span class="w-5 h-5 border-2 border-green-600 rounded-[3px] flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-green-600"></span></span>
                     </span>
@@ -829,9 +712,13 @@
                       <span class="block text-sm font-extrabold text-gray-900">Veg</span>
                       <span class="block text-[11px] text-gray-500 truncate">Vegetarian meals</span>
                     </span>
-                    <span class="food-radio w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-white text-[10px] shrink-0"></span>
-                  </button>
-                  <button type="button" data-food="Non-Veg" class="food-card p-3 rounded-xl border border-gray-200 bg-white text-left hover:border-[#164e3f]/60 hover:shadow-xs transition select-none flex items-center gap-3 focus:outline-none">
+                    <div class="flex items-center gap-1 bg-gray-50 rounded-full border border-gray-200 p-1 shrink-0">
+                      <button type="button" data-food-dec="veg" class="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#164e3f] font-black hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed" aria-label="One less Veg meal">−</button>
+                      <span id="vegMealCount" class="w-7 text-center text-sm font-extrabold text-gray-900" aria-live="polite">0</span>
+                      <button type="button" data-food-inc="veg" class="w-7 h-7 rounded-full bg-[#164e3f] text-white flex items-center justify-center font-black hover:bg-[#0f382d] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="One more Veg meal">+</button>
+                    </div>
+                  </div>
+                  <div data-food-card="nonveg" class="food-counter p-3 rounded-xl border border-gray-200 bg-white flex items-center gap-3 transition">
                     <span class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
                       <span class="w-5 h-5 border-2 border-red-700 rounded-[3px] flex items-center justify-center"><span class="w-0 h-0 border-l-[5px] border-r-[5px] border-b-[8px] border-l-transparent border-r-transparent border-b-red-700"></span></span>
                     </span>
@@ -839,10 +726,19 @@
                       <span class="block text-sm font-extrabold text-gray-900">Non-Veg</span>
                       <span class="block text-[11px] text-gray-500 truncate">Non-vegetarian meals</span>
                     </span>
-                    <span class="food-radio w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-white text-[10px] shrink-0"></span>
-                  </button>
+                    <div class="flex items-center gap-1 bg-gray-50 rounded-full border border-gray-200 p-1 shrink-0">
+                      <button type="button" data-food-dec="nonveg" class="w-7 h-7 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#164e3f] font-black hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed" aria-label="One less Non-Veg meal">−</button>
+                      <span id="nonvegMealCount" class="w-7 text-center text-sm font-extrabold text-gray-900" aria-live="polite">0</span>
+                      <button type="button" data-food-inc="nonveg" class="w-7 h-7 rounded-full bg-[#164e3f] text-white flex items-center justify-center font-black hover:bg-[#0f382d] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="One more Non-Veg meal">+</button>
+                    </div>
+                  </div>
                 </div>
-                <p id="foodHint" class="hidden mt-2 text-xs font-bold text-red-600 flex items-center gap-1"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Please choose Veg or Non-Veg to continue.</p>
+                <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                  <button type="button" data-food-all="veg" class="food-all-btn text-[11px] font-bold px-3 py-1 rounded-full border border-gray-200 bg-white text-gray-700 hover:border-[#164e3f]/60 transition">All Veg</button>
+                  <button type="button" data-food-all="nonveg" class="food-all-btn text-[11px] font-bold px-3 py-1 rounded-full border border-gray-200 bg-white text-gray-700 hover:border-[#164e3f]/60 transition">All Non-Veg</button>
+                  <span id="foodStatus" class="ml-auto text-[11px] font-bold text-amber-700"></span>
+                </div>
+                <p id="foodHint" class="hidden mt-2 text-xs font-bold text-red-600 flex items-center gap-1"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> <span id="foodHintText">Choose a Veg or Non-Veg meal for every camper to continue.</span></p>
               </div>
 
               <div class="border-t border-dashed border-gray-200"></div>
@@ -864,6 +760,14 @@
                   <span id="kidsCount" class="w-7 text-center text-sm font-black text-[#164e3f] select-none">0</span>
                   <button type="button" id="kidsIncBtn" class="w-7 h-7 rounded-full bg-[#164e3f] text-white flex items-center justify-center font-black hover:bg-[#0f382d]" aria-label="More children">+</button>
                 </div>
+              </div>
+
+              <!-- One date of birth per child: each must be under 4 on the check-in date (logic in app.js) -->
+              <div id="kidsAgeBox" class="hidden rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+                <p class="text-[11px] font-bold text-amber-900 flex items-center gap-1.5"><i data-lucide="cake" class="w-3.5 h-3.5"></i> Date of birth of each child – they must be under 4 on the check-in date</p>
+                <div id="kidsAgeList" class="mt-2.5 grid gap-2.5 sm:grid-cols-2"></div>
+                <p class="mt-2 text-[10.5px] text-amber-800">Bring age proof (birth certificate or Aadhaar) for each child to the campsite.</p>
+                <p id="kidsHint" class="hidden mt-2 text-xs font-bold text-red-600"></p>
               </div>
             </div>
           </div>
@@ -898,36 +802,6 @@
           <div class="flex items-center justify-center gap-1.5 text-xs text-gray-600 mt-2.5">
             <i data-lucide="shield-check" class="w-4 h-4 text-[#164e3f] shrink-0"></i>
             <span>Official direct booking secured by GOGOCamping</span>
-          </div>
-
-          <!-- Tailor-made packages: no online customisation, contact on WhatsApp -->
-          <div class="mt-5 rounded-2xl bg-gradient-to-br from-[#164e3f] to-[#0d7a57] text-white p-4 sm:p-5 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="min-w-0">
-                <span class="text-[10px] uppercase font-extrabold tracking-wider text-emerald-200">Special groups</span>
-                <h4 class="text-base font-extrabold leading-tight mt-0.5">For tailor-made packages, contact us</h4>
-                <p class="text-xs text-emerald-50/90 mt-1">We plan these personally with you on WhatsApp.</p>
-                <div class="flex flex-wrap gap-1.5 mt-2.5">
-                  <span class="text-[11px] font-bold bg-white/15 border border-white/20 px-2.5 py-0.5 rounded-full">100+ people</span>
-                  <span class="text-[11px] font-bold bg-white/15 border border-white/20 px-2.5 py-0.5 rounded-full">2+ days stay</span>
-                  <span class="text-[11px] font-bold bg-white/15 border border-white/20 px-2.5 py-0.5 rounded-full">25+ bikers</span>
-                </div>
-              </div>
-              <a id="tailorMadeWhatsApp" href="https://wa.me/919876543210?text=Hi%20GOGOCamping%2C%20I%27d%20like%20a%20tailor-made%20package%20for%20my%20group." target="_blank" rel="noopener"
-                 class="inline-flex items-center gap-2 bg-white text-[#128C4A] hover:bg-emerald-50 text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-xs shrink-0">
-                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.32-1.96 1.36-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83s.71-2 .96-2.28c.25-.27.55-.34.73-.34h.52c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.06.11.06.66-.18 1.34z"/></svg> Chat on WhatsApp
-              </a>
-            </div>
-          </div>
-
-          <!-- Coming soon: Pet / Kennel -->
-          <div class="mt-3 px-4 py-3 rounded-2xl border border-dashed border-gray-300 bg-gray-50/60 flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-white border border-gray-200 text-gray-500 flex items-center justify-center shrink-0"><i data-lucide="paw-print" class="w-4.5 h-4.5"></i></span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-sm font-bold text-gray-700">Pet / Kennel stay</span>
-              <span class="block text-[11px] text-gray-500">Bring your dog along – launching soon</span>
-            </span>
-            <span class="text-[10px] font-extrabold uppercase tracking-wide text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full shrink-0">Coming soon</span>
           </div>
 
           <!-- Video Guide Section (Mobile Only: Appears directly after Book Now) -->
@@ -967,108 +841,11 @@
 
     </section>
 
-    <!-- ================= EXPLORE CATEGORIES SECTION ================= -->
-    <section class="mt-8 mb-6 lg:hidden">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-xl font-bold text-gray-900">Explore Outdoor Categories</h2>
-          <p class="text-xs text-gray-500 mt-0.5">Find camping gear, campfire kits, safety apparel, and outdoor party essentials</p>
-        </div>
-        <a href="#" class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-800 transition">
-          <span>View All</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-      
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        
-        <!-- Category 1: Camping -->
-        <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-              <img src="cat_camping.jpg" alt="Camping" class="w-full h-full object-cover group-hover:scale-105 transition">
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Camping</h3>
-              <p class="text-[11px] text-gray-500 truncate">Tents, Sleeping Bags, Gear</p>
-            </div>
-          </div>
-          <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </div>
-        </a>
-
-        <!-- Category 2: Fire -->
-        <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-              <img src="cat_fire.jpg" alt="Fire" class="w-full h-full object-cover group-hover:scale-105 transition">
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Fire</h3>
-              <p class="text-[11px] text-gray-500 truncate">Stoves, Firewood, Accessories</p>
-            </div>
-          </div>
-          <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </div>
-        </a>
-
-        <!-- Category 3: Party -->
-        <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-              <img src="cat_party.jpg" alt="Party" class="w-full h-full object-cover group-hover:scale-105 transition">
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Party</h3>
-              <p class="text-[11px] text-gray-500 truncate">Lighting, Games, Decor</p>
-            </div>
-          </div>
-          <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </div>
-        </a>
-
-        <!-- Category 4: Safety Jackets -->
-        <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-              <img src="cat_safety.jpg" alt="Safety Jackets" class="w-full h-full object-cover group-hover:scale-105 transition">
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Safety Jackets</h3>
-              <p class="text-[11px] text-gray-500 truncate">Reflective, Riding, Industrial</p>
-            </div>
-          </div>
-          <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </div>
-        </a>
-
-        <!-- Category 5: Others -->
-        <a href="#" class="flex items-center justify-between p-3.5 bg-white border border-gray-200/80 rounded-2xl shadow-xs card-hover group">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0">
-              <img src="cat_others.jpg" alt="Others" class="w-full h-full object-cover group-hover:scale-105 transition">
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-gray-900 truncate group-hover:text-brand-700 transition">Others</h3>
-              <p class="text-[11px] text-gray-500 truncate">Tools, Accessories, More</p>
-            </div>
-          </div>
-          <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 group-hover:bg-brand-800 transition">
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </div>
-        </a>
-
-      </div>
-    </section>
 
   </main>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+  <footer class="bg-[#F0EADD] border-t border-[#e2d9c5] py-6 text-center text-xs text-gray-500">
     <div class="max-w-[1380px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>&copy; 2026 GOGOCamping. All rights reserved. India's First Astronomy Camping Site.</div>
       <div class="flex items-center gap-4 text-gray-600">
@@ -1490,12 +1267,6 @@
             </select>
           </div>
 
-          <!-- Cancellation caution -->
-          <div class="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">
-            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
-            <span><b>No refund on cancellation – 100% of the amount is deducted.</b> By paying you agree to the booking policy.</span>
-          </div>
-
           <!-- Final Payment Action Button -->
           <button 
             type="button" 
@@ -1507,9 +1278,11 @@
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
           </button>
 
-          <p class="text-[11px] text-gray-400 text-center">
-            🔒 256-Bit SSL Encrypted &amp; Verified by GOGOCamping Payment Gateway
-          </p>
+          <!-- No refund on cancellation (moved here from the booking policy) -->
+          <div class="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">
+            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span><b>No refund on cancellation – 100% of the amount is deducted.</b> Once a booking is paid it cannot be refunded, whatever the reason for cancelling. This is also printed on your ticket / receipt.</span>
+          </div>
 
         </div>
 
@@ -1735,6 +1508,12 @@
           <span>Proceed to Book &amp; Pay</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
+
+        <!-- No refund on cancellation (moved here from the booking policy) -->
+        <div class="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 mt-3">
+          <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span><b>No refund on cancellation – 100% of the amount is deducted.</b> Once a booking is paid it cannot be refunded, whatever the reason for cancelling. This is also printed on your ticket / receipt.</span>
+        </div>
       </div>
 
     </div>
@@ -2135,12 +1914,6 @@
       </div>
 
       <div id="policyScroll" class="overflow-y-auto px-5 sm:px-6 py-5 space-y-5 text-sm text-gray-700 leading-relaxed">
-        <div class="p-4 rounded-2xl bg-red-50 border-2 border-red-300">
-          <p class="text-xs font-black uppercase tracking-wider text-red-700 flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Cancellation policy</p>
-          <p class="mt-1 font-extrabold text-red-800 text-base">No refund on cancellation – 100% of the amount is deducted.</p>
-          <p class="mt-1 text-red-700 text-xs">Once a booking is paid it cannot be refunded, whatever the reason for cancelling. This is also printed on your ticket / receipt.</p>
-        </div>
-
         <section>
           <h4 class="font-extrabold text-gray-900">1. Payment &amp; tickets</h4>
           <ul class="list-disc pl-5 mt-1 space-y-1">
@@ -2173,7 +1946,7 @@
           <h4 class="font-extrabold text-gray-900">4. Food, children &amp; activities</h4>
           <ul class="list-disc pl-5 mt-1 space-y-1">
             <li>Veg or Non-Veg meals are <b>included</b> in the package price.</li>
-            <li>Children <b>under 4 years stay free</b> and are not counted in the headcount.</li>
+            <li>Children <b>under 4 years stay free</b> and are not counted in the headcount. Enter each child's date of birth when booking and bring <b>age proof</b> (birth certificate or Aadhaar) to the campsite – a child who is 4 or older on the check-in date is charged as a camper.</li>
             <li>Events &amp; activities you pick are added to your booking at no extra charge and depend on weather and safety.</li>
           </ul>
         </section>
@@ -2194,7 +1967,7 @@
         <p id="policyScrollHint" class="text-[11px] font-bold text-amber-700 flex items-center gap-1"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i> Scroll to the end of the policy to continue</p>
         <label id="policyAgreeLabel" class="flex items-start gap-2.5 cursor-not-allowed opacity-50">
           <input type="checkbox" id="policyAgree" disabled class="mt-0.5 w-4 h-4 accent-[#164e3f]">
-          <span class="text-sm font-semibold text-gray-800">I have read the booking policy and agree to it, including <b class="text-red-700">no refund on cancellation (100% deduction)</b>.</span>
+          <span class="text-sm font-semibold text-gray-800">I have read the booking policy and agree to it.</span>
         </label>
         <div class="flex gap-2">
           <a href="../book/" class="px-4 py-3 rounded-xl border border-gray-300 text-sm font-bold text-gray-700 hover:bg-gray-50">Go back</a>
@@ -2206,25 +1979,6 @@
 
   <script src="pricing.js?v=1"></script>
   <script src="calendar.js?v=2"></script>
-  <script src="../events/events-data.js?v=3"></script>
-  <script>
-    // Desktop: stretch the astro banner so the left column ends exactly where the right column ends
-    (function () {
-      var ban = document.getElementById('astroBanner');
-      if (!ban) return;
-      var left = ban.parentElement, right = left.nextElementSibling;
-      while (right && right.nodeType !== 1) right = right.nextElementSibling;
-      function fit() {
-        ban.style.height = '';
-        if (!right || getComputedStyle(ban).display === 'none') return;
-        var diff = right.getBoundingClientRect().bottom - left.getBoundingClientRect().bottom;
-        if (diff > 0) ban.style.height = (ban.getBoundingClientRect().height + diff) + 'px';
-      }
-      window.addEventListener('load', fit);
-      window.addEventListener('resize', fit);
-      if (window.ResizeObserver && right) new ResizeObserver(fit).observe(right);
-      fit();
-    })();
-  </script>
-  <script src="app.js?v=28"></script>
+  <script src="../events/events-data.js?v=4"></script>
+  <script src="app.js?v=31"></script>
   <script src="../scroll-lock.js"></script>

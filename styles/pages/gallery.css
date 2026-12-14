@@ -34,6 +34,12 @@
     .gl-item.is-hidden { display: none; }
     @media (hover: none) { .gl-item .gl-cap { opacity: 1; } }
 
+/* Same fonts and off-white as the rest of the site (the blogs pages keep the field-notes fonts):
+   Fraunces for display headings, DM Sans for the small labels, Caveat stays for handwriting. */
+body { background: #F0EADD; }
+.fn-display { font-family: 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+.fn-mono, .fn-label, .fn-tag, .fn-chip { font-family: 'DM Sans', sans-serif; }
+
 /* Tailwind comes after the page styles, as it did with the Tailwind CDN */
 @tailwind base;
 @tailwind components;

@@ -1,12 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Check, MoonStar, Route } from "lucide-react";
-
-const NAV = [
-  { label: "Home", href: "/" },
-  { label: "Plan your visit", href: "/plan-your-visit/", current: true },
-  { label: "Gallery", href: "/gallery/" },
-  { label: "Field notes", href: "/blogs/" },
-];
+import { Check, MoonStar, Route } from "lucide-react";
 
 const GLANCE = ["Tent + two meals", "Activities + campfire", "Common restroom access"];
 
@@ -30,43 +23,10 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* Navigation */}
-      <header className="relative z-10 flex items-center justify-between px-6 pt-8 lg:px-[72px]">
-        <a href="/" aria-label="GOGOCamping home">
-          <Image
-            src="/assests/plan-your-visit/gogo-logo.png"
-            alt="GOGOCamping"
-            width={140}
-            height={30}
-            className="h-auto w-[112px] brightness-0 invert sm:w-[140px]"
-          />
-        </a>
-        <nav className="flex items-center gap-[34px]" aria-label="Main">
-          <ul className="hidden items-center gap-8 text-[14px] text-white/85 md:flex">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  aria-current={item.current ? "page" : undefined}
-                  className="transition-colors hover:text-white"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="/book/"
-            className="inline-flex h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-[#173D2B] px-4 text-[11px] sm:h-[54px] sm:gap-3 sm:px-[26px] sm:text-[13px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#22533c]"
-          >
-            Reserve your camp
-            <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-          </a>
-        </nav>
-      </header>
+      {/* The site navbar (components/SiteNav.js) sits over this hero, rendered by the page */}
 
       {/* Headline + At a glance card */}
-      <div className="relative z-10 mt-auto flex flex-col gap-10 px-6 pb-[70px] pt-16 lg:pt-0 lg:flex-row lg:items-end lg:justify-between lg:px-[72px]">
+      <div className="relative z-10 mt-auto flex flex-col gap-10 px-6 pb-[70px] pt-28 lg:flex-row lg:items-end lg:justify-between lg:px-[72px]">
         <div className="max-w-[700px] pb-[5px]">
           <p className="flex items-center gap-[10px] text-[11px] font-semibold uppercase tracking-[0.08em] text-white/90">
             <Route className="h-[15px] w-[15px] text-[#E2593A]" strokeWidth={2} aria-hidden="true" />

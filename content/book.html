@@ -3,12 +3,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Fraunces:opsz,wght@9..144,500..800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <header class="bg-[#1B3D2A] text-[#F8F4EA]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../" class="text-2xl font-black tracking-tight">GOGO<span class="font-medium">Camping</span></a>
-      <a href="../" class="text-sm font-semibold flex items-center gap-1 hover:text-white/80"><i data-lucide="arrow-left" class="w-4 h-4"></i> Home</a>
-    </div>
-  </header>
+    <!-- Navbar: the shared home page navbar (components/SiteNav.js) is rendered above this page -->
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
     <p class="text-center font-semibold text-[#A8462D] text-sm uppercase tracking-wider">Start your booking</p>
@@ -50,7 +45,7 @@
   </main>
 
   <script src="../rental/pricing.js?v=1"></script>
-  <script src="../events/events-data.js?v=2"></script>
+  <script src="../events/events-data.js?v=4"></script>
   <script>
     (function () {
       if (window.GogoPricing) document.getElementById("campRate").textContent = "₹" + window.GogoPricing.get().tiers[0].rate.toLocaleString("en-IN");

@@ -1,4 +1,5 @@
 import LegacyPage from "@/components/LegacyPage";
+import SiteNav from "@/components/SiteNav";
 import "@/styles/pages/rental-id-upload.css";
 
 export const metadata = {
@@ -8,5 +9,10 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <LegacyPage file="rental-id-upload.html" />;
+  return (
+    <>
+      <SiteNav variant="solid" />
+      <LegacyPage file="rental-id-upload.html" />
+    </>
+  );
 }

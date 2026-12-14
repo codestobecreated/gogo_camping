@@ -1,0 +1,168 @@
+/* Site navbar – the home page navbar, shared by every public page (components/SiteNav.js).
+   Plain CSS on purpose: each page group compiles Tailwind with its own config, so the navbar
+   must not depend on any of them to look the same everywhere. */
+
+.gg-sitenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  font-family: var(--font-dm-sans, "DM Sans"), "DM Sans", system-ui, sans-serif;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+/* pages without a photo hero: the navbar sits in the page flow and is always solid */
+.gg-sitenav--solid {
+  position: sticky;
+}
+.gg-sitenav.is-scrolled,
+.gg-sitenav--solid {
+  background-color: rgba(23, 61, 43, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.gg-sitenav__bar {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: padding 0.3s ease;
+}
+.gg-sitenav.is-scrolled .gg-sitenav__bar,
+.gg-sitenav--solid .gg-sitenav__bar {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.gg-sitenav__logo {
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.gg-sitenav__logo:hover { opacity: 0.9; }
+.gg-sitenav__logo b { font-weight: 900; }
+.gg-sitenav__logo span { font-weight: 400; }
+
+.gg-sitenav__right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.gg-sitenav__links {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+.gg-sitenav__links a {
+  color: #e7e5e4;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.gg-sitenav__links a:hover,
+.gg-sitenav__links a[aria-current="page"] { color: #fff; }
+
+.gg-sitenav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #173d2b;
+  color: #f8f4ea;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gg-sitenav__cta:hover { background-color: #22533c; transform: scale(1.05); }
+.gg-sitenav__cta:active { transform: scale(0.95); }
+.gg-sitenav.is-scrolled .gg-sitenav__cta,
+.gg-sitenav--solid .gg-sitenav__cta { background-color: #a8462d; }
+.gg-sitenav__cta svg { width: 0.875rem; height: 0.875rem; }
+
+/* Phones: ☰ button opens the page links (the links row is hidden below 768px) */
+.gg-sitenav__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+.gg-sitenav__menu-btn svg { width: 1.25rem; height: 1.25rem; }
+.gg-sitenav__menu {
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 1.5rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.gg-sitenav__menu[hidden] { display: none; }
+.gg-sitenav__menu a {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e7e5e4;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.gg-sitenav__menu a:nth-last-child(2) { border-bottom: 0; }
+/* Reserve button inside the phone menu (the bar's button is hidden on phones) */
+.gg-sitenav__menu .gg-sitenav__cta--menu {
+  justify-content: center;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #a8462d;
+  color: #f8f4ea;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.gg-sitenav__menu .gg-sitenav__cta--menu:hover { background-color: #bd5338; transform: none; }
+@media (max-width: 767px) {
+  .gg-sitenav__right > .gg-sitenav__cta { display: none; }
+}
+.gg-sitenav__menu a[aria-current="page"] { color: #fff; font-weight: 700; }
+
+/* small phones: a little less side padding */
+@media (max-width: 479px) {
+  .gg-sitenav__bar { padding-left: 1rem; padding-right: 1rem; }
+  .gg-sitenav__right { gap: 0.5rem; }
+  .gg-sitenav__menu { padding-left: 1rem; padding-right: 1rem; }
+}
+@media (min-width: 768px) {
+  .gg-sitenav__menu-btn,
+  .gg-sitenav__menu { display: none !important; }
+}
+@media (min-width: 640px) {
+  .gg-sitenav__bar { padding-left: 2rem; padding-right: 2rem; }
+  .gg-sitenav__right { gap: 2.5rem; }
+  .gg-sitenav__links { font-size: 0.875rem; line-height: 1.25rem; }
+}
+@media (min-width: 768px) {
+  .gg-sitenav__links { display: flex; }
+}
+@media (min-width: 1024px) {
+  .gg-sitenav__bar { padding-left: 3rem; padding-right: 3rem; }
+}

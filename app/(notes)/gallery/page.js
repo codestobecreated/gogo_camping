@@ -1,4 +1,5 @@
 import LegacyPage from "@/components/LegacyPage";
+import SiteNav from "@/components/SiteNav";
 import "@/styles/pages/gallery.css";
 
 export const metadata = {
@@ -7,5 +8,10 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <LegacyPage file="gallery.html" />;
+  return (
+    <>
+      <SiteNav variant="solid" current="gallery" />
+      <LegacyPage file="gallery.html" />
+    </>
+  );
 }

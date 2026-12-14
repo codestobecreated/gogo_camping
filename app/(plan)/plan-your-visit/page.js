@@ -1,3 +1,4 @@
+import SiteNav from "@/components/SiteNav";
 import Hero from "@/components/plan-your-visit/Hero";
 import StayOptions from "@/components/plan-your-visit/StayOptions";
 import FinalLeg from "@/components/plan-your-visit/FinalLeg";
@@ -17,6 +18,7 @@ export const metadata = {
 export default function PlanYourVisitPage() {
   return (
     <>
+      <SiteNav variant="overlay" current="plan" />
       <main>
         <Hero />
         <StayOptions />

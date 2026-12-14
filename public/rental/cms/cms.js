@@ -1,3 +1,22 @@
+// Veg / Non-Veg meals of a booking. New bookings store vegCount + nonVegCount (a group can mix);
+// older bookings only have food: "Veg" | "Non-Veg", meaning the whole group had that.
+function mealCounts(b) {
+  if (b.vegCount || b.nonVegCount) return { veg: b.vegCount || 0, nonVeg: b.nonVegCount || 0 };
+  const n = b.camperCount || 1;
+  if (b.food === "Veg") return { veg: n, nonVeg: 0 };
+  if (b.food === "Non-Veg") return { veg: 0, nonVeg: n };
+  return { veg: 0, nonVeg: 0 };
+}
+function mealText(b) {
+  const m = mealCounts(b);
+  return [m.veg ? m.veg + " Veg" : "", m.nonVeg ? m.nonVeg + " Non-Veg" : ""].filter(Boolean).join(" · ") || b.food || "";
+}
+function mealBadges(b) {
+  const m = mealCounts(b);
+  return (m.veg ? `<span class='inline-block mr-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-green-100 text-green-800'>${m.veg} Veg</span>` : "") +
+    (m.nonVeg ? `<span class='inline-block mr-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-red-100 text-red-800'>${m.nonVeg} Non-Veg</span>` : "");
+}
+
 // GOGOCamping Admin CMS & Analytics Dashboard Engine
 
 // Initial Mock Bookings Dataset (saved to localStorage if empty)
@@ -393,7 +412,7 @@ function renderBookingsTable() {
     tr.className = "hover:bg-slate-50/80 transition duration-150 text-xs border-b border-gray-100";
 
     const kidsBadge = b.kidsUnder4 ? `<span class='inline-block mr-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800'>+${b.kidsUnder4} kid${b.kidsUnder4 > 1 ? "s" : ""} &lt;4</span>` : "";
-    const addonsText = kidsBadge + `${b.food ? `<span class='inline-block mr-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold ${b.food === 'Veg' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}'>${b.food}</span>` : ''}` + (Array.isArray(b.addons) && b.addons.length > 0
+    const addonsText = kidsBadge + `${mealBadges(b)}` + (Array.isArray(b.addons) && b.addons.length > 0
       ? b.addons.map(a => `${a.name} (${a.qty}×)`).join(", ")
       : (b.food ? "" : "<span class='text-gray-400'>None</span>"));
 
@@ -552,8 +571,9 @@ function renderCharts() {
     const food = { "Veg": 0, "Non-Veg": 0, "Not recorded": 0 };
     bookingsData.forEach(b => {
       if (b.status === "Cancelled") return;
-      const key = b.food === "Veg" || b.food === "Non-Veg" ? b.food : "Not recorded";
-      food[key] += b.camperCount || 1;
+      const m = mealCounts(b);
+      if (m.veg + m.nonVeg === 0) food["Not recorded"] += b.camperCount || 1;
+      else { food["Veg"] += m.veg; food["Non-Veg"] += m.nonVeg; }
     });
     addonsChartInstance = new Chart(ctxAddons, {
       type: "doughnut",
@@ -700,8 +720,8 @@ function renderInsights() {
 
   // ---- Guest insights (food + children under 4) ----
   const totalRevenue = active.reduce((s, b) => s + (b.grandTotal || 0), 0);
-  const campersOf = (f) => active.filter(b => b.food === f).reduce((s, b) => s + (b.camperCount || 1), 0);
-  const veg = campersOf("Veg"), nonVeg = campersOf("Non-Veg");
+  const veg = active.reduce((s, b) => s + mealCounts(b).veg, 0);
+  const nonVeg = active.reduce((s, b) => s + mealCounts(b).nonVeg, 0);
   const recorded = veg + nonVeg;
   const kids = active.reduce((s, b) => s + (b.kidsUnder4 || 0), 0);
   const withKids = active.filter(b => (b.kidsUnder4 || 0) > 0).length;
@@ -925,8 +945,8 @@ window.viewBookingDetails = function(index) {
           <span class="font-extrabold text-[#164e3f]">${formatINR(b.camperSubtotal || b.camperCount * 2399)}</span>
         </div>
         ${b.gstAmount ? `<div class="flex justify-between text-xs py-1 border-b border-gray-100"><span class="font-bold text-gray-800">GST (${b.gstRate}%)</span><span class="font-extrabold text-gray-900">${formatINR(b.gstAmount)}</span></div>` : ''}
-        ${b.food ? `<div class="flex justify-between text-xs py-1 border-b border-gray-100"><span class="font-bold text-gray-800">Food: ${b.food}</span><span class="font-extrabold text-emerald-700">Included</span></div>` : ''}
-        ${b.kidsUnder4 ? `<div class="flex justify-between text-xs py-1 border-b border-gray-100"><span class="font-bold text-gray-800">Children under 4: ${b.kidsUnder4}</span><span class="font-extrabold text-emerald-700">Free</span></div>` : ''}
+        ${b.food ? `<div class="flex justify-between text-xs py-1 border-b border-gray-100"><span class="font-bold text-gray-800">Food: ${mealText(b)}</span><span class="font-extrabold text-emerald-700">Included</span></div>` : ''}
+        ${b.kidsUnder4 ? `<div class="flex justify-between text-xs py-1 border-b border-gray-100"><span class="font-bold text-gray-800">Children under 4: ${b.kidsUnder4}${Array.isArray(b.kidsDob) && b.kidsDob.length ? ` (born ${b.kidsDob.map(d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })).join(", ")} · check age proof)` : ""}</span><span class="font-extrabold text-emerald-700">Free</span></div>` : ''}
         ${Array.isArray(b.events) && b.events.length ? b.events.map(ev => `<div class="flex justify-between text-xs py-1 border-b border-gray-100"><span class="font-bold text-purple-800">Event: ${ev.name}</span><span class="font-extrabold text-emerald-700">Included</span></div>`).join("") : ''}
         ${Array.isArray(b.activities) && b.activities.length ? `<div class="flex justify-between gap-3 text-xs py-1 border-b border-gray-100"><span class="font-bold text-amber-800">Activities: ${b.activities.map(a => a.name).join(", ")}</span><span class="font-extrabold text-emerald-700 shrink-0">Included</span></div>` : ''}
         <div>${(b.food && !(b.addons || []).length) ? '' : addonsListHTML}</div>

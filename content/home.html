@@ -8,32 +8,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
 
-  <!-- ================= TOP BAR & NAVBAR ================= -->
-  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50">
-    <nav id="siteNav" class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-6 flex items-center justify-between">
-      <!-- Logo: GOGOCamping -->
-      <a href="#" class="text-white font-sans text-2xl font-bold tracking-tight hover:opacity-90 transition-opacity">
-        <span class="font-black">GOGO</span><span class="font-normal">Camping</span>
-      </a>
-
-      <!-- Navigation Links & Action Button -->
-      <div class="flex items-center gap-6 sm:gap-10">
-        <div class="hidden md:flex items-center gap-8 text-xs sm:text-sm font-medium text-stone-200">
-          <a href="#about" class="hover:text-white transition-colors">Home</a>
-          <a href="/plan-your-visit/" class="hover:text-white transition-colors">Plan your visit</a>
-          <a href="gallery/" class="hover:text-white transition-colors">Gallery</a>
-          <a href="#fieldguide" class="hover:text-white transition-colors">Field notes</a>
-          <a href="blogs/" class="hover:text-white transition-colors">Blogs</a>
-        </div>
-
-        <!-- Reserve CTA Button -->
-        <a href="book/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gogo-btnGreen hover:bg-gogo-btnGreenHover text-gogo-btnCream text-xs font-bold uppercase tracking-wider shadow-lg border border-white/10 hover:scale-105 active:scale-95 transition-all">
-          <span>RESERVE YOUR CAMP</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-    </nav>
-  </header>
+  <!-- Navbar: the shared home page navbar (components/SiteNav.js) is rendered above this page -->
 
   <!-- SVG filters used for the torn-paper edges and the painted hero (Figma "GOGO Redesign") -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -836,14 +811,6 @@
     // Run price calculation on init
     calculatePrice();
 
-    // Sticky navbar background on scroll
-    const siteHeader = document.getElementById('siteHeader');
-    function updateHeaderOnScroll() {
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 40);
-    }
-    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
-    updateHeaderOnScroll();
-
     // "What happens when you GOGO?": put the cream/green split across the photo row (Figma),
     // so the glass card always shows the colour change, on every screen size
     function placeGlassSplit() {
@@ -864,7 +831,7 @@
     placeGlassSplit();
   </script>
   <script src="rental/pricing.js?v=1"></script>
-  <script src="events/events-data.js?v=2"></script>
+  <script src="events/events-data.js?v=4"></script>
   <script>
     // "Discover astro-camping" link to the Astro event
     (function () {

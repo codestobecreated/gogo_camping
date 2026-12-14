@@ -7,21 +7,7 @@
 
 
   <!-- ================= NAV (Figma: cream bar) ================= -->
-  <header class="max-w-[1440px] mx-auto px-6 lg:px-[72px] h-[124px] flex items-center justify-between gap-6">
-    <a href="../" class="shrink-0"><img src="../assests/fieldnotes/gogo-logo.png" alt="GOGOCamping" class="h-[31px] w-auto"></a>
-    <div class="flex items-center gap-8">
-    <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-[#1d2a1f]">
-      <a href="../#about" class="hover:text-[var(--fn-ink)]">Home</a>
-      <a href="/plan-your-visit/" class="hover:text-[var(--fn-ink)]">Plan your visit</a>
-      <a href="../gallery/" class="hover:text-[var(--fn-ink)]">Gallery</a>
-      <a href="../#fieldguide" class="hover:text-[var(--fn-ink)]">Field notes</a>
-      <a href="./" class="text-[var(--fn-ink)] font-semibold underline underline-offset-[6px] decoration-2" aria-current="page">Blogs</a>
-    </nav>
-    <a href="../book/" class="inline-flex items-center gap-4 h-[54px] px-6 rounded-full bg-[var(--fn-forest)] hover:bg-[#1c3024] text-white text-[13px] sm:text-[14px] font-bold uppercase tracking-wide shrink-0">
-      <span>Reserve your camp</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-    </a>
-    </div>
-  </header>
+    <!-- Navbar: the shared home page navbar (components/SiteNav.js) is rendered above this page -->
 
   <main>
     <!-- ================= TITLE ================= -->
@@ -51,7 +37,7 @@
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-[590px_1fr] gap-10 lg:gap-11 mt-4 lg:items-stretch">
         <!-- on desktop the photo is as tall as the text beside it -->
-        <figure class="flex flex-col relative">
+        <figure class="flex flex-col relative lg:mb-8">
           <div class="relative lg:flex-1 lg:min-h-[380px]">
             <img src="../assests/fieldnotes/hills-dawn.jpg" alt="Misty hills from camp before sunrise" class="w-full h-[360px] sm:h-[480px] lg:absolute lg:inset-0 lg:h-full object-cover">
             <span class="fn-tag absolute top-6 left-6 -rotate-2">JAWADHU / 05:42 AM</span>
@@ -61,7 +47,7 @@
               <span class="fn-hand absolute left-3 bottom-1.5 text-[18px] text-[#3f453c]">still waking up</span>
             </div>
           </div>
-          <figcaption class="flex justify-between gap-4 mt-5 lg:absolute lg:top-full lg:inset-x-0 fn-mono text-[11px] uppercase text-[#6c7268]">
+          <figcaption class="flex justify-between gap-4 mt-12 lg:absolute lg:top-full lg:inset-x-0 fn-mono text-[11px] uppercase text-[#6c7268]">
             <span>Fig. 01 — The view from camp, before the first chai</span>
             <span class="hidden sm:inline">From the GOGO camera roll</span>
           </figcaption>
