@@ -1050,21 +1050,29 @@ document.querySelectorAll("[data-food-all]").forEach((btn) => btn.addEventListen
 foodCampers = camperCount;
 renderFood();
 // ===== Children under 4: free, not part of the headcount price =====
+// One row per child on the page; each child's date of birth and menu are filled in one popup.
+// "var" for what setTripDate() can reach before this block runs.
+var kidsDob = [];   // YYYY-MM-DD per child
+var kidsMenus = []; // per child: null until saved, else { morning: [...], afternoon: [...], evening: [...] }
 let kidsUnder4 = 0;
 const KIDS_MAX = 10;
-function setKids(n) {
-  kidsUnder4 = Math.max(0, Math.min(KIDS_MAX, n));
-  ["kidsCount", "payModalKids", "cartKidsDisplay"].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = kidsUnder4; });
-  const dec = document.getElementById("kidsDecBtn");
-  if (dec) dec.disabled = kidsUnder4 <= 0;
-  while (kidsDob.length < kidsUnder4) kidsDob.push("");
-  kidsDob.length = kidsUnder4;
-  renderKidsAges();
-}
+var KIDS_MENU = [
+  { key: "morning", label: "Morning", sub: "Breakfast · 8 – 9:30 AM", icon: "sunrise", items: [
+    ["Idli", "veg"], ["Plain dosa", "veg"], ["Ven pongal", "veg"], ["Bread & jam", "veg"],
+    ["Banana", "veg"], ["Warm milk", "veg"], ["Boiled egg", "nonveg"]
+  ] },
+  { key: "afternoon", label: "Afternoon", sub: "Lunch · 12:30 – 2 PM", icon: "sun", items: [
+    ["Curd rice", "veg"], ["Paruppu saadham (dal rice)", "veg"], ["Mild veg pulao", "veg"], ["Soft chapati", "veg"],
+    ["Mashed vegetables", "veg"], ["Egg fried rice (mild)", "nonveg"], ["Chicken soup", "nonveg"]
+  ] },
+  { key: "evening", label: "Evening", sub: "Snacks & dinner · 5 – 8 PM", icon: "moon", items: [
+    ["Warm milk", "veg"], ["Biscuits", "veg"], ["Fruit bowl", "veg"], ["Sundal", "veg"],
+    ["Idiyappam", "veg"], ["Rice & dal", "veg"], ["Egg omelette (mild)", "nonveg"], ["Mild chicken curry & rice", "nonveg"]
+  ] }
+];
+var KIDS_MENU_SKIP = "We'll bring our own food";
+const kmEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// ===== Children's age check: one date of birth per child, under 4 on the check-in date =====
-// "var" because setTripDate() refreshes the status and can run before this line.
-var kidsDob = [];
 function todayIso() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1077,13 +1085,22 @@ function ageOn(dobIso, dayIso) {
   if (tm < bm || (tm === bm && td < bd)) age--;
   return age;
 }
-// null when fine, else the problem for that child
-function kidProblem(i) {
-  const dob = kidsDob[i];
-  if (!dob) return "Add the date of birth of child " + (i + 1) + ".";
-  if (dob > todayIso()) return "Child " + (i + 1) + "'s date of birth is in the future.";
+function fmtDob(iso) { return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); }
+function ageText(age) { return age < 1 ? "Under 1 yr" : age + " yr" + (age > 1 ? "s" : ""); }
+// null when the date is fine, else the problem
+function dobProblem(dob, n) {
+  if (!dob) return "Add the date of birth of child " + n + ".";
+  if (dob > todayIso()) return "Child " + n + "'s date of birth is in the future.";
   const age = ageOn(dob, kidsCheckInIso());
-  if (age >= 4) return "Child " + (i + 1) + " is " + age + " on the check-in date – only children under 4 are free. Please book them as a camper.";
+  if (age >= 4) return "Child " + n + " is " + age + " on the check-in date – only children under 4 are free. Please book them as a camper.";
+  return null;
+}
+function menuMissing(menu) { return KIDS_MENU.filter((m) => !(menu && (menu[m.key] || []).length)); }
+// null when the child is complete, else what is missing
+function kidProblem(i) {
+  const pr = dobProblem(kidsDob[i], i + 1);
+  if (pr) return pr;
+  if (!kidsMenus[i]) return "Choose the kids menu for child " + (i + 1) + ".";
   return null;
 }
 function kidsProblems() {
@@ -1091,51 +1108,215 @@ function kidsProblems() {
   for (let i = 0; i < kidsUnder4; i++) { const pr = kidProblem(i); if (pr) out.push(pr); }
   return out;
 }
-function renderKidsStatus() {
-  if (!Array.isArray(kidsDob)) return;
+function kidsMenuText(menu) {
+  if (!menu) return "";
+  return KIDS_MENU.map((m) => m.label + ": " + ((menu[m.key] || []).join(", ") || "-")).join(" · ");
+}
+function menuShort(menu) {
+  return KIDS_MENU.map((m) => {
+    const l = menu[m.key] || [];
+    return m.label + " " + (l[0] === KIDS_MENU_SKIP ? "own food" : l.length);
+  }).join(" · ");
+}
+
+function setKids(n) {
+  kidsUnder4 = Math.max(0, Math.min(KIDS_MAX, n));
+  ["kidsCount", "payModalKids", "cartKidsDisplay"].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = kidsUnder4; });
+  const dec = document.getElementById("kidsDecBtn");
+  if (dec) dec.disabled = kidsUnder4 <= 0;
+  while (kidsDob.length < kidsUnder4) { kidsDob.push(""); kidsMenus.push(null); }
+  kidsDob.length = kidsUnder4; kidsMenus.length = kidsUnder4;
+  renderKidsAges();
+}
+
+// ---- the chips on the page: one per child, click to open that child ----
+function renderKidsAges() {
+  if (!Array.isArray(kidsMenus)) return;
+  const box = document.getElementById("kidsAgeBox"), list = document.getElementById("kidsAgeList");
+  if (!box || !list) return;
+  box.classList.toggle("hidden", kidsUnder4 === 0);
   const onText = selectedTripDate() ? "on check-in" : "today";
-  for (let i = 0; i < kidsUnder4; i++) {
-    const el = document.querySelector('[data-kid-status="' + i + '"]');
-    if (!el) continue;
-    const dob = kidsDob[i];
-    if (!dob) { el.textContent = "Add date of birth"; el.className = "mt-1 block text-[11px] font-bold text-gray-500"; continue; }
-    const pr = kidProblem(i);
-    if (pr) { el.textContent = dob > todayIso() ? "Date is in the future" : ageOn(dob, kidsCheckInIso()) + " yrs " + onText + " – not free"; el.className = "mt-1 block text-[11px] font-bold text-red-600"; continue; }
-    const age = ageOn(dob, kidsCheckInIso());
-    el.textContent = "✓ " + (age < 1 ? "Under 1 yr" : age + " yr" + (age > 1 ? "s" : "")) + " " + onText + " · free";
-    el.className = "mt-1 block text-[11px] font-bold text-emerald-700";
+  let ready = 0;
+  list.innerHTML = kidsDob.map((dob, i) => {
+    const pr = dobProblem(dob, i + 1), menu = kidsMenus[i], done = !pr && !!menu;
+    if (done) ready++;
+    // details on hover / for screen readers
+    const tip = "Child " + (i + 1) + ": " +
+      (!dob ? "date of birth needed" : pr ? "not under 4 " + onText : "born " + fmtDob(dob) + " (" + ageText(ageOn(dob, kidsCheckInIso())) + " " + onText + ")") +
+      " · " + (menu ? menuShort(menu) : "kids menu not chosen");
+    return '<button type="button" data-kid-edit="' + i + '" title="' + kmEsc(tip) + '" aria-label="' + kmEsc(tip) + '" class="inline-flex items-center gap-1.5 rounded-full border pl-1 pr-3 py-1 text-xs font-extrabold transition ' +
+      (done ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100" : "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100") + '">' +
+      '<span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ' + (done ? "bg-emerald-600 text-white" : "bg-amber-400 text-amber-950") + '">' + (done ? "✓" : "!") + "</span>" +
+      "Child " + (i + 1) + "</button>";
+  }).join("");
+  const sum = document.getElementById("kidsSummary");
+  if (sum) {
+    const left = kidsUnder4 - ready;
+    sum.textContent = left ? ready + " of " + kidsUnder4 + " children ready · " + left + " need" + (left > 1 ? "" : "s") + " date of birth & menu – tap a child" : "✓ All " + kidsUnder4 + " child" + (kidsUnder4 > 1 ? "ren" : "") + " ready – tap a child to edit";
+    sum.className = "text-[11px] font-bold " + (left ? "text-amber-800" : "text-emerald-700");
   }
   const hint = document.getElementById("kidsHint");
   if (hint && !kidsProblems().length) hint.classList.add("hidden");
 }
-function renderKidsAges() {
-  if (!Array.isArray(kidsDob)) return;
-  const box = document.getElementById("kidsAgeBox"), list = document.getElementById("kidsAgeList");
-  if (!box || !list) return;
-  box.classList.toggle("hidden", kidsUnder4 === 0);
-  list.innerHTML = kidsDob.map((dob, i) =>
-    '<label class="block">' +
-      '<span class="text-[11px] font-bold text-gray-700">Child ' + (i + 1) + ' – date of birth</span>' +
-      '<input type="date" data-kid="' + i + '" value="' + dob + '" max="' + todayIso() + '" class="kid-dob mt-1 w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 focus:border-[#164e3f] focus:outline-none">' +
-      '<span data-kid-status="' + i + '" class="mt-1 block text-[11px] font-bold"></span>' +
-    "</label>").join("");
-  list.querySelectorAll(".kid-dob").forEach((input) => input.addEventListener("input", () => {
-    kidsDob[Number(input.getAttribute("data-kid"))] = input.value;
-    renderKidsStatus();
-  }));
-  renderKidsStatus();
+// ages depend on the check-in date (called from setTripDate)
+function renderKidsStatus() {
+  if (!Array.isArray(kidsMenus)) return;
+  renderKidsAges();
+  if (kidDraft) renderKidModal();
 }
-function requireKidsAge() {
-  const problems = kidsProblems();
-  if (!problems.length) return true;
+document.getElementById("kidsAgeList")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-kid-edit]");
+  if (b) openKid(Number(b.getAttribute("data-kid-edit")));
+});
+
+// ---- the child popup: date of birth + menu ----
+let kidDraft = null; // { i, dob, menu }
+function renderKidModal() {
+  const d = kidDraft, n = d.i + 1;
+  document.getElementById("kidsMenuTitle").textContent = d.isNew ? "Add child " + n : "Child " + n + (kidsUnder4 > 1 ? " of " + kidsUnder4 : "");
+  const inp = document.getElementById("kidDobInput");
+  inp.max = todayIso();
+  if (inp.value !== d.dob) inp.value = d.dob;
+  const st = document.getElementById("kidDobStatus"), pr = d.dob ? dobProblem(d.dob, n) : null;
+  const onText = selectedTripDate() ? "on check-in" : "today";
+  if (!d.dob) { st.textContent = "Must be under 4 on the check-in date"; st.className = "text-xs font-bold text-gray-500"; }
+  else if (pr) { st.textContent = d.dob > todayIso() ? "Date is in the future" : ageOn(d.dob, kidsCheckInIso()) + " yrs " + onText + " – not free, book as a camper"; st.className = "text-xs font-bold text-red-600"; }
+  else { st.textContent = "✓ " + ageText(ageOn(d.dob, kidsCheckInIso())) + " " + onText + " · free"; st.className = "text-xs font-bold text-emerald-700"; }
+
+  document.getElementById("kidsMenuBody").innerHTML = KIDS_MENU.map((m) => {
+    const picked = d.menu[m.key] || [];
+    const skip = picked[0] === KIDS_MENU_SKIP;
+    const err = d.showErrors && !picked.length;
+    return '<section data-meal-section="' + m.key + '" class="rounded-2xl border ' + (picked.length ? "border-emerald-200 bg-emerald-50/40" : err ? "border-red-400 bg-red-50/50 ring-2 ring-red-100" : "border-gray-200") + ' p-3.5">' +
+      '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+        '<span class="flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center"><i data-lucide="' + m.icon + '" class="w-4 h-4"></i></span>' +
+        '<span><span class="block text-sm font-extrabold text-gray-900">' + m.label + '</span><span class="block text-[11px] text-gray-500">' + m.sub + "</span></span></span>" +
+        '<span class="text-[11px] font-bold ' + (picked.length ? "text-emerald-700" : err ? "text-red-600" : "text-gray-500") + '">' + (skip ? "Own food" : picked.length ? "✓ " + picked.length + " chosen" : (err ? "⚠ " : "") + "Tick at least one, or own food") + "</span>" +
+      "</div>" +
+      '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">' +
+        m.items.map(([name, type]) => {
+          const on = picked.indexOf(name) >= 0;
+          return '<label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl border cursor-pointer ' + (on ? "border-[#164e3f] bg-white" : "border-gray-200 bg-white hover:border-gray-300") + (skip ? " opacity-40" : "") + '">' +
+            '<input type="checkbox" class="km-item w-4 h-4 accent-[#164e3f]" data-meal="' + m.key + '" value="' + kmEsc(name) + '"' + (on ? " checked" : "") + (skip ? " disabled" : "") + ">" +
+            '<span class="w-3.5 h-3.5 border-2 rounded-sm flex items-center justify-center shrink-0 ' + (type === "veg" ? "border-green-600" : "border-red-700") + '"><span class="w-1.5 h-1.5 rounded-full ' + (type === "veg" ? "bg-green-600" : "bg-red-700") + '"></span></span>' +
+            '<span class="text-sm font-semibold text-gray-800">' + kmEsc(name) + "</span></label>";
+        }).join("") +
+      "</div>" +
+      '<label class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-gray-600 cursor-pointer"><input type="checkbox" class="km-skip w-4 h-4 accent-[#164e3f]" data-meal="' + m.key + '"' + (skip ? " checked" : "") + "> " + KIDS_MENU_SKIP + "</label>" +
+    "</section>";
+  }).join("");
+
+  // date of birth box: red when errors are shown
+  const dobErr = d.showErrors && (!d.dob || pr);
+  document.getElementById("kidDobSection").className = "rounded-2xl border p-3.5 " + (dobErr ? "border-red-400 bg-red-50/50 ring-2 ring-red-100" : d.dob && !pr ? "border-emerald-200 bg-emerald-50/40" : "border-gray-200");
+  inp.classList.toggle("border-red-500", !!dobErr);
+  if (dobErr && !d.dob) { st.textContent = "⚠ Please add the date of birth"; st.className = "text-xs font-bold text-red-600"; }
+
+  const missing = kidMissing(d);
+  renderKidStatus(d.showErrors);
+  const save = document.getElementById("kidsMenuSubmitBtn");
+  save.setAttribute("aria-disabled", missing.length ? "true" : "false");
+  save.title = missing.length ? "Please fill: " + missing.join(", ") : "";
+  save.classList.toggle("opacity-60", missing.length > 0);
+  save.textContent = d.isNew ? "Add child " + n : "Save child " + n;
+  if (window.lucide) lucide.createIcons();
+}
+// what is still missing in the open child form
+function kidMissing(d) {
+  const pr = d.dob ? dobProblem(d.dob, d.i + 1) : null;
+  const out = [];
+  if (!d.dob) out.push("Date of birth");
+  else if (pr) out.push("Date of birth (must be under 4)");
+  return out.concat(menuMissing(d.menu).map((m) => m.label + " menu"));
+}
+// the message next to the buttons: grey while filling, red when the visitor tries to save
+function renderKidStatus(asError) {
+  const d = kidDraft; if (!d) return;
+  const missing = kidMissing(d), status = document.getElementById("kidsMenuStatus");
+  if (!missing.length) { status.textContent = "✓ All done"; status.className = "text-xs font-bold text-emerald-700"; return; }
+  status.textContent = (asError ? "⚠ Please fill: " : "Still to fill: ") + missing.join(", ");
+  status.className = "text-xs font-bold " + (asError ? "text-red-600" : "text-gray-500");
+}
+function openKid(i) {
+  const modal = document.getElementById("kidsMenuModal");
+  if (!modal || i < 0 || i >= kidsUnder4) return;
+  kidDraft = { i, dob: kidsDob[i] || "", menu: JSON.parse(JSON.stringify(kidsMenus[i] || { morning: [], afternoon: [], evening: [] })) };
+  renderKidModal();
+  modal.classList.remove("hidden");
+  modal.querySelector(".overflow-y-auto").scrollTop = 0;
+}
+// "+": the form for a new child – they are added to the count only when it is saved
+function openNewKid() {
+  const modal = document.getElementById("kidsMenuModal");
+  if (!modal) return;
+  if (kidsUnder4 >= KIDS_MAX) { showToast("👶 Up to " + KIDS_MAX + " children per booking"); return; }
+  kidDraft = { i: kidsUnder4, dob: "", menu: { morning: [], afternoon: [], evening: [] }, isNew: true };
+  renderKidModal();
+  modal.classList.remove("hidden");
+  modal.querySelector(".overflow-y-auto").scrollTop = 0;
+}
+function closeKidsMenu() { document.getElementById("kidsMenuModal")?.classList.add("hidden"); kidDraft = null; }
+document.getElementById("kidDobInput")?.addEventListener("input", (e) => { if (kidDraft) { kidDraft.dob = e.target.value; renderKidModal(); } });
+document.getElementById("kidsMenuBody")?.addEventListener("change", (e) => {
+  const t = e.target, meal = t.getAttribute && t.getAttribute("data-meal");
+  if (!meal || !kidDraft) return;
+  if (t.classList.contains("km-skip")) kidDraft.menu[meal] = t.checked ? [KIDS_MENU_SKIP] : [];
+  else {
+    const list = kidDraft.menu[meal].filter((x) => x !== KIDS_MENU_SKIP && x !== t.value);
+    if (t.checked) list.push(t.value);
+    const order = KIDS_MENU.find((m) => m.key === meal).items.map((x) => x[0]);
+    kidDraft.menu[meal] = list.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  }
+  renderKidModal();
+});
+// hovering the button tells what is missing
+document.getElementById("kidsMenuSubmitBtn")?.addEventListener("mouseenter", () => { if (kidDraft) renderKidStatus(true); });
+document.getElementById("kidsMenuSubmitBtn")?.addEventListener("mouseleave", () => { if (kidDraft && !kidDraft.showErrors) renderKidStatus(false); });
+document.getElementById("kidsMenuSubmitBtn")?.addEventListener("click", () => {
+  if (!kidDraft) return;
+  const d = kidDraft;
+  const missing = kidMissing(d);
+  if (missing.length) {
+    // mark the missing fields, say what is missing and go to the first one
+    d.showErrors = true;
+    renderKidModal();
+    showToast("⚠ Please fill: " + missing.join(", "));
+    const first = !d.dob || dobProblem(d.dob, d.i + 1) ? document.getElementById("kidDobSection")
+      : document.querySelector('[data-meal-section="' + menuMissing(d.menu)[0].key + '"]');
+    first?.scrollIntoView({ block: "nearest" });
+    if (first && first.id === "kidDobSection") document.getElementById("kidDobInput").focus({ preventScroll: true });
+    return;
+  }
+  if (d.isNew) setKids(kidsUnder4 + 1); // only now the child is counted
+  kidsDob[d.i] = d.dob;
+  kidsMenus[d.i] = d.menu;
+  closeKidsMenu();
+  renderKidsAges();
+  showToast("✓ Child " + (d.i + 1) + (d.isNew ? " added" : " saved"));
+  if (d.isNew) return;
+  // next child still to fill in? open it
+  const next = kidsDob.findIndex((_, k) => kidProblem(k));
+  if (next >= 0) setTimeout(() => openKid(next), 250);
+});
+document.getElementById("kidsMenuCancelBtn")?.addEventListener("click", closeKidsMenu);
+document.getElementById("kidsMenuCloseBtn")?.addEventListener("click", closeKidsMenu);
+document.getElementById("kidsMenuModal")?.addEventListener("click", (e) => { if (e.target.id === "kidsMenuModal") closeKidsMenu(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && kidDraft) closeKidsMenu(); });
+
+// every child needs a valid date of birth and a saved menu before booking
+function requireKids() {
+  const i = kidsDob.findIndex((_, k) => k < kidsUnder4 && kidProblem(k));
+  if (i < 0) return true;
+  const pr = kidProblem(i);
   const hint = document.getElementById("kidsHint");
-  if (hint) { hint.textContent = problems[0]; hint.classList.remove("hidden"); }
-  document.getElementById("kidsAgeBox")?.scrollIntoView({ behavior: "smooth", block: "center" });
-  showToast("👶 " + problems[0]);
+  if (hint) { hint.textContent = pr; hint.classList.remove("hidden"); }
+  showToast("👶 " + pr);
+  if (/only children under 4/.test(pr)) document.getElementById("kidsAgeBox")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  else openKid(i);
   return false;
 }
 document.getElementById("kidsDecBtn")?.addEventListener("click", () => setKids(kidsUnder4 - 1));
-document.getElementById("kidsIncBtn")?.addEventListener("click", () => setKids(kidsUnder4 + 1));
+document.getElementById("kidsIncBtn")?.addEventListener("click", openNewKid);
 
 function requireFood() {
   if (foodComplete()) return true;
@@ -1154,7 +1335,7 @@ bookNowBtn.addEventListener("click", () => {
   if (!requirePolicy()) return;
   if (!requireTripDate()) return;
   if (!requireFood()) return;
-  if (!requireKidsAge()) return;
+  if (!requireKids()) return;
   if (!currentUser.isLoggedIn) {
     pendingAction = "booking";
     openLoginModal();
@@ -1564,11 +1745,11 @@ if (payNowBtn) {
         requireFood();
         return;
       }
-      // children must be under 4 on the check-in date to be free
+      // every child: under 4 on the check-in date, and a saved kids menu
       if (kidsProblems().length) {
         payNowBtn.disabled = false;
         if (paymentModal) paymentModal.classList.add("hidden");
-        requireKidsAge();
+        requireKids();
         return;
       }
       const payQuote = priceQuote(camperCount);
@@ -1656,6 +1837,7 @@ if (payNowBtn) {
           idReminderStatus: otherCamperCount() > 0 ? "Scheduled" : "Not needed",
           kidsUnder4: kidsUnder4,
           kidsDob: kidsDob.slice(0, kidsUnder4),
+          kidsMenus: kidsMenus.slice(0, kidsUnder4),
           addons: addonsFormatted,
           camperSubtotal: camperSubtotal,
           addonsSubtotal: totalAddonsSum,
@@ -1733,6 +1915,7 @@ function ticketLines(bk) {
     ["Campers", String(bk.camperCount) + (bk.kidsUnder4 ? " + " + bk.kidsUnder4 + " child(ren) under 4 (free)" : "")],
     ...(Array.isArray(bk.kidsDob) && bk.kidsDob.length ? [["Children's date of birth", bk.kidsDob.map((d) => formatTripDate(d)).join(", ") + " – bring age proof"]] : []),
     ["Food", bookingFoodText(bk) + " (included)"],
+    ...(Array.isArray(bk.kidsMenus) ? bk.kidsMenus.map((m, i) => ["Child " + (i + 1) + " menu (mild)", kidsMenuText(m)]) : []),
     ["Events & activities", extras.length ? extras.join(", ") : "-"],
     ["Subtotal (excl. GST)", rs(bk.camperSubtotal)],
     ["GST (" + (bk.gstRate || 18) + "%)", rs(bk.gstAmount)],

@@ -1,13 +1,13 @@
 /* GOGOCamping booking calendar rules – shared by the booking page, the CMS and Gopal's Calendar Control.
    - Daily capacity (default 25 campers per day). A full day shows "Closed".
-   - Weekday rule (Mon–Fri): open to all, only groups of N+ (default 25), or blocked.
+   - Weekday rule (Mon–Fri): open to all (default – anyone can book up to the spots left), only groups of N+, or blocked.
    - Date overrides set by the calendar admin: "blocked" (closed) or "open" (e.g. a public holiday,
      treated like a weekend day).
    Settings live in localStorage "gogo_calendar"; bookings come from "gogo_bookings_db". */
 (function () {
   var KEY = "gogo_calendar";
   var BOOKINGS_KEY = "gogo_bookings_db";
-  var DEFAULTS = { dailyCapacity: 50, weekdayMode: "min", weekdayMinGroup: 25, overrides: {} };
+  var DEFAULTS = { dailyCapacity: 50, weekdayMode: "open", weekdayMinGroup: 25, overrides: {} };
 
   // Admin roles (static site: no real login – the page shows who it is for)
   var ADMINS = {
@@ -30,6 +30,16 @@
     }
     return out;
   }
+
+  // One-time switch (Dec 2026): weekdays are open to every group size – anyone can book up to the spots left.
+  // Browsers that saved the old "25+ only" rule are moved to "open" once; the admin can still change it in the CMS calendar.
+  try {
+    if (!localStorage.getItem("gogo_calendar_weekdays_open_v1")) {
+      var saved = read(KEY, null);
+      if (saved && saved.weekdayMode === "min") { saved.weekdayMode = "open"; localStorage.setItem(KEY, JSON.stringify(saved)); }
+      localStorage.setItem("gogo_calendar_weekdays_open_v1", "1");
+    }
+  } catch (e) {}
 
   function saveSettings(s, by) {
     var cur = getSettings();
@@ -120,6 +130,31 @@
     } catch (e) {}
   }
   seedDemo();
+
+  /* Demo (runs once per browser): one sample "Closed" day – 3 days from today is filled up to the
+     daily capacity with a "Demo booking", so the calendar shows how a full day looks. Delete it from the CMS. */
+  function seedClosedDemo() {
+    try {
+      var FLAG = "gogo_calendar_demo_closed_v1";
+      if (localStorage.getItem(FLAG)) return;
+      var t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 3), date = iso(d);
+      var list = read(BOOKINGS_KEY, []);
+      var left = getSettings().dailyCapacity - bookedOn(date, list);
+      if (left > 0) {
+        list.push({
+          id: "#GOGO-DEMO-FULL-" + date.replace(/-/g, ""), demo: true,
+          leadName: "Demo booking (full day)", phone: "9000000000", email: "", isLoggedInUser: false,
+          packageName: left + " Person Camping Tent", camperCount: left, addons: [],
+          food: "Veg", camperSubtotal: left * 2499, gstRate: 18, gstAmount: Math.round(left * 2499 * 0.18),
+          grandTotal: left * 2499 + Math.round(left * 2499 * 0.18), paymentMethod: "UPI QR Code", status: "Confirmed",
+          date: todayISO(), tripDate: date
+        });
+        localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list));
+      }
+      localStorage.setItem(FLAG, new Date().toISOString());
+    } catch (e) {}
+  }
+  seedClosedDemo();
 
   function onChange(cb) {
     window.addEventListener("gogo-calendar-change", cb);
