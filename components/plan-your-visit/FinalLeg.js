@@ -30,10 +30,27 @@ export default function FinalLeg() {
               rockier road and a quieter edge of the hill.
             </p>
           </div>
-          <p className="flex w-full gap-4 rounded-[12px] border border-white/10 bg-[#0B1E11] p-[22px] text-[12px] leading-[1.6] text-white/75 lg:w-[290px]">
-            <TriangleAlert className="mt-[3px] h-[18px] w-[18px] shrink-0 text-[#E2593A]" strokeWidth={1.75} aria-hidden="true" />
-            Low-clearance vehicles may struggle on the rocky uphill road.
-          </p>
+          {/* Hover, tap or keyboard focus shows what to do with a low-clearance vehicle */}
+          <div className="group relative z-20 w-full lg:w-[290px]">
+            <button
+              type="button"
+              aria-describedby="low-clearance-help"
+              className="flex w-full cursor-help gap-4 rounded-[12px] border border-white/10 bg-[#0B1E11] p-[22px] text-left text-[12px] leading-[1.6] text-white/75 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plan-sand group-focus-within:border-[#E2593A]/60 group-hover:border-[#E2593A]/60"
+            >
+              <TriangleAlert className="mt-[3px] h-[18px] w-[18px] shrink-0 text-[#E2593A]" strokeWidth={1.75} aria-hidden="true" />
+              Low-clearance vehicles may struggle on the rocky uphill road.
+            </button>
+            <div
+              id="low-clearance-help"
+              role="tooltip"
+              className="invisible absolute inset-x-0 top-full translate-y-1 pt-[10px] opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+            >
+              <p className="rounded-[12px] bg-plan-sand p-[18px] text-[12.5px] leading-[1.6] text-plan-ink shadow-[0_14px_34px_rgba(0,0,0,0.4)]">
+                In case of a low-clearance vehicle, please inform us during the confirmation call, and we can arrange a
+                solution for you.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Route map */}

@@ -90,30 +90,15 @@
     .gg-torn-card { position: relative; }
     .gg-torn-card::before { content: ""; position: absolute; inset: -2px; background: rgba(255,255,255,.55); filter: url(#tornEdgeRim) drop-shadow(0 8px 18px rgba(0,0,0,.12)); }
     .gg-torn-card::after { content: ""; position: absolute; inset: 0; background: var(--card-bg); filter: url(#tornEdge); box-shadow: inset 0 0 40px rgba(120,105,70,.12); }
-    /* "When the sun goes down" card: frosted glass with rounded corners. The night sky above the
-       card shows through blurred, then the glass settles into cream where the section changes. */
-    .gg-frost-card { position: relative; isolation: isolate; border-radius: 32px; }
-    .gg-frost-card::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit;
-      -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
-      /* the card starts 150px up in the night sky: stars show through at the top, and the tint
-         is nearly solid around 150px so the sky/cream edge behind the glass melts away */
-      background: linear-gradient(to bottom,
-        rgba(24,26,36,.22) 0, rgba(30,31,40,.34) 60px, rgba(70,68,70,.62) 105px,
-        rgba(150,144,132,.94) 140px, rgba(206,199,184,.96) 162px, rgba(236,230,216,.93) 200px,
-        rgba(241,235,221,.88) 260px, rgba(242,237,224,.90) 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.55),          /* light catching the top edge */
-        inset 0 0 0 1px rgba(255,255,255,.22),        /* thin glass rim */
-        inset 0 -24px 48px -24px rgba(255,255,255,.45),
-        0 40px 70px -34px rgba(40,32,18,.32),          /* soft lift off the page */
-        0 12px 28px -14px rgba(0,0,0,.22); }
-    /* frost: fine grain plus a soft sheen across the top */
-    .gg-frost-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    /* "When the sun goes down" card: the same torn edge and light rim as the "What happens when
+       you GOGO?" card, on solid paper so the night sky / cream change behind it never shows through */
+    .gg-paper-card::before { display: none; }
+    .gg-paper-card::after {
       background:
-        radial-gradient(120% 55% at 50% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 62%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      opacity: .35; mix-blend-mode: soft-light; }
-    @media (max-width: 640px) { .gg-frost-card { border-radius: 24px; } }
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .43  0 0 0 0 .37  0 0 0 0 .24  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        #F4EFE2;
+      box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4), inset 0 0 50px rgba(110,95,60,.10);
+      filter: url(#tornEdge) drop-shadow(0 8px 18px rgba(0,0,0,.12)); }
 
     /* "What happens when you GOGO?" card: frosted glass over the cream/green background (Figma) */
     .gg-glass-card::before { display: none; }
@@ -124,13 +109,6 @@
 
     .gg-pill { display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 44px 0 20px; border: 1px solid #CFC8B6; border-radius: 999px; background: #F4EFE2; font-size: 15px; font-weight: 700; text-transform: uppercase; color: #1d211c; }
     .gg-pill svg { width: 19px; height: 19px; stroke-width: 2.2; color: #1d211c; }
-
-    .gg-book-box { position: relative; display: flex; align-items: center; gap: 14px; min-height: 82px; padding: 0 18px; border: 1px solid #D4CBB6; border-radius: 10px; background: #FCFAF4; cursor: pointer; transition: border-color .2s; }
-    .gg-book-box:hover { border-color: #1B3D2A; }
-    .gg-book-label { display: block; font-size: 8.5px; font-weight: 700; text-transform: uppercase; color: #55594f; letter-spacing: .02em; }
-    .gg-book-value { display: block; font-size: 14px; font-weight: 700; color: #151815; margin: 3px 0 4px; }
-    .gg-book-sub { display: block; font-size: 10px; color: #6b6d64; }
-    .gg-date-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 
     /* Photo collage: drawn at the Figma size (1440 wide) and scaled down on smaller screens */
     /* Photo collage carousel: one 1640px tile of photos, repeated three times, slides right to left.

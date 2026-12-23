@@ -2,8 +2,8 @@
 
 /* Page styles (from the original page) */
 body { font-family: 'DM Sans', sans-serif; }
-/* body .font-serif beats Tailwind's own .font-serif (ui-serif) and font-bold: Fraunces, light like the home page */
-body .font-serif { font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
+/* body .font-serif beats Tailwind's own .font-serif (ui-serif) and font-bold: Fraunces, regular (400) like the home page */
+body .font-serif { font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
 
 /* Tailwind comes after the page styles, as it did with the Tailwind CDN */
 @tailwind base;

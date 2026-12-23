@@ -78,7 +78,7 @@ export default function StayOptions() {
 
         <p className="mt-[27px] flex min-h-[52px] items-center gap-3 rounded-[10px] bg-[#2E4D36] px-5 py-3 text-[12px] text-[#DDE5D0]">
           <Info className="h-[16px] w-[16px] shrink-0 text-plan-lemon" strokeWidth={2} aria-hidden="true" />
-          Bringing a tent does not currently appear to reduce the package price. Confirm with the team before booking.
+          Bringing your own tent does not reduce package prices at the moment.
         </p>
 
         <div className="mt-[22px] grid gap-6 lg:grid-cols-[625px_1fr]">

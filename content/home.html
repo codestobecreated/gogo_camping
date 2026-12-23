@@ -193,8 +193,8 @@
   <!-- ================= 6. WHEN THE SUN GOES DOWN + BOOKING ================= -->
   <section id="booking" class="relative flow-root bg-[#F0EADD] scroll-mt-12 pb-[110px]">
     <div class="relative max-w-[902px] mx-auto px-4 lg:px-0 -mt-[150px]">
-      <div class="gg-frost-card">
-        <div class="relative z-10 text-center px-6 pt-[150px] pb-[95px]">
+      <div class="gg-torn-card gg-paper-card">
+        <div class="relative z-10 text-center px-6 pt-[112px] pb-[100px]">
           <h2 class="font-serif text-[34px] sm:text-[40px] leading-[46px] tracking-[-0.015em] text-[#121512] max-w-[340px] mx-auto">When the sun goes down</h2>
           <div class="text-[14px] leading-[22px] text-[#1d211c] mt-12 max-w-[480px] mx-auto">
             <p>The hills get quiet.</p>
@@ -203,63 +203,21 @@
             <p>No city lights competing for attention.</p>
             <p>Just Jawadhu after dark.</p>
           </div>
-          <p class="font-caveat text-[25px] text-[#77766E] mt-12">this is why you came.</p>
+          <p class="font-caveat text-[25px] text-[#7F7B1D] mt-12">this is why you came.</p>
         </div>
       </div>
     </div>
 
-    <div class="max-w-[1042px] mx-auto px-4 lg:px-0 mt-[110px]">
-      <p class="font-caveat text-[25px] text-[#7F7B1D] leading-none">You could spend another weekend doing the usual.</p>
-      <h2 class="font-serif text-[34px] sm:text-[42px] leading-[1.15] tracking-[-0.015em] text-[#121512]">Or you could wake up in the hills</h2>
-      <p class="text-[14px] text-[#1d211c] mt-4 ml-1">Pick your dates. Bring your people. We&rsquo;ll see you at GOGO.</p>
-
-      <!-- Booking bar -->
-      <div class="mt-9 rounded-[22px] border border-[#D8CFBA] bg-[#F6F2E7] p-[21px] shadow-[0_10px_30px_rgba(23,61,43,0.05)]">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_212px] gap-3">
-          <label class="gg-book-box">
-            <i data-lucide="calendar-days" class="w-5 h-5 text-[#A8462D] shrink-0"></i>
-            <span class="flex-1">
-              <span class="gg-book-label">Check in</span>
-              <span class="gg-book-value" id="checkinLabel">Fri, 16 Oct</span>
-              <span class="gg-book-sub">After 2:00 PM</span>
-            </span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-[#2a2e29]"></i>
-            <input type="date" id="checkinInput" value="2026-10-16" onchange="calculatePrice()" class="gg-date-input" aria-label="Check in date" />
-          </label>
-          <label class="gg-book-box">
-            <i data-lucide="calendar-check" class="w-5 h-5 text-[#A8462D] shrink-0"></i>
-            <span class="flex-1">
-              <span class="gg-book-label">Check out</span>
-              <span class="gg-book-value" id="checkoutLabel">Sun, 18 Oct</span>
-              <span class="gg-book-sub">Before 11:00 AM</span>
-            </span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-[#2a2e29]"></i>
-            <input type="date" id="checkoutInput" value="2026-10-18" onchange="calculatePrice()" class="gg-date-input" aria-label="Check out date" />
-          </label>
-          <label class="gg-book-box">
-            <i data-lucide="users" class="w-5 h-5 text-[#A8462D] shrink-0"></i>
-            <span class="flex-1">
-              <span class="gg-book-label">Guests</span>
-              <select id="guestCount" onchange="calculatePrice()" class="gg-book-value bg-transparent focus:outline-none cursor-pointer appearance-none w-full">
-                <option value="2">2 adults</option>
-                <option value="4">4 adults</option>
-                <option value="6">6 adults</option>
-                <option value="1">1 adult (solo)</option>
-                <option value="8">8+ adults</option>
-              </select>
-              <span class="gg-book-sub">1 tent</span>
-            </span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-[#2a2e29]"></i>
-          </label>
-          <a href="book/" class="rounded-[10px] bg-[#1B3D2A] hover:bg-[#214a33] text-[#F8F4EA] flex flex-col items-center justify-center gap-1 min-h-[82px] transition cursor-pointer">
-            <span class="flex items-center gap-2 text-[15px] font-bold"><i data-lucide="search" class="w-4 h-4"></i>Check availability</span>
-            <span class="text-[10px] text-white/70">Instant confirmation</span>
-          </a>
-        </div>
-        <div class="mt-[18px]">
-          <p id="nightDetails" class="text-[11.5px] text-[#55594f]">2 nights &middot; 2 adults &middot; breakfast, tea &amp; guided sunrise walk included</p>
-        </div>
+    <div class="max-w-[1042px] mx-auto px-4 lg:px-0 mt-[110px] flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+      <div>
+        <p class="font-caveat text-[25px] text-[#7F7B1D] leading-none">You could spend another weekend doing the usual.</p>
+        <h2 class="font-serif text-[34px] sm:text-[42px] leading-[1.15] tracking-[-0.015em] text-[#121512]">Or you could wake up in the hills</h2>
+        <p class="text-[14px] text-[#1d211c] mt-4 ml-1">Pick your dates. Bring your people. We&rsquo;ll see you at GOGO.</p>
       </div>
+      <a href="book/" class="shrink-0 w-full sm:w-[212px] rounded-[10px] bg-[#1B3D2A] hover:bg-[#214a33] text-[#F8F4EA] flex flex-col items-center justify-center gap-1 min-h-[82px] transition cursor-pointer">
+        <span class="flex items-center gap-2 text-[15px] font-bold"><i data-lucide="search" class="w-4 h-4"></i>Check availability</span>
+        <span class="text-[10px] text-white/70">Instant confirmation</span>
+      </a>
     </div>
   </section>
 
@@ -399,10 +357,10 @@
           </p>
           <h2 class="font-serif text-[34px] sm:text-[40px] leading-[46px] tracking-[-0.015em] mt-3">Enough detail to arrive easy.</h2>
         </div>
-        <button type="button" onclick="openFieldGuideModal()" class="inline-flex items-center gap-5 h-[54px] px-6 rounded-full bg-[#F4EFE3] hover:bg-white text-[#151815] text-[14px] font-bold uppercase tracking-wide transition cursor-pointer">
-          <span>Read the full field guide</span>
+        <a href="plan-your-visit/" class="inline-flex items-center gap-5 h-[54px] px-6 rounded-full bg-[#F4EFE3] hover:bg-white text-[#151815] text-[14px] font-bold uppercase tracking-wide transition cursor-pointer">
+          <span>Read the full guide</span>
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </button>
+        </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-14 pt-11">
@@ -691,47 +649,7 @@
     // Initialize Lucide Icons
     lucide.createIcons();
 
-    // Live Price Calculator
-    function calculatePrice() {
-      const checkin = new Date(document.getElementById('checkinInput').value);
-      const checkout = new Date(document.getElementById('checkoutInput').value);
-      const guests = parseInt(document.getElementById('guestCount').value) || 2;
-      
-      let diffTime = checkout - checkin;
-      let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      if (diffDays < 1) diffDays = 1;
-
-      // Booking bar labels in the Figma style ("Fri, 16 Oct")
-      const fmt = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/^(\w+)/, '$1,');
-      const guestText = guests === 1 ? '1 adult' : guests + ' adults';
-      document.getElementById('checkinLabel').textContent = fmt(checkin);
-      document.getElementById('checkoutLabel').textContent = fmt(checkout);
-      document.getElementById('nightDetails').textContent = diffDays + ' night' + (diffDays > 1 ? 's' : '') + ' \u00B7 ' + guestText + ' \u00B7 breakfast, tea & guided sunrise walk included';
-    }
-
     // Modal triggers
-    function confirmBookingModal() {
-      const checkin = new Date(document.getElementById('checkinInput').value);
-      const checkout = new Date(document.getElementById('checkoutInput').value);
-      const guests = document.getElementById('guestCount');
-      const guestsText = guests.options[guests.selectedIndex].text;
-      const price = document.getElementById('totalPriceDisplay').textContent;
-      
-      let diffTime = checkout - checkin;
-      let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      if (diffDays < 1) diffDays = 1;
-
-      const options = { weekday: 'short', day: 'numeric', month: 'short' };
-      const checkinStr = checkin.toLocaleDateString('en-US', options);
-      const checkoutStr = checkout.toLocaleDateString('en-US', options);
-
-      document.getElementById('modalDates').textContent = `${checkinStr} \u2192 ${checkoutStr} (${diffDays} Night${diffDays > 1 ? 's' : ''})`;
-      document.getElementById('modalGuests').textContent = guestsText;
-      document.getElementById('modalPrice').textContent = price;
-
-      document.getElementById('bookingModal').classList.remove('hidden');
-    }
-
     function closeBookingModal() {
       document.getElementById('bookingModal').classList.add('hidden');
     }
@@ -748,10 +666,6 @@
 
     function closeAstroModal() {
       document.getElementById('astroModal').classList.add('hidden');
-    }
-
-    function openFieldGuideModal() {
-      openAstroModal();
     }
 
     // Ambient Camp Audio Synthesizer (Simulated campfire crackle & forest cricket atmosphere)
@@ -807,9 +721,6 @@
         document.getElementById('audioToggleBtn').classList.remove('bg-emerald-900', 'text-white');
       }
     }
-
-    // Run price calculation on init
-    calculatePrice();
 
     // "What happens when you GOGO?": put the cream/green split across the photo row (Figma),
     // so the glass card always shows the colour change, on every screen size
