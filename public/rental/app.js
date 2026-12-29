@@ -689,14 +689,11 @@ function otherCamperCount() { return Math.max(0, camperCount - (leaderCamping ? 
 function renderLeaderChoice() {
   document.querySelectorAll("#leaderCampingChoice .leader-opt").forEach((btn) => {
     const on = (btn.dataset.leader === "yes") === leaderCamping;
-    btn.classList.toggle("border-[#164e3f]", on);
-    btn.classList.toggle("bg-emerald-50", on);
-    btn.classList.toggle("border-gray-200", !on);
-    btn.classList.toggle("bg-white", !on);
+    btn.setAttribute("aria-pressed", on);
   });
   const subs = document.querySelectorAll("#leaderCampingChoice .leader-sub");
-  if (subs[0]) subs[0].textContent = `I'm 1 of the ${camperCount} camper${camperCount > 1 ? "s" : ""}`;
-  if (subs[1]) subs[1].textContent = `Enter all ${camperCount} camper${camperCount > 1 ? "s" : ""} below`;
+  if (subs[0]) subs[0].textContent = camperCount > 1 ? `I'm 1 of the ${camperCount} campers` : "I'm the only camper";
+  if (subs[1]) subs[1].textContent = camperCount > 1 ? `Enter all ${camperCount} campers below` : "Enter the camper's details below";
 }
 document.getElementById("leaderCampingChoice")?.addEventListener("click", (e) => {
   const btn = e.target.closest(".leader-opt");
@@ -734,22 +731,17 @@ function renderOtherCampers(tripDate) {
   if (subEl) subEl.textContent = leaderCamping ? "Name, age and WhatsApp number of everyone else in your group." : "Name, age and WhatsApp number of every camper (the team leader is not camping).";
   const countEl = document.getElementById("otherCampersCount");
   if (countEl) countEl.textContent = `${others} camper${others === 1 ? "" : "s"}`;
-  const field = "rounded-xl border border-gray-300 px-3 py-1.5 bg-white focus-within:border-[#164e3f]";
-  const input = "w-full text-sm font-medium text-gray-900 focus:outline-none placeholder-gray-400 bg-transparent";
   let html = "";
   for (let i = 0; i < others; i++) {
     const v = otherCampers[i] || { name: "", age: "", phone: "" };
     const esc = (s) => String(s).replace(/"/g, "&quot;");
     html += `
-      <div class="other-camper rounded-xl border border-gray-200 bg-gray-50/50 p-3" data-index="${i}">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="w-6 h-6 rounded-full bg-[#f7f3e8] text-[#164e3f] border border-[#164e3f]/20 flex items-center justify-center text-[11px] font-black">${i + first}</span>
-          <span class="text-xs font-extrabold text-gray-800">Camper ${i + first}</span>
-        </div>
-        <div class="grid grid-cols-12 gap-2">
-          <label class="col-span-12 sm:col-span-5 ${field}"><span class="text-[10px] text-gray-500 font-medium block leading-tight">Name</span><input type="text" class="oc-name ${input}" placeholder="Full name" value="${esc(v.name)}"></label>
-          <label class="col-span-4 sm:col-span-2 ${field}"><span class="text-[10px] text-gray-500 font-medium block leading-tight">Age</span><input type="number" min="0" max="120" class="oc-age ${input}" placeholder="Age" value="${esc(v.age)}"></label>
-          <label class="col-span-8 sm:col-span-5 ${field}"><span class="text-[10px] text-gray-500 font-medium block leading-tight">WhatsApp number (+91)</span><input type="tel" inputmode="numeric" maxlength="10" class="oc-phone ${input}" placeholder="10-digit mobile" value="${esc(v.phone)}"></label>
+      <div class="other-camper bf-camper" data-index="${i}">
+        <p class="text-[15px] font-bold text-gray-900">Camper ${i + first}</p>
+        <div class="bf-camper__row">
+          <div class="bf-field"><label for="ocName${i}">Name</label><input type="text" id="ocName${i}" class="oc-name bf-input" placeholder="Full name" value="${esc(v.name)}"></div>
+          <div class="bf-field"><label for="ocAge${i}">Age</label><input type="number" id="ocAge${i}" inputmode="numeric" min="0" max="120" class="oc-age bf-input" placeholder="Age" value="${esc(v.age)}"></div>
+          <div class="bf-field"><label for="ocPhone${i}">WhatsApp number</label><div class="bf-prefix"><span aria-hidden="true">+91</span><input type="tel" id="ocPhone${i}" inputmode="numeric" maxlength="10" class="oc-phone bf-input" placeholder="10-digit mobile" value="${esc(v.phone)}"></div></div>
         </div>
       </div>`;
   }
@@ -785,7 +777,7 @@ function readLeadDetails() {
   const file = document.getElementById("idUpload")?.files?.[0] || null;
   return {
     name, phone, alt, email, tripDate,
-    idProof: aadhaar
+    idProof: aadhaar && (aadhaar.length === 12 || !file)
       ? { type: "Aadhaar", masked: `XXXX XXXX ${aadhaar.slice(-4)}` }
       : file ? { type: "ID upload", fileName: file.name } : null
   };
@@ -795,15 +787,77 @@ function readLeadDetails() {
 document.getElementById("aadhaarInput")?.addEventListener("input", (e) => {
   const d = onlyDigits(e.target.value).slice(0, 12);
   e.target.value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
+  // Help only, never blocks the booking
+  if (d.length < 12) fieldHint("aadhaar", "");
+  else if (isValidAadhaar(d)) fieldHint("aadhaar", "All 12 digits entered");
+  else fieldHint("aadhaar", "Please check the number. One of the digits looks wrong.", true);
 });
+function fieldHint(id, text, bad) {
+  const hint = document.getElementById(id + "Hint");
+  const input = document.getElementById(id === "aadhaar" ? "aadhaarInput" : id);
+  if (!hint || !input) return;
+  hint.textContent = text;
+  hint.hidden = !text;
+  hint.classList.toggle("is-bad", !!bad);
+  input.classList.toggle("is-bad", !!bad);
+}
+// Team leader ID: type the number or upload a photo (one is shown at a time)
+function showIdWay(way) {
+  document.querySelectorAll("[data-id-way]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idWay === way));
+  document.getElementById("idWayNumber").hidden = way !== "number";
+  document.getElementById("idWayUpload").hidden = way !== "upload";
+}
+document.querySelectorAll("[data-id-way]").forEach((b) => b.addEventListener("click", () => showIdWay(b.dataset.idWay)));
 ["contactPhone", "altPhone"].forEach((id) => document.getElementById(id)?.addEventListener("input", (e) => {
   e.target.value = onlyDigits(e.target.value).slice(0, 10);
+  fieldHint(id, "");
 }));
+["contactPhone", "altPhone"].forEach((id) => document.getElementById(id)?.addEventListener("blur", (e) => {
+  const v = onlyDigits(e.target.value);
+  const main = onlyDigits(document.getElementById("contactPhone")?.value);
+  if (v && v.length !== 10) fieldHint(id, "Enter all 10 digits.", true);
+  else if (id === "altPhone" && v && v === main) fieldHint(id, "Use a different number from the first one.", true);
+  else fieldHint(id, "");
+}));
+let idUploadThumbUrl = null;
+function renderIdUpload(error) {
+  const input = document.getElementById("idUpload");
+  const f = input?.files?.[0] || null;
+  const el = (id) => document.getElementById(id);
+  if (!input) return;
+  if (idUploadThumbUrl) { URL.revokeObjectURL(idUploadThumbUrl); idUploadThumbUrl = null; }
+  const isImage = f && /^image\//.test(f.type);
+  if (isImage) { idUploadThumbUrl = URL.createObjectURL(f); el("idUploadThumb").src = idUploadThumbUrl; }
+  el("idUploadThumb").classList.toggle("hidden", !isImage);
+  el("idUploadIcon").classList.toggle("hidden", !!isImage);
+  el("idDrop").classList.toggle("has-file", !!f);
+  el("idUploadLabel").textContent = f ? f.name : "Choose a photo or PDF";
+  el("idUploadSub").textContent = f ? (f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + " KB" : (f.size / 1048576).toFixed(1) + " MB") + ". Tap to change" : "Aadhaar or any government ID, up to 5 MB";
+  el("idUploadRemove").hidden = !f;
+  el("idUploadError").hidden = !error;
+  el("idUploadError").textContent = error || "";
+}
 document.getElementById("idUpload")?.addEventListener("change", (e) => {
   const f = e.target.files && e.target.files[0];
-  const label = document.getElementById("idUploadLabel");
-  if (label) label.textContent = f ? `✓ ${f.name}` : "Upload Aadhaar / ID";
+  let error = "";
+  if (f && !["image/jpeg", "image/png", "application/pdf"].includes(f.type)) error = "Choose a JPG, PNG or PDF file.";
+  else if (f && f.size > 5 * 1048576) error = "This file is over 5 MB. Choose a smaller one.";
+  if (error) e.target.value = "";
+  renderIdUpload(error);
 });
+document.getElementById("idUploadRemove")?.addEventListener("click", () => {
+  document.getElementById("idUpload").value = "";
+  renderIdUpload();
+  document.getElementById("idUpload").focus();
+});
+["dragover", "dragleave", "drop"].forEach((type) => document.getElementById("idDrop")?.addEventListener(type, (e) => {
+  e.preventDefault();
+  e.currentTarget.classList.toggle("is-over", type === "dragover");
+  if (type !== "drop" || !e.dataTransfer.files.length) return;
+  const input = document.getElementById("idUpload");
+  input.files = e.dataTransfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}));
 document.getElementById("tripDate")?.addEventListener("change", () => renderCampers());
 
 let leadDetails = null;
@@ -1358,8 +1412,8 @@ bookNowBtn.addEventListener("click", () => {
   // Food choice (+ picked events) in booking modal summary
   modalAddonsContainer.classList.remove("hidden");
   const evNames = pickedNames().join(", ");
-  modalAddonsContainer.innerHTML = `<span class="text-gray-500 block text-xs">Food</span><span class="font-bold text-gray-900">${foodLabel()}</span> <span class="text-emerald-700 font-bold">· included</span>` +
-    (evNames ? `<span class="text-gray-500 block text-xs mt-1">Events &amp; activities</span><span class="font-bold text-purple-800">${evNames.replace(/</g, "&lt;")}</span>` : "");
+  modalAddonsContainer.innerHTML = `<span class="bf-trip__label">Food</span><span class="font-bold text-gray-900">${foodLabel()}</span> <span class="text-emerald-700 font-bold">· included</span>` +
+    (evNames ? `<span class="bf-trip__label mt-1">Events &amp; activities</span><span class="font-bold text-purple-800">${evNames.replace(/</g, "&lt;")}</span>` : "");
 
   updateBookingModalTotal();
   bookingModal.classList.remove("hidden");
@@ -1418,7 +1472,6 @@ const payModalCamperInc = document.getElementById("payModalCamperInc");
 const payModalAddonsList = document.getElementById("payModalAddonsList");
 const payModalAddPicker = document.getElementById("payModalAddPicker");
 const payModalTotalAmount = document.getElementById("payModalTotalAmount");
-const payBtnAmount = document.getElementById("payBtnAmount");
 const payNowBtn = document.getElementById("payNowBtn");
 const copyUpiBtn = document.getElementById("copyUpiBtn");
 
@@ -1457,12 +1510,11 @@ function renderIdVerification() {
   const thumb = document.getElementById("payModalIdThumb");
   const add = document.getElementById("payModalIdAdd");
   const ok = !!(file || aadhaar.length === 12);
-  row.className = "flex items-center justify-between gap-3 p-3 rounded-xl border shadow-2xs " + (ok ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-200");
-  icon.className = "w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-white text-sm font-black " + (ok ? "bg-emerald-600" : "bg-amber-500");
+  row.classList.toggle("is-missing", !ok);
   icon.textContent = ok ? "✓" : "!";
-  if (file) text.textContent = "Verified ✓ · image uploaded (" + file.name + ")";
-  else if (aadhaar.length === 12) text.textContent = "Verified ✓ · Aadhaar XXXX XXXX " + aadhaar.slice(-4);
-  else text.textContent = "Not added yet – needed at the campsite";
+  if (file) text.textContent = "Added: " + file.name;
+  else if (aadhaar.length === 12) text.textContent = "Added: Aadhaar XXXX XXXX " + aadhaar.slice(-4);
+  else text.textContent = "Needed at the campsite";
   if (idThumbUrl) { URL.revokeObjectURL(idThumbUrl); idThumbUrl = null; }
   if (file && /^image\//.test(file.type)) { idThumbUrl = URL.createObjectURL(file); thumb.src = idThumbUrl; thumb.classList.remove("hidden"); }
   else thumb.classList.add("hidden");
@@ -1471,6 +1523,7 @@ function renderIdVerification() {
 document.getElementById("payModalIdAdd")?.addEventListener("click", () => {
   paymentModal.classList.add("hidden");
   bookingModal.classList.remove("hidden");
+  showIdWay("number");
   setTimeout(() => {
     // scroll only the form body (never the popup panel itself)
     const el = document.getElementById("aadhaarInput");
@@ -1480,6 +1533,10 @@ document.getElementById("payModalIdAdd")?.addEventListener("click", () => {
   }, 100);
 });
 
+let selectedPayMethod = "UPI QR Code";
+function payButtonLabel(total) {
+  return `<i data-lucide="lock" class="w-4 h-4"></i><span>${selectedPayMethod === "UPI QR Code" ? "I've paid" : "Pay"} ${formatCurrency(total)}</span>`;
+}
 function renderPaymentModalUI() {
   renderIdVerification();
   const addonsSum = getAddonsTotalSum();
@@ -1487,22 +1544,22 @@ function renderPaymentModalUI() {
   const camperSubtotal = q.subtotal;
   const grandTotal = q.total + addonsSum;
   const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-  setText("payModalRate", `${formatCurrency(q.rate)} per person ${GST_NOTE} · ${q.tierLabel}`);
-  setText("payModalSubtotalEx", formatCurrency(camperSubtotal));
+  setText("payModalRate", `${formatCurrency(q.rate)} per person`);
+  const payDate = selectedTripDate();
+  setText("payModalDate", payDate ? formatTripDate(payDate) : "Not selected");
+  document.getElementById("payModalKidsRow")?.classList.toggle("hidden", !kidsUnder4);
+  setText("payQrAmount", formatCurrency(grandTotal));
+  setText("payModalBrief", [payDate ? formatTripDate(payDate) : "", `${camperCount} ${camperCount === 1 ? "person" : "people"}`].filter(Boolean).join(" · "));
   setText("payModalGst", formatCurrency(q.gst));
 
   if (payModalPackageName) payModalPackageName.textContent = selectedPackage.name;
   if (payModalPackageSubtotal) payModalPackageSubtotal.textContent = formatCurrency(camperSubtotal);
-  if (payModalCamperCount) payModalCamperCount.textContent = `${camperCount} Person`;
+  if (payModalCamperCount) payModalCamperCount.textContent = `${camperCount} ${camperCount === 1 ? "person" : "people"}`;
   if (payModalCamperDec) payModalCamperDec.disabled = (camperCount <= 1);
   if (payModalTotalAmount) payModalTotalAmount.textContent = formatCurrency(grandTotal);
 
   if (payNowBtn) {
-    payNowBtn.innerHTML = `
-      <i data-lucide="lock" class="w-5 h-5 text-emerald-300"></i>
-      <span>Pay ${formatCurrency(grandTotal)} ${GST_NOTE} &amp; Complete Booking</span>
-      <i data-lucide="arrow-right" class="w-5 h-5"></i>
-    `;
+    payNowBtn.innerHTML = payButtonLabel(grandTotal);
   }
 
   // Populate Selected Addons List with Steppers + Remove buttons
@@ -1631,20 +1688,17 @@ if (payModalCamperInc) {
 
 // Payment Tabs Switcher
 // Chosen payment method (QR / UPI or Card) – saved on the booking and printed on the ticket
-let selectedPayMethod = "Card / ATM";
 const PAY_METHOD_BY_TAB = { tabPayQr: "UPI QR Code", tabPayUpi: "UPI App", tabPayCard: "Card / ATM" };
 function switchPayTab(activeTab, activeView) {
   if (activeTab && PAY_METHOD_BY_TAB[activeTab.id]) selectedPayMethod = PAY_METHOD_BY_TAB[activeTab.id];
+  payNowBtn.innerHTML = payButtonLabel(priceQuote(camperCount).total + getAddonsTotalSum());
+  if (window.lucide) lucide.createIcons();
   const allTabs = [tabPayQr, tabPayUpi, tabPayCard, tabPayNet];
   const allViews = [payViewQr, payViewUpi, payViewCard, payViewNet];
 
   allTabs.forEach((tab) => {
     if (!tab) return;
-    if (tab === activeTab) {
-      tab.className = "pay-tab active py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-[#164e3f] shadow-xs";
-    } else {
-      tab.className = "pay-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-gray-600 hover:text-gray-900";
-    }
+    tab.setAttribute("aria-pressed", tab === activeTab);
   });
 
   allViews.forEach((view) => {
@@ -1662,13 +1716,60 @@ if (tabPayUpi) tabPayUpi.addEventListener("click", () => switchPayTab(tabPayUpi,
 if (tabPayCard) tabPayCard.addEventListener("click", () => switchPayTab(tabPayCard, payViewCard));
 if (tabPayNet) tabPayNet.addEventListener("click", () => switchPayTab(tabPayNet, payViewNet));
 
+document.getElementById("payMoreBtn")?.addEventListener("click", (e) => {
+  const open = document.getElementById("payRows").classList.toggle("is-open");
+  e.target.setAttribute("aria-expanded", open);
+  e.target.textContent = open ? "Hide booking details" : "See booking details";
+});
+// UPI ID / card details: say what is missing next to the box
+function payFieldProblems() {
+  const v = (id) => document.getElementById(id).value.trim();
+  if (selectedPayMethod === "UPI App") return { vpaInput: /^[\w.-]{2,}@[a-z][\w.-]*$/i.test(v("vpaInput")) ? "" : "Enter your UPI ID, like name@okaxis." };
+  if (selectedPayMethod !== "Card / ATM") return {};
+  const [mm, yy] = v("cardExpiry").split("/").map(Number);
+  const now = new Date();
+  const dateOk = mm >= 1 && mm <= 12 && v("cardExpiry").length === 5;
+  const expired = dateOk && new Date(2000 + yy, mm, 1) <= now;
+  return {
+    cardNumber: onlyDigits(v("cardNumber")).length >= 13 ? "" : "Enter the full card number.",
+    cardExpiry: !dateOk ? "Enter the date as MM/YY." : expired ? "This card has expired." : "",
+    cardCvv: v("cardCvv").length >= 3 ? "" : "Enter the CVV."
+  };
+}
+function checkPayFields() {
+  const problems = payFieldProblems();
+  Object.keys(problems).forEach((id) => fieldHint(id, problems[id], !!problems[id]));
+  const first = Object.keys(problems).find((id) => problems[id]);
+  if (first) document.getElementById(first).focus();
+  return !first;
+}
+["vpaInput", "cardNumber", "cardExpiry", "cardCvv"].forEach((id) => document.getElementById(id)?.addEventListener("input", () => fieldHint(id, "")));
+
 // Copy UPI ID button
 if (copyUpiBtn) {
   copyUpiBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText("gogocamping@upi");
-    showToast("✓ UPI ID copied: gogocamping@upi");
+    navigator.clipboard.writeText("gogocamping@upi").then(() => {
+      copyUpiBtn.textContent = "Copied";
+      setTimeout(() => { copyUpiBtn.textContent = "Copy"; }, 2000);
+    }, () => showToast("Could not copy. The UPI ID is gogocamping@upi"));
   });
 }
+
+// Back to the camper details (everything typed there is kept)
+document.getElementById("payBackBtn")?.addEventListener("click", () => {
+  paymentModal.classList.add("hidden");
+  renderCampers();
+  bookingModal.classList.remove("hidden");
+});
+// Card number in groups of 4, expiry as MM/YY, CVV digits only
+document.getElementById("cardNumber")?.addEventListener("input", (e) => {
+  e.target.value = onlyDigits(e.target.value).slice(0, 19).replace(/(\d{4})(?=\d)/g, "$1 ");
+});
+document.getElementById("cardExpiry")?.addEventListener("input", (e) => {
+  const d = onlyDigits(e.target.value).slice(0, 4);
+  e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+});
+document.getElementById("cardCvv")?.addEventListener("input", (e) => { e.target.value = onlyDigits(e.target.value).slice(0, 4); });
 
 // Close Payment Modal
 if (closePaymentModalBtn && paymentModal) {
@@ -1702,16 +1803,15 @@ confirmRedirectBtn.addEventListener("click", () => {
     bookingModal.classList.add("hidden");
     confirmRedirectBtn.disabled = false;
     confirmRedirectBtn.innerHTML = `
-      <span>Confirm &amp; Proceed to Pay</span>
+      <span class="whitespace-nowrap"><span class="hidden sm:inline">Confirm &amp; </span>Proceed to Pay</span>
       <i data-lucide="arrow-right" class="w-4 h-4"></i>
     `;
     if (window.lucide) lucide.createIcons();
 
     // Render & Show Payment Modal
     renderPaymentModalUI();
-    switchPayTab(tabPayCard, payViewCard);
+    switchPayTab(tabPayQr, payViewQr);
     paymentModal.classList.remove("hidden");
-    showToast("✓ Proceeding to Payment Method...");
   }, 800);
 });
 
@@ -1728,6 +1828,7 @@ if (payNowBtn) {
       showToast("🔒 Please login to complete payment & receive invoice");
       return;
     }
+    if (!checkPayFields()) return;
 
     payNowBtn.disabled = true;
     payNowBtn.innerHTML = `
@@ -1735,7 +1836,7 @@ if (payNowBtn) {
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
       </svg>
-      Processing Secure Payment...
+      Processing...
     `;
 
     setTimeout(() => {
@@ -1882,11 +1983,7 @@ if (payNowBtn) {
       showToast(`🎉 Booking Confirmed! Invoice sent to ${leadEmail} & +91 ${leadPhone}`);
 
       // Restore payNowBtn text
-      payNowBtn.innerHTML = `
-        <i data-lucide="lock" class="w-5 h-5 text-emerald-300"></i>
-        <span>Pay <span id="payBtnAmount">${formatCurrency(grandTotal)}</span> ${GST_NOTE} &amp; Complete Booking</span>
-        <i data-lucide="arrow-right" class="w-5 h-5"></i>
-      `;
+      payNowBtn.innerHTML = payButtonLabel(grandTotal);
       if (window.lucide) lucide.createIcons();
     }, 1200);
   });

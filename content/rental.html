@@ -847,205 +847,155 @@
   </footer>
 
   <!-- ================= GOGOCAMPING BOOKING MODAL ================= -->
-  <div id="bookingModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-[#f4f5f8] rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl relative border border-gray-200 overflow-hidden [overflow:clip] animate-fade-in my-auto">
-      
-      <!-- Modal Sticky Header -->
-      <div class="bg-white px-6 py-4 border-b border-gray-200 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#f7f3e8] text-[#164e3f] border border-[#164e3f]/20 flex items-center justify-center">
-            <i data-lucide="tent" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-gray-900 leading-tight">Camper &amp; Guest Details</h3>
-            <p class="text-xs text-gray-500">GOGOCamping Tent Booking</p>
-          </div>
+  <!-- Styles: .bf-* in styles/pages/rental.css -->
+  <div id="bookingModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" class="bf bg-white sm:rounded-3xl max-w-2xl w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden [overflow:clip] animate-fade-in my-auto">
+
+      <div class="px-5 sm:px-7 pt-5 pb-4 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <h3 id="bookingModalTitle" class="text-xl sm:text-2xl text-gray-900 leading-tight">Camper &amp; Guest Details</h3>
+          <p class="text-sm text-gray-600 mt-0.5">Step 1 of 2. Payment is next.</p>
         </div>
-        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-700 p-2 rounded-full hover:bg-gray-100 transition">
+        <button id="closeModalBtn" type="button" aria-label="Close" class="text-gray-500 hover:text-gray-900 p-2 -mr-2 rounded-full hover:bg-gray-100 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Scrollable Form Body -->
-      <div class="overflow-y-auto p-4 sm:p-6 space-y-4">
+      <!-- Scrollable form body -->
+      <div class="bf-body overflow-y-auto flex-1 min-h-0 px-5 sm:px-7 pb-7">
 
-        <!-- Trip Summary Header Pill -->
-        <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <!-- What is being booked -->
+        <div class="bf-trip">
           <div>
-            <span class="text-gray-500 block text-xs">Selected Gear</span>
-            <span class="font-bold text-gray-900"><span id="modalTentLabel">1 Person Camping Tent</span> (<span id="modalTentQty">1 Camper</span>)</span>
-            <span id="modalTentSubtotal" class="text-[#164e3f] font-bold ml-1">₹2,900</span> <span class="text-[10px] text-gray-500">(Inclusive of GST)</span>
-            <button type="button" class="change-package-btn block mt-1 text-xs font-bold text-[#164e3f] underline hover:text-emerald-800">Change package</button>
+            <span class="bf-trip__label">Package</span>
+            <span id="modalTentLabel" class="bf-trip__value">1 Person Camping Tent</span>
+            <button type="button" class="change-package-btn bf-link">Change</button>
           </div>
-          <div id="modalAddonsContainer" class="text-xs text-gray-600 hidden">
-            <!-- Dynamically populated selected add-ons -->
+          <div>
+            <span class="bf-trip__label">Check-in date</span>
+            <span id="modalTripDateText" class="bf-trip__value">Not selected</span>
+            <button type="button" id="changeDateBtn" class="bf-link">Change</button>
+            <input type="hidden" id="tripDate">
           </div>
-          <div class="text-right">
-            <span class="text-gray-500 block text-xs">Total (Inclusive of GST)</span>
-            <span id="modalGrandTotal" class="text-base font-extrabold text-[#164e3f]">₹2,900</span>
-          </div>
+          <div id="modalAddonsContainer" class="hidden"><!-- food and picked events (app.js) --></div>
         </div>
 
-        <!-- ================= SECTION 1: TEAM LEADER DETAILS (only the primary booker) ================= -->
-        <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-2xs space-y-3.5">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h4 class="text-base font-bold text-gray-900">Team leader details</h4>
-              <p class="text-xs text-gray-500">Only the primary booker's details are needed now. Confirmation &amp; entry pass are sent here.</p>
-            </div>
-            <span class="text-[10px] font-extrabold uppercase text-[#164e3f] bg-[#f7f3e8] border border-[#164e3f]/20 px-2 py-0.5 rounded-full shrink-0">Step 1 of 2</span>
-          </div>
-
-          <div id="memberLoginBanner" class="bg-[#f7f3e8] border border-[#164e3f]/20 text-[#164e3f] text-xs font-semibold py-2.5 px-4 rounded-xl text-center cursor-pointer hover:bg-[#efe8d6] transition">
+        <!-- ================= TEAM LEADER (only the primary booker) ================= -->
+        <section class="bf-section">
+          <h4 class="bf-title">Team leader</h4>
+          <p class="bf-sub">The confirmation and entry pass are sent to this person.</p>
+          <div id="memberLoginBanner" class="mt-3 bg-[#f7f3e8] text-[#164e3f] text-sm font-semibold py-2.5 px-4 rounded-xl cursor-pointer">
             Have an account? Click to Login &amp; fill your details
           </div>
 
+          <div class="bf-grid">
+            <div class="bf-field bf-field--wide">
+              <label for="camper1NameInput">Full name</label>
+              <input type="text" id="camper1NameInput" autocomplete="name" placeholder="As on Aadhaar / ID" class="bf-input">
+            </div>
+            <div class="bf-field">
+              <label for="contactPhone">Phone number</label>
+              <div class="bf-prefix"><span aria-hidden="true">+91</span><input type="tel" id="contactPhone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile" aria-describedby="contactPhoneHint" class="bf-input"></div>
+              <p id="contactPhoneHint" class="bf-hint" hidden></p>
+            </div>
+            <div class="bf-field">
+              <label for="altPhone">Alternate number</label>
+              <div class="bf-prefix"><span aria-hidden="true">+91</span><input type="tel" id="altPhone" inputmode="numeric" maxlength="10" placeholder="Family or friend" aria-describedby="altPhoneHint" class="bf-input"></div>
+              <p id="altPhoneHint" class="bf-hint" hidden></p>
+            </div>
+            <div class="bf-field">
+              <label for="contactEmail">Email <span class="bf-opt-text">for the tax invoice</span></label>
+              <input type="email" id="contactEmail" autocomplete="email" placeholder="you@example.com" class="bf-input">
+            </div>
+            <div class="bf-field">
+              <label for="contactState">State <span class="bf-opt-text">for the GST invoice</span></label>
+              <select id="contactState" class="bf-input cursor-pointer">
+                <option value="Karnataka" selected>Karnataka</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Goa">Goa</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Delhi">Delhi</option>
+              </select>
+            </div>
+          </div>
+
           <!-- Is the team leader one of the campers? -->
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-700 block mb-1.5">Is the team leader camping too?</span>
-            <div class="grid grid-cols-2 gap-2" id="leaderCampingChoice">
-              <button type="button" data-leader="yes" class="leader-opt p-2.5 rounded-xl border-2 text-left transition">
-                <span class="block text-sm font-extrabold text-gray-900">Yes, I'm camping</span>
-                <span class="leader-sub block text-[11px] text-gray-500">I'm 1 of the campers</span>
-              </button>
-              <button type="button" data-leader="no" class="leader-opt p-2.5 rounded-xl border-2 text-left transition">
-                <span class="block text-sm font-extrabold text-gray-900">No, booking for others</span>
-                <span class="leader-sub block text-[11px] text-gray-500">Not counted as a camper</span>
-              </button>
+          <fieldset class="mt-5">
+            <legend class="bf-legend">Is the team leader camping too?</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="leaderCampingChoice">
+              <button type="button" data-leader="yes" class="leader-opt bf-choice"><span class="bf-dot" aria-hidden="true"></span><span><b>Yes, I'm camping</b><span class="leader-sub">I'm 1 of the campers</span></span></button>
+              <button type="button" data-leader="no" class="leader-opt bf-choice"><span class="bf-dot" aria-hidden="true"></span><span><b>No, booking for others</b><span class="leader-sub">Not counted as a camper</span></span></button>
             </div>
-          </div>
+          </fieldset>
 
-          <!-- Full name -->
-          <div>
-            <div class="rounded-xl border border-gray-300 px-3.5 py-2 bg-white focus-within:border-[#164e3f]">
-              <span class="text-[10px] text-gray-500 font-medium block leading-tight">Full name *</span>
-              <input type="text" id="camper1NameInput" autocomplete="name" placeholder="As on Aadhaar / ID" class="w-full text-sm font-medium text-gray-900 focus:outline-none placeholder-gray-400 bg-transparent mt-0.5">
-            </div>
-          </div>
-
-          <!-- Phone + alternate phone -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-xl border border-gray-300 px-3.5 py-2 bg-white focus-within:border-[#164e3f]">
-              <span class="text-[10px] text-gray-500 font-medium block leading-tight">Phone number * <span class="text-gray-400">(+91)</span></span>
-              <input type="tel" id="contactPhone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile" class="w-full text-sm font-medium text-gray-900 focus:outline-none placeholder-gray-400 bg-transparent mt-0.5">
-            </div>
-            <div class="rounded-xl border border-gray-300 px-3.5 py-2 bg-white focus-within:border-[#164e3f]">
-              <span class="text-[10px] text-gray-500 font-medium block leading-tight">Alternate number * <span class="text-gray-400">(+91)</span></span>
-              <input type="tel" id="altPhone" inputmode="numeric" maxlength="10" placeholder="Another 10-digit number" class="w-full text-sm font-medium text-gray-900 focus:outline-none placeholder-gray-400 bg-transparent mt-0.5">
-            </div>
-          </div>
-
-          <!-- Email + check-in date -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-xl border border-gray-300 px-3.5 py-2 bg-white focus-within:border-[#164e3f]">
-              <span class="text-[10px] text-gray-500 font-medium block leading-tight">Email (for tax invoice)</span>
-              <input type="email" id="contactEmail" autocomplete="email" placeholder="you@example.com" class="w-full text-sm font-medium text-gray-900 focus:outline-none placeholder-gray-400 bg-transparent mt-0.5">
-            </div>
-            <div class="rounded-xl border border-gray-300 px-3.5 py-2 bg-white focus-within:border-[#164e3f]">
-              <span class="text-[10px] text-gray-500 font-medium block leading-tight">Check-in date *</span>
-              <div class="flex items-center justify-between gap-2 mt-0.5">
-                <span id="modalTripDateText" class="text-sm font-bold text-gray-900">Not selected</span>
-                <button type="button" id="changeDateBtn" class="text-xs font-bold text-[#164e3f] underline">Change</button>
-              </div>
-              <input type="hidden" id="tripDate">
-            </div>
-          </div>
-
-          <!-- State of Residence -->
-          <div>
-            <div class="rounded-xl border border-gray-300 px-3.5 py-2 bg-white flex items-center justify-between focus-within:border-[#164e3f]">
-              <div class="w-full">
-                <span class="text-[10px] text-gray-500 font-medium block leading-tight">State of Residence *</span>
-                <select id="contactState" class="w-full text-xs sm:text-sm font-bold text-gray-900 bg-transparent focus:outline-none cursor-pointer mt-0.5">
-                  <option value="Karnataka" selected>Karnataka</option>
-                  <option value="Tamil Nadu">Tamil Nadu</option>
-                  <option value="Kerala">Kerala</option>
-                  <option value="Maharashtra">Maharashtra</option>
-                  <option value="Goa">Goa</option>
-                  <option value="Telangana">Telangana</option>
-                  <option value="Andhra Pradesh">Andhra Pradesh</option>
-                  <option value="Delhi">Delhi</option>
-                </select>
-              </div>
-            </div>
-            <span class="text-[11px] text-gray-400 mt-1 block">Required for GST Tax Invoicing</span>
-          </div>
-
-          <!-- WhatsApp Toggle Row -->
-          <div class="flex items-center justify-between pt-2 border-t border-gray-100">
-            <div class="flex items-center gap-2.5">
-              <div class="w-7 h-7 rounded-full bg-[#25D366]/15 flex items-center justify-center text-[#25D366] shrink-0">
-                <svg class="w-4 h-4 fill-[#25D366]" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.974.554 1.765.82 2.796.82 3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.588-5.766-5.768-5.766zm3.385 8.163c-.145.408-.847.777-1.18.825-.333.048-.769.071-2.457-.629-1.921-.798-3.149-2.763-3.245-2.89-.096-.128-.775-1.032-.775-1.968 0-.936.488-1.396.662-1.587.174-.191.381-.239.508-.239s.254.004.364.01c.119.006.277-.045.433.329.163.389.554 1.349.602 1.448.048.099.08.215.016.342-.064.128-.096.208-.191.319-.096.112-.202.25-.288.335-.096.096-.197.2-.085.392.112.191.498.82 1.069 1.328.736.654 1.356.857 1.547.953.191.096.303.08.415-.048.112-.128.48-.56.608-.752.128-.191.254-.16.425-.096.171.064 1.082.51 1.267.603.185.093.308.14.354.218.046.078.046.452-.099.86zM12 2C6.477 2 2 6.477 2 12c0 1.891.527 3.659 1.438 5.176L2 22l5.006-1.313A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
-                </svg>
-              </div>
-              <span class="text-xs text-gray-700 font-medium">Send booking details and trip updates on WhatsApp</span>
-            </div>
-
-            <!-- GOGOCamping Green Toggle Switch -->
-            <label class="relative inline-flex items-center cursor-pointer select-none">
+          <label class="mt-5 flex items-center justify-between gap-4 cursor-pointer select-none">
+            <span class="flex items-center gap-2.5 text-sm font-medium text-gray-800">
+              <svg class="w-6 h-6 shrink-0 fill-[#25D366]" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.974.554 1.765.82 2.796.82 3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.588-5.766-5.768-5.766zm3.385 8.163c-.145.408-.847.777-1.18.825-.333.048-.769.071-2.457-.629-1.921-.798-3.149-2.763-3.245-2.89-.096-.128-.775-1.032-.775-1.968 0-.936.488-1.396.662-1.587.174-.191.381-.239.508-.239s.254.004.364.01c.119.006.277-.045.433.329.163.389.554 1.349.602 1.448.048.099.08.215.016.342-.064.128-.096.208-.191.319-.096.112-.202.25-.288.335-.096.096-.197.2-.085.392.112.191.498.82 1.069 1.328.736.654 1.356.857 1.547.953.191.096.303.08.415-.048.112-.128.48-.56.608-.752.128-.191.254-.16.425-.096.171.064 1.082.51 1.267.603.185.093.308.14.354.218.046.078.046.452-.099.86zM12 2C6.477 2 2 6.477 2 12c0 1.891.527 3.659 1.438 5.176L2 22l5.006-1.313A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+              Send booking details and trip updates on WhatsApp
+            </span>
+            <span class="relative inline-flex shrink-0">
               <input type="checkbox" checked class="sr-only peer" id="whatsappToggle">
-              <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#164e3f]"></div>
-            </label>
-          </div>
-        </div>
+              <span class="w-11 h-6 bg-gray-300 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-[#164e3f] peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#164e3f]"></span>
+            </span>
+          </label>
+        </section>
 
         <!-- ================= OTHER CAMPERS: name, age, phone (each gets a WhatsApp link to upload Aadhaar) ================= -->
-        <div id="otherCampersSection" class="bg-white rounded-2xl p-5 border border-gray-200 shadow-2xs space-y-3.5">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h4 class="text-base font-bold text-gray-900 flex items-center gap-2"><i data-lucide="users" class="w-4.5 h-4.5 text-[#164e3f]"></i> <span id="otherCampersTitle">Other campers</span></h4>
-              <p id="otherCampersSub" class="text-xs text-gray-500">Name, age and WhatsApp number of everyone else in your group.</p>
-            </div>
-            <span id="otherCampersCount" class="text-[10px] font-extrabold uppercase text-[#164e3f] bg-[#f7f3e8] border border-[#164e3f]/20 px-2 py-0.5 rounded-full shrink-0">0 campers</span>
+        <section id="otherCampersSection" class="bf-section">
+          <div class="flex items-baseline justify-between gap-3">
+            <h4 id="otherCampersTitle" class="bf-title">Other campers</h4>
+            <span id="otherCampersCount" class="text-sm font-semibold text-gray-600 shrink-0">0 campers</span>
           </div>
-          <div id="otherCampersList" class="space-y-3"></div>
-          <div class="flex items-start gap-3 p-3 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-xs text-gray-700">
-            <span class="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
-            <span id="otherCampersNote">Each camper gets a WhatsApp message 24 hours before check-in with a link to upload their Aadhaar card photo.</span>
-          </div>
-        </div>
+          <p id="otherCampersSub" class="bf-sub">Name, age and WhatsApp number of everyone else in your group.</p>
+          <div id="otherCampersList" class="mt-1"></div>
+          <p id="otherCampersNote" class="mt-4 text-sm text-gray-700 bg-[#f7f3e8] rounded-xl px-4 py-3">Each camper gets a WhatsApp message 24 hours before check-in with a link to upload their Aadhaar card photo.</p>
+        </section>
 
-        <!-- ================= SECTION 2: ID VERIFICATION ================= -->
-        <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-2xs space-y-3.5">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h4 class="text-base font-bold text-gray-900 flex items-center gap-2"><i data-lucide="id-card" class="w-4.5 h-4.5 text-[#164e3f]"></i> Team leader ID</h4>
-              <p class="text-xs text-gray-500">Mandatory at the campsite. Enter your Aadhaar number <b>or</b> upload any government ID.</p>
-            </div>
-            <span class="text-[10px] font-extrabold uppercase text-[#164e3f] bg-[#f7f3e8] border border-[#164e3f]/20 px-2 py-0.5 rounded-full shrink-0">Step 2 of 2</span>
+        <!-- ================= TEAM LEADER ID: number or a photo ================= -->
+        <section id="idSection" class="bf-section">
+          <h4 class="bf-title">Team leader ID</h4>
+          <p class="bf-sub">Needed for entry at the campsite. Choose one way to add it.</p>
+
+          <div class="bf-tabs" role="group" aria-label="How to add the ID">
+            <button type="button" data-id-way="number" aria-pressed="true">Aadhaar number</button>
+            <button type="button" data-id-way="upload" aria-pressed="false">Upload ID photo</button>
           </div>
 
-          <div class="rounded-xl border border-gray-300 px-3.5 py-2 bg-white focus-within:border-[#164e3f]">
-            <span class="text-[10px] text-gray-500 font-medium block leading-tight">Aadhaar number</span>
-            <input type="text" id="aadhaarInput" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="XXXX XXXX XXXX" class="w-full text-sm font-medium text-gray-900 focus:outline-none placeholder-gray-400 bg-transparent mt-0.5 tracking-widest">
+          <div id="idWayNumber" class="bf-field mt-4">
+            <label for="aadhaarInput">Aadhaar number</label>
+            <input type="text" id="aadhaarInput" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0000 0000 0000" aria-describedby="aadhaarHint" class="bf-input bf-input--id">
+            <p id="aadhaarHint" class="bf-hint" hidden></p>
           </div>
 
-          <div class="flex items-center gap-3 text-[11px] font-bold text-gray-400 uppercase"><span class="h-px flex-1 bg-gray-200"></span>or<span class="h-px flex-1 bg-gray-200"></span></div>
+          <div id="idWayUpload" class="mt-4" hidden>
+            <label for="idUpload" id="idDrop" class="bf-drop">
+              <img id="idUploadThumb" alt="" class="hidden">
+              <i data-lucide="upload" id="idUploadIcon" aria-hidden="true"></i>
+              <span class="min-w-0 flex-1">
+                <span id="idUploadLabel" class="block text-[15px] font-bold text-gray-900 truncate">Choose a photo or PDF</span>
+                <span id="idUploadSub" class="block text-sm text-gray-600">Aadhaar or any government ID, up to 5 MB</span>
+              </span>
+              <input type="file" id="idUpload" accept="image/jpeg,image/png,application/pdf" class="sr-only">
+            </label>
+            <button type="button" id="idUploadRemove" class="bf-link mt-2" hidden>Remove file</button>
+            <p id="idUploadError" role="alert" class="bf-hint is-bad" hidden></p>
+          </div>
 
-          <label for="idUpload" class="relative flex items-center gap-3 p-3 rounded-xl border-2 border-dashed border-gray-300 hover:border-[#164e3f] bg-gray-50/60 cursor-pointer transition">
-            <span class="w-9 h-9 rounded-lg bg-white border border-gray-200 text-[#164e3f] flex items-center justify-center shrink-0"><i data-lucide="upload" class="w-4 h-4"></i></span>
-            <span class="min-w-0 flex-1">
-              <span id="idUploadLabel" class="block text-sm font-bold text-gray-800 truncate">Upload Aadhaar / ID</span>
-              <span class="block text-[11px] text-gray-500">JPG, PNG or PDF · up to 5 MB</span>
-            </span>
-            <span class="text-xs font-extrabold text-[#164e3f] shrink-0">Browse</span>
-            <input type="file" id="idUpload" accept="image/jpeg,image/png,application/pdf" class="sr-only">
-          </label>
-
-          <p id="leadFormError" class="hidden text-xs font-bold text-red-600 flex items-center gap-1"></p>
-          <p class="text-[10px] text-gray-400">Your ID is used only for campsite entry verification. Only the last 4 digits of Aadhaar are stored with the booking.</p>
-        </div>
+          <p class="mt-4 flex items-start gap-2 text-[13px] text-gray-600"><i data-lucide="lock" class="w-4 h-4 mt-0.5 shrink-0"></i> Used only for entry at the campsite. Only the last 4 digits of the Aadhaar number are saved.</p>
+        </section>
       </div>
 
-      <!-- Modal Sticky Footer -->
-      <div class="bg-white px-6 py-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4 shrink-0">
-        <div>
-          <span class="text-xs text-gray-500 block">Total Payable (Inclusive of GST)</span>
-          <span id="modalBottomTotal" class="text-xl sm:text-2xl font-black text-[#164e3f]">₹2,900</span>
+      <!-- Total and next step -->
+      <div class="px-5 sm:px-7 py-4 border-t border-gray-200 flex items-center justify-between gap-4 shrink-0">
+        <div class="min-w-0">
+          <span id="modalBottomTotal" class="block text-xl sm:text-2xl font-black text-[#164e3f] leading-tight">₹2,900</span>
+          <span class="text-xs sm:text-sm text-gray-600 block">Total, inclusive of GST</span>
         </div>
-        <button id="confirmRedirectBtn" class="bg-[#164e3f] hover:bg-[#0f382d] text-white font-bold py-3.5 px-8 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-950/20 transition active:scale-95 text-sm sm:text-base">
-          <span>Confirm &amp; Proceed to Pay</span>
+        <button id="confirmRedirectBtn" type="button" class="bg-[#164e3f] hover:bg-[#0f382d] text-white font-bold py-3.5 px-5 sm:px-8 rounded-xl flex items-center justify-center gap-2 transition active:scale-95 text-sm sm:text-base">
+          <span class="whitespace-nowrap"><span class="hidden sm:inline">Confirm &amp; </span>Proceed to Pay</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1054,227 +1004,118 @@
   </div>
 
   <!-- ================= GOGOCAMPING PAYMENT METHOD & CHECKOUT MODAL ================= -->
-  <div id="paymentModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl relative border border-gray-200 overflow-hidden [overflow:clip] animate-fade-in my-auto">
-      
-      <!-- Modal Header -->
-      <div class="bg-[#164e3f] text-white px-6 py-4 flex items-center justify-between shrink-0 shadow-sm">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-xs">
-            <i data-lucide="credit-card" class="w-5 h-5 text-emerald-300"></i>
-          </div>
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold leading-tight">Choose Payment Method</h3>
-            <p class="text-xs text-emerald-200">Step 2 of 2 • Review package, add-ons &amp; pay securely</p>
-          </div>
-        </div>
-        <button id="closePaymentModalBtn" class="text-emerald-200 hover:text-white p-2 rounded-full hover:bg-white/10 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <!-- Styles: .bf-* and .pay-* in styles/pages/rental.css.
+       Desktop: payment on the left, booking + total + Pay on the right. Phone: one column, total + Pay fixed at the bottom. -->
+  <div id="paymentModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle" class="bf pay bg-white sm:rounded-3xl max-w-4xl w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] shadow-2xl relative overflow-hidden [overflow:clip] animate-fade-in my-auto">
+
+      <div class="pay-head">
+        <button type="button" id="payBackBtn" class="pay-back"><i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>Camper details</button>
+        <h3 id="paymentModalTitle" class="text-xl sm:text-2xl text-gray-900 leading-tight">How would you like to pay?</h3>
       </div>
+      <button id="closePaymentModalBtn" type="button" aria-label="Close" class="pay-close"><i data-lucide="x" class="w-5 h-5"></i></button>
 
-      <!-- Modal Body (Grid: Left Order Customizer + Right Payment Methods) -->
-      <div class="overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- LEFT COLUMN: Clean Unified Order Summary (Lg: 6 Cols) -->
-        <div class="lg:col-span-6 space-y-4">
-          
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-              <i data-lucide="shopping-bag" class="w-4 h-4 text-[#164e3f]"></i>
-              Order Summary
-            </h4>
-          </div>
+      <div class="pay-body bf-body">
+        <!-- ================= BOOKING ================= -->
+        <aside class="pay-side bf-body" aria-label="Your booking">
+          <img src="camp_1-sm.jpg" alt="" class="pay-photo">
+          <div class="pay-side__in">
+            <p id="payModalPackageName" class="pay-name">1 Person Camping Tent</p>
+            <p id="payModalBrief" class="pay-brief"></p>
+            <dl id="payRows" class="pay-rows">
+              <div><dt>Check-in</dt><dd id="payModalDate">Not selected</dd></div>
+              <div><dt>Campers</dt><dd id="payModalCamperCount">1 person</dd></div>
+              <div><dt>Price</dt><dd id="payModalRate">₹2,900 per person</dd></div>
+              <div><dt>Food</dt><dd><span id="payModalFood">Not selected</span> <span class="pay-free">included</span></dd></div>
+              <div id="payModalKidsRow"><dt>Children under 4</dt><dd><span id="payModalKids">0</span> <span class="pay-free">free</span></dd></div>
+              <div id="payModalEventsRow" class="hidden"><dt>Events</dt><dd id="payModalEvents"></dd></div>
+            </dl>
+            <button type="button" id="payMoreBtn" class="bf-link pay-more" aria-expanded="false" aria-controls="payRows">See booking details</button>
 
-          <!-- Unified Order Card -->
-          <div class="bg-[#f7f3e8]/70 border border-[#164e3f]/20 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
-            
-            <!-- Package Header & Subtotal -->
-            <div class="flex items-start justify-between">
-              <div>
-                <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Selected Package</span>
-                <h5 id="payModalPackageName" class="text-base font-black text-gray-900 mt-1">1 Person Camping Tent</h5>
-                <p id="payModalRate" class="text-xs text-gray-500 mt-0.5">₹2,900 per person (Inclusive of GST)</p>
-              </div>
-              <span id="payModalPackageSubtotal" class="text-lg font-black text-[#164e3f]">₹2,900</span>
-            </div>
-
-            <!-- Total Campers Display (Read-only Badge, no modification on payment page) -->
-            <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-200 shadow-2xs">
-              <span class="text-xs font-bold text-gray-800">Total Campers:</span>
-              <span id="payModalCamperCount" class="font-extrabold text-[#164e3f] bg-emerald-50 border border-emerald-200/80 px-3.5 py-1 rounded-lg text-xs tracking-wide select-none">1 Person</span>
-            </div>
-
-            <!-- Food Preference (included) -->
-            <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-200 shadow-2xs">
-              <span class="text-xs font-bold text-gray-800">Food:</span>
-              <span class="text-xs"><span id="payModalFood" class="font-extrabold text-[#164e3f]">Not selected</span> <span class="text-gray-500">· included</span></span>
-            </div>
-
-            <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-200 shadow-2xs">
-              <span class="text-xs font-bold text-gray-800">Children under 4:</span>
-              <span class="text-xs"><span id="payModalKids" class="font-extrabold text-[#164e3f]">0</span> <span class="text-gray-500">· free</span></span>
-            </div>
-
-            <!-- Team leader Aadhaar / ID verification tick -->
-            <div id="payModalIdRow" class="flex items-center justify-between gap-3 p-3 rounded-xl border shadow-2xs">
-              <span class="flex items-center gap-2.5 min-w-0">
-                <span id="payModalIdIcon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-white text-sm font-black">✓</span>
-                <span class="min-w-0">
-                  <span class="block text-xs font-bold text-gray-800">Team leader Aadhaar / ID</span>
-                  <span id="payModalIdText" class="block text-[11px] text-gray-500 truncate"></span>
-                </span>
+            <!-- Team leader Aadhaar / ID: added or still needed -->
+            <div id="payModalIdRow" class="pay-id">
+              <span id="payModalIdIcon" class="pay-id__icon" aria-hidden="true">✓</span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-bold text-gray-900">Team leader ID</span>
+                <span id="payModalIdText" class="block text-[13px] text-gray-700 break-words"></span>
               </span>
-              <img id="payModalIdThumb" class="hidden w-12 h-9 rounded-md object-cover border border-gray-200 shrink-0" alt="Uploaded ID">
-              <button type="button" id="payModalIdAdd" class="hidden text-xs font-extrabold text-[#164e3f] underline shrink-0">Add now</button>
+              <img id="payModalIdThumb" class="hidden w-12 h-9 rounded-md object-cover shrink-0" alt="Uploaded ID">
+              <button type="button" id="payModalIdAdd" class="hidden bf-link shrink-0">Add</button>
             </div>
-
-            <div id="payModalEventsRow" class="hidden flex items-start justify-between gap-3 p-3 bg-purple-50 rounded-xl border border-purple-200 shadow-2xs">
-              <span class="text-xs font-bold text-gray-800 shrink-0">Events &amp; activities:</span>
-              <span id="payModalEvents" class="text-xs font-extrabold text-purple-800 text-right"></span>
-            </div>
-
             <div id="payModalAddonsList" class="hidden"></div>
             <div id="payModalAddPicker" class="hidden"></div>
+          </div>
+        </aside>
 
-            <!-- Subtotal + GST -->
-            <div class="p-3 bg-white rounded-xl border border-gray-200 shadow-2xs space-y-1.5 text-xs">
-              <div class="flex justify-between"><span class="text-gray-600">Subtotal (Inclusive of GST)</span><span id="payModalSubtotalEx" class="font-bold text-gray-900">₹0</span></div>
-              <div class="flex justify-between"><span class="text-gray-600">GST included (<span class="gst-pct">18</span>%)</span><span id="payModalGst" class="font-bold text-gray-900">₹0</span></div>
-            </div>
+        <!-- ================= PAYMENT METHOD ================= -->
+        <section class="pay-main bf-body">
+          <div class="pay-tiles" role="group" aria-label="Payment method">
+              <button type="button" id="tabPayQr" class="pay-tile" aria-pressed="true" aria-controls="payViewQr"><i data-lucide="qr-code" aria-hidden="true"></i>Scan QR</button>
+              <button type="button" id="tabPayUpi" class="pay-tile" aria-pressed="false" aria-controls="payViewUpi"><i data-lucide="smartphone" aria-hidden="true"></i>UPI ID</button>
+              <button type="button" id="tabPayCard" class="pay-tile" aria-pressed="false" aria-controls="payViewCard"><i data-lucide="credit-card" aria-hidden="true"></i>Card</button>
+          </div>
 
-            <!-- Total Amount Row inside Summary -->
-            <div class="pt-3 border-t border-[#164e3f]/15 flex items-center justify-between bg-white p-3 rounded-xl border border-emerald-200 shadow-2xs">
-              <div>
-                <span class="text-xs font-bold text-gray-900 block">Total Payable</span>
-                <span class="text-[10px] text-gray-500">(Inclusive of GST)</span>
+          <div class="pay-panel">
+            <div id="payViewQr" class="pay-qr">
+              <img src="payment.png" alt="GOGOCamping UPI QR code">
+              <div class="min-w-0">
+                <ol class="pay-steps">
+                  <li>Open GPay, PhonePe, Paytm or BHIM.</li>
+                  <li>Scan the code and pay <b id="payQrAmount">₹2,900</b>.</li>
+                  <li>Come back and press <b>I've paid</b>.</li>
+                </ol>
+                <div class="pay-copy">
+                  <span class="min-w-0"><span class="block text-[13px] text-gray-600">Or pay to this UPI ID</span><span class="block text-[15px] font-bold text-gray-900">gogocamping@upi</span></span>
+                  <button type="button" id="copyUpiBtn">Copy</button>
+                </div>
               </div>
-              <span id="payModalTotalAmount" class="text-2xl font-black text-[#164e3f]">₹2,900</span>
             </div>
 
-          </div>
-
-        </div>
-
-        <!-- RIGHT COLUMN: Payment Method Options & Default QR Code (Lg: 6 Cols) -->
-        <div class="lg:col-span-6 space-y-4">
-          
-          <h4 class="text-sm font-extrabold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-            <i data-lucide="shield-check" class="w-4 h-4 text-[#164e3f]"></i>
-            Select Payment Option
-          </h4>
-
-          <!-- Payment Tabs Selector -->
-          <div class="grid grid-cols-3 gap-2 p-1.5 bg-gray-100 rounded-2xl border border-gray-200">
-            <button type="button" id="tabPayQr" class="pay-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-gray-600 hover:text-gray-900">
-              <i data-lucide="qr-code" class="w-4 h-4"></i>
-              <span>UPI QR Code</span>
-            </button>
-            <button type="button" id="tabPayUpi" class="pay-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-gray-600 hover:text-gray-900">
-              <i data-lucide="smartphone" class="w-4 h-4"></i>
-              <span>UPI App / VPA</span>
-            </button>
-            <button type="button" id="tabPayCard" class="pay-tab active py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-[#164e3f] shadow-xs">
-              <i data-lucide="credit-card" class="w-4 h-4"></i>
-              <span>Card / ATM</span>
-            </button>
-          </div>
-
-          <!-- TAB 1 CONTENT: Instant UPI QR Code View (Hidden) -->
-          <div id="payViewQr" class="hidden bg-white border-2 border-emerald-600/30 rounded-2xl p-5 text-center space-y-4 shadow-sm relative overflow-hidden">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-              <span>Scan QR to Pay with any UPI App</span>
-            </div>
-
-            <!-- QR Code Graphic Container -->
-            <div class="relative w-52 h-52 mx-auto bg-white p-2.5 rounded-2xl border-2 border-[#164e3f] shadow-md flex items-center justify-center overflow-hidden">
-              <img src="payment.png" alt="GOGOCamping UPI QR Code" class="w-full h-full object-contain rounded-xl">
-            </div>
-
-            <!-- UPI Apps Supported Bar -->
-            <div class="flex items-center justify-center gap-3 py-1">
-              <span class="text-[11px] font-bold text-gray-500">Scan &amp; Pay with:</span>
-              <span class="text-xs font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">GPay</span>
-              <span class="text-xs font-black text-purple-600 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">PhonePe</span>
-              <span class="text-xs font-black text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Paytm</span>
-              <span class="text-xs font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">BHIM</span>
-            </div>
-
-            <!-- UPI ID & Copy -->
-            <div class="bg-gray-50 p-2.5 rounded-xl border border-gray-200 flex items-center justify-between text-xs">
-              <div class="text-left">
-                <span class="text-[10px] text-gray-400 block font-medium">GOGOCamping Official UPI ID</span>
-                <span class="font-bold text-gray-900">gogocamping@upi</span>
+            <div id="payViewUpi" class="hidden">
+              <div class="bf-field">
+                <label for="vpaInput">Your UPI ID</label>
+                <input type="text" id="vpaInput" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="name@okaxis" aria-describedby="vpaInputHint" class="bf-input">
+                <p id="vpaInputHint" class="bf-hint" hidden></p>
               </div>
-              <button type="button" id="copyUpiBtn" class="text-xs font-bold text-[#164e3f] bg-white border border-[#164e3f]/30 hover:bg-[#164e3f] hover:text-white px-2.5 py-1 rounded-lg transition">
-                Copy UPI ID
-              </button>
+              <p class="mt-3 text-sm text-gray-600">You will get a payment request in your UPI app. Approve it there to finish.</p>
             </div>
 
-            <p class="text-[11px] text-gray-500">
-              ⚡ Open any UPI app on your phone and scan QR to complete booking payment.
-            </p>
-          </div>
-
-          <!-- TAB 2 CONTENT: UPI App / VPA View (Hidden) -->
-          <div id="payViewUpi" class="hidden bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-            <label class="block text-xs font-bold text-gray-800">Enter your UPI ID / VPA</label>
-            <div class="rounded-xl border border-gray-300 p-2.5 focus-within:border-[#164e3f]">
-              <input type="text" id="vpaInput" placeholder="e.g. mobile@upi or username@okaxis" class="w-full text-sm font-semibold text-gray-900 focus:outline-none">
-            </div>
-            <p class="text-[11px] text-gray-400">A payment collect request will be sent to your UPI app.</p>
-          </div>
-
-          <!-- TAB 3 CONTENT: Credit/Debit Card View (Default Selected) -->
-          <div id="payViewCard" class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3 shadow-2xs">
-            <div>
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">Card Number</label>
-              <input type="text" placeholder="4532 •••• •••• 8912" class="w-full p-2.5 border border-gray-300 rounded-xl text-xs font-medium focus:outline-none">
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-gray-700 mb-1">Expiry Date</label>
-                <input type="text" placeholder="MM/YY" class="w-full p-2.5 border border-gray-300 rounded-xl text-xs font-medium focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-gray-700 mb-1">CVV</label>
-                <input type="password" placeholder="•••" class="w-full p-2.5 border border-gray-300 rounded-xl text-xs font-medium focus:outline-none">
+            <div id="payViewCard" class="hidden">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bf-field col-span-2">
+                  <label for="cardNumber">Card number</label>
+                  <input type="text" id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000" aria-describedby="cardNumberHint" class="bf-input">
+                  <p id="cardNumberHint" class="bf-hint" hidden></p>
+                </div>
+                <div class="bf-field">
+                  <label for="cardExpiry">Expiry date</label>
+                  <input type="text" id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" aria-describedby="cardExpiryHint" class="bf-input">
+                  <p id="cardExpiryHint" class="bf-hint" hidden></p>
+                </div>
+                <div class="bf-field">
+                  <label for="cardCvv">CVV</label>
+                  <input type="password" id="cardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="3 or 4 digits" aria-describedby="cardCvvHint" class="bf-input">
+                  <p id="cardCvvHint" class="bf-hint" hidden></p>
+                </div>
               </div>
             </div>
           </div>
-
-          <!-- TAB 4 CONTENT: Net Banking View (Hidden) -->
-          <div id="payViewNet" class="hidden bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
-            <label class="block text-xs font-bold text-gray-800">Select Bank</label>
-            <select class="w-full p-2.5 border border-gray-300 rounded-xl text-xs font-bold text-gray-800 focus:outline-none">
-              <option>State Bank of India (SBI)</option>
-              <option>HDFC Bank</option>
-              <option>ICICI Bank</option>
-              <option>Axis Bank</option>
-              <option>Kotak Mahindra Bank</option>
-            </select>
-          </div>
-
-          <!-- Final Payment Action Button -->
-          <button 
-            type="button" 
-            id="payNowBtn" 
-            class="w-full bg-[#164e3f] hover:bg-[#0f382d] active:scale-[0.99] text-white font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-emerald-950/20 transition duration-200 text-base sm:text-lg"
-          >
-            <i data-lucide="lock" class="w-5 h-5 text-emerald-300"></i>
-            <span>Pay <span id="payBtnAmount">₹2,900</span> (Inclusive of GST) &amp; Complete Booking</span>
-            <i data-lucide="arrow-right" class="w-5 h-5"></i>
-          </button>
 
           <!-- No refund on cancellation (moved here from the booking policy) -->
-          <div class="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">
-            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
-            <span><b>No refund on cancellation – 100% of the amount is deducted.</b> Once a booking is paid it cannot be refunded, whatever the reason for cancelling. This is also printed on your ticket / receipt.</span>
-          </div>
-
-        </div>
-
+          <p class="pay-refund"><b>No refund on cancellation.</b> 100% of the amount is deducted, whatever the reason for cancelling. This is also printed on your ticket / receipt.</p>
+        </section>
       </div>
+
+      <!-- Total and pay -->
+      <div class="pay-foot">
+        <div class="pay-total">
+          <span class="pay-total__label">Total</span>
+          <span id="payModalTotalAmount" class="pay-total__sum">₹2,900</span>
+          <span class="pay-total__gst">Includes <span id="payModalGst">₹442</span> GST<span class="pay-total__pct"> (<span class="gst-pct">18</span>%)</span></span>
+        </div>
+        <button type="button" id="payNowBtn" class="pay-btn"></button>
+      </div>
+
     </div>
   </div>
 
@@ -2003,5 +1844,5 @@
   <script src="demo-data.js?v=1"></script>
   <script src="calendar.js?v=6"></script>
   <script src="../events/events-data.js?v=4"></script>
-  <script src="app.js?v=41"></script>
+  <script src="app.js?v=47"></script>
   <script src="../scroll-lock.js"></script>
