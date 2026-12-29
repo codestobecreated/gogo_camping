@@ -200,8 +200,9 @@
         <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-gray-100 shadow-sm border border-gray-100 group">
           <img 
             id="mainGalleryImg" 
-            src="tent_1.jpg" 
-            alt="4 Person Camping Tent Lakeside Sunset"
+            src="camp_1.jpg"
+            alt="Orange and grey tents pitched along the tree line"
+            style="object-position:50% 60%"
             class="w-full h-full object-cover object-center transition-all duration-300 select-none cursor-zoom-in"
           >
 
@@ -232,56 +233,55 @@
           </button>
         </div>
 
-        <!-- 5 Thumbnail Gallery Strip -->
-        <div class="grid grid-cols-5 gap-2.5 sm:gap-3">
-          <!-- Thumb 1 -->
-          <button 
-            class="thumb-item active relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all duration-150 focus:outline-none"
+        <!-- Thumbnail strip (same order as galleryImages in app.js) -->
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+          <button
+            class="thumb-item active relative aspect-[4/3] rounded-xl overflow-hidden border-2 hover:opacity-100 transition-all duration-150 focus:outline-none"
             data-index="0"
-            data-src="tent_1.jpg"
-            title="Lakeside Sunset Tent with Campfire"
+            title="Orange and grey tents pitched along the tree line"
+            aria-label="Show photo: Orange and grey tents pitched along the tree line"
           >
-            <img src="tent_1.jpg" alt="Thumbnail 1" class="w-full h-full object-cover">
+            <img src="camp_1-sm.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 60%">
           </button>
-
-          <!-- Thumb 2 -->
-          <button 
-            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
+          <button
+            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
             data-index="1"
-            data-src="tent_2.jpg"
-            title="Front Door Open Interior View"
+            title="Row of tents beside the campsite path"
+            aria-label="Show photo: Row of tents beside the campsite path"
           >
-            <img src="tent_2.jpg" alt="Thumbnail 2" class="w-full h-full object-cover">
+            <img src="camp_2-sm.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 75%">
           </button>
-
-          <!-- Thumb 3 -->
-          <button 
-            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
+          <button
+            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
             data-index="2"
-            data-src="tent_3.jpg"
-            title="Packed Duffel Carry Bag"
+            title="Campers gathered around the evening campfire"
+            aria-label="Show photo: Campers gathered around the evening campfire"
           >
-            <img src="tent_3.jpg" alt="Thumbnail 3" class="w-full h-full object-cover">
+            <img src="camp_3-sm.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 60%">
           </button>
-
-          <!-- Thumb 4 -->
-          <button 
-            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
+          <button
+            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
             data-index="3"
-            data-src="tent_4.jpg"
-            title="Waterproof Seam & Guyline Tensioner Detail"
+            title="Kayaking on the lake in a yellow kayak"
+            aria-label="Show photo: Kayaking on the lake in a yellow kayak"
           >
-            <img src="tent_4.jpg" alt="Thumbnail 4" class="w-full h-full object-cover">
+            <img src="camp_5-sm.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 10%">
           </button>
-
-          <!-- Thumb 5 -->
-          <button 
-            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
+          <button
+            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
             data-index="4"
-            data-src="tent_5.jpg"
-            title="Night Illuminated Camping Tent"
+            title="Blue hills under evening clouds"
+            aria-label="Show photo: Blue hills under evening clouds"
           >
-            <img src="tent_5.jpg" alt="Thumbnail 5" class="w-full h-full object-cover">
+            <img src="camp_6-sm.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 50%">
+          </button>
+          <button
+            class="thumb-item relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-gray-200 opacity-80 hover:opacity-100 transition-all duration-150 focus:outline-none"
+            data-index="5"
+            title="Sunset light through the thatched dining hut"
+            aria-label="Show photo: Sunset light through the thatched dining hut"
+          >
+            <img src="camp_7-sm.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 50%">
           </button>
         </div>
 
@@ -302,17 +302,9 @@
             </span>
           </div>
 
-          <!-- Responsive YouTube Embed -->
+          <!-- Camp video: public/rental/camp-video.mp4 (loads only when played) -->
           <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-inner border border-gray-100">
-            <iframe 
-              class="w-full h-full" 
-              src="https://www.youtube.com/embed/ETORWgahumI" 
-              title="OutdoorTrips Tent Setup Video" 
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-              referrerpolicy="strict-origin-when-cross-origin" 
-              allowfullscreen
-            ></iframe>
+            <video class="w-full h-full object-cover" src="./camp-video.mp4" poster="./camp-video-poster.jpg" controls playsinline preload="none" aria-label="GOGOCamping video: kayaking on the lake"></video>
           </div>
         </div>
 
@@ -353,10 +345,10 @@
             </h1>
             <div class="text-right">
               <span id="currentPriceDisplay"
-                class="block text-3xl sm:text-4xl font-extrabold text-[#164e3f] tracking-tight">₹2,399</span>
+                class="block text-3xl sm:text-4xl font-extrabold text-[#164e3f] tracking-tight">₹2,900</span>
               <span id="originalPriceDisplay"
-                class="hidden text-sm sm:text-base font-semibold text-gray-400 line-through mt-0.5">₹2,499</span>
-              <span class="block text-xs sm:text-sm font-bold text-gray-500 mt-0.5">+ GST <span class="gst-pct">18</span>%</span>
+                class="hidden text-sm sm:text-base font-semibold text-gray-400 line-through mt-0.5">₹2,900</span>
+              <span class="block text-xs sm:text-sm font-bold text-gray-500 mt-0.5">(Inclusive of GST)</span>
             </div>
           </div>
 
@@ -446,8 +438,8 @@
                 data-persons="1" 
                 data-name="1 Person Camping Tent" 
                 data-desc="Ultra-compact, lightweight solo tent – ideal for solo campers, trekkers and bikepackers."
-                data-original="3199" 
-                data-price="2399"
+                data-original="2900" 
+                data-price="2900"
               >
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-[10px] uppercase font-extrabold text-emerald-800">Solo</span>
@@ -457,7 +449,7 @@
                 <div class="mt-1.5 flex items-baseline gap-1.5 flex-wrap">
                   <span class="pkg-price text-sm font-extrabold text-[#164e3f]">₹0</span>
                   <span class="pkg-orig hidden text-[11px] text-gray-400 line-through">₹0</span>
-                  <span class="text-[10px] font-semibold text-gray-500 whitespace-nowrap">+ GST</span>
+                  <span class="text-[10px] font-semibold text-gray-500">(Inclusive of GST)</span>
                 </div>
               </button>
 
@@ -468,8 +460,8 @@
                 data-persons="2" 
                 data-name="2 Person Camping Tent" 
                 data-desc="Cozy, weather-resistant duo tent – perfect for couples and hiking duos seeking adventure."
-                data-original="6398" 
-                data-price="4798"
+                data-original="5800" 
+                data-price="5800"
               >
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-[10px] uppercase font-bold text-gray-400 group-hover:text-[#164e3f]">Couple</span>
@@ -479,7 +471,7 @@
                 <div class="mt-1.5 flex items-baseline gap-1.5 flex-wrap">
                   <span class="pkg-price text-sm font-extrabold text-[#164e3f]">₹0</span>
                   <span class="pkg-orig hidden text-[11px] text-gray-400 line-through">₹0</span>
-                  <span class="text-[10px] font-semibold text-gray-500 whitespace-nowrap">+ GST</span>
+                  <span class="text-[10px] font-semibold text-gray-500">(Inclusive of GST)</span>
                 </div>
               </button>
 
@@ -490,8 +482,8 @@
                 data-persons="3" 
                 data-name="3 Person Camping Tent" 
                 data-desc="Roomy three-person tent with extra vestibule storage – great for friends and small groups."
-                data-original="9597" 
-                data-price="7197"
+                data-original="8700" 
+                data-price="8700"
               >
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-[10px] uppercase font-bold text-gray-400 group-hover:text-[#164e3f]">Trio</span>
@@ -501,7 +493,7 @@
                 <div class="mt-1.5 flex items-baseline gap-1.5 flex-wrap">
                   <span class="pkg-price text-sm font-extrabold text-[#164e3f]">₹0</span>
                   <span class="pkg-orig hidden text-[11px] text-gray-400 line-through">₹0</span>
-                  <span class="text-[10px] font-semibold text-gray-500 whitespace-nowrap">+ GST</span>
+                  <span class="text-[10px] font-semibold text-gray-500">(Inclusive of GST)</span>
                 </div>
               </button>
 
@@ -512,8 +504,8 @@
                 data-persons="4" 
                 data-name="4 Person Camping Tent" 
                 data-desc="Spacious, durable and easy to set up – perfect for family trips, weekend getaways and outdoor adventures."
-                data-original="12796" 
-                data-price="9596"
+                data-original="11600" 
+                data-price="11600"
               >
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-[10px] uppercase font-bold text-gray-400 group-hover:text-[#164e3f]">Popular</span>
@@ -523,7 +515,7 @@
                 <div class="mt-1.5 flex items-baseline gap-1.5 flex-wrap">
                   <span class="pkg-price text-sm font-extrabold text-[#164e3f]">₹0</span>
                   <span class="pkg-orig hidden text-[11px] text-gray-400 line-through">₹0</span>
-                  <span class="text-[10px] font-semibold text-gray-500 whitespace-nowrap">+ GST</span>
+                  <span class="text-[10px] font-semibold text-gray-500">(Inclusive of GST)</span>
                 </div>
               </button> -->
 
@@ -543,9 +535,9 @@
                   <span id="customCardLabel">Custom</span>
                 </div>
                 <div class="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0 min-w-0">
-                  <span class="text-xs font-extrabold text-[#164e3f]"><span id="customCardRate">₹2,499</span><span class="text-[10px] font-normal text-gray-500">/pp</span></span>
-                  <span id="customCardOrig" class="hidden text-[10px] text-gray-400 line-through">₹2,499</span>
-                  <span class="text-[10px] font-semibold text-gray-500 whitespace-nowrap">+ GST</span>
+                  <span class="text-xs font-extrabold text-[#164e3f]"><span id="customCardRate">₹2,900</span><span class="text-[10px] font-normal text-gray-500">/pp</span></span>
+                  <span id="customCardOrig" class="hidden text-[10px] text-gray-400 line-through">₹2,900</span>
+                  <span class="text-[10px] font-semibold text-gray-500">(Inclusive of GST)</span>
                 </div>
               </button>
             </div>
@@ -578,8 +570,8 @@
                   />
                   <button type="button" id="customPersonPlus" class="w-8 h-9 flex items-center justify-center text-[#164e3f] font-black text-lg hover:bg-emerald-50" aria-label="More people">+</button>
                 </div>
-                <span id="customPersonTotal" class="text-sm font-black text-[#164e3f] whitespace-nowrap">= ₹9,996</span>
-                <span class="text-[11px] font-bold text-gray-500 whitespace-nowrap">+ GST</span>
+                <span id="customPersonTotal" class="text-sm font-black text-[#164e3f] whitespace-nowrap">= ₹11,600</span>
+                <span class="text-[11px] font-bold text-gray-500">(Inclusive of GST)</span>
               </div>
             </div>
           </div>
@@ -780,11 +772,11 @@
               </div>
               <div>
                 <span class="text-sm font-bold text-gray-900">Total Price</span>
-                <span class="block sm:inline text-[11px] sm:text-xs text-brand-700 sm:ml-1 font-medium">Food included · + <span class="gst-pct">18</span>% GST at checkout</span>
+                <span class="block sm:inline text-[11px] sm:text-xs text-brand-700 sm:ml-1 font-medium">Food included · (Inclusive of GST)</span>
               </div>
             </div>
             <div class="text-right">
-              <span id="totalPriceDisplay" class="text-2xl sm:text-3xl font-black text-[#0D7A57] tracking-tight">₹2,399</span>
+              <span id="totalPriceDisplay" class="text-2xl sm:text-3xl font-black text-[#0D7A57] tracking-tight">₹2,900</span>
             </div>
           </div>
 
@@ -821,17 +813,9 @@
               </span>
             </div>
 
-            <!-- Responsive YouTube Embed -->
+            <!-- Camp video: public/rental/camp-video.mp4 (loads only when played) -->
             <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-inner border border-gray-100">
-              <iframe 
-                class="w-full h-full" 
-                src="https://www.youtube.com/embed/ETORWgahumI" 
-                title="OutdoorTrips Tent Setup Video" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                referrerpolicy="strict-origin-when-cross-origin" 
-                allowfullscreen
-              ></iframe>
+              <video class="w-full h-full object-cover" src="./camp-video.mp4" poster="./camp-video-poster.jpg" controls playsinline preload="none" aria-label="GOGOCamping video: kayaking on the lake"></video>
             </div>
           </div>
 
@@ -848,11 +832,15 @@
   <footer class="bg-[#F0EADD] border-t border-[#e2d9c5] py-6 text-center text-xs text-gray-500">
     <div class="max-w-[1380px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>&copy; 2026 GOGOCamping. All rights reserved. India's First Astronomy Camping Site.</div>
-      <div class="flex items-center gap-4 text-gray-600">
-        <a href="../#about" class="hover:text-brand-700">About Us</a>
-        <span>•</span>
-        <a href="../#experience" class="hover:text-brand-700">Activities</a>
-        <span>•</span>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-gray-600">
+        <a href="/" class="hover:text-brand-700">Home</a>
+        <span aria-hidden="true">•</span>
+        <a href="/plan-your-visit/" class="hover:text-brand-700">Plan your visit</a>
+        <span aria-hidden="true">•</span>
+        <a href="/gallery/" class="hover:text-brand-700">Gallery</a>
+        <span aria-hidden="true">•</span>
+        <a href="/blogs/" class="hover:text-brand-700">Blogs</a>
+        <span aria-hidden="true">•</span>
         <a href="https://gogocamping.in/#contact" class="hover:text-brand-700">Contact Us</a>
       </div>
     </div>
@@ -886,15 +874,15 @@
           <div>
             <span class="text-gray-500 block text-xs">Selected Gear</span>
             <span class="font-bold text-gray-900"><span id="modalTentLabel">1 Person Camping Tent</span> (<span id="modalTentQty">1 Camper</span>)</span>
-            <span id="modalTentSubtotal" class="text-[#164e3f] font-bold ml-1">₹2,399</span>
+            <span id="modalTentSubtotal" class="text-[#164e3f] font-bold ml-1">₹2,900</span> <span class="text-[10px] text-gray-500">(Inclusive of GST)</span>
             <button type="button" class="change-package-btn block mt-1 text-xs font-bold text-[#164e3f] underline hover:text-emerald-800">Change package</button>
           </div>
           <div id="modalAddonsContainer" class="text-xs text-gray-600 hidden">
             <!-- Dynamically populated selected add-ons -->
           </div>
           <div class="text-right">
-            <span class="text-gray-500 block text-xs">Total (incl. <span class="gst-pct">18</span>% GST)</span>
-            <span id="modalGrandTotal" class="text-base font-extrabold text-[#164e3f]">₹4,799</span>
+            <span class="text-gray-500 block text-xs">Total (Inclusive of GST)</span>
+            <span id="modalGrandTotal" class="text-base font-extrabold text-[#164e3f]">₹2,900</span>
           </div>
         </div>
 
@@ -1053,8 +1041,8 @@
       <!-- Modal Sticky Footer -->
       <div class="bg-white px-6 py-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4 shrink-0">
         <div>
-          <span class="text-xs text-gray-500 block">Total Payable (incl. <span class="gst-pct">18</span>% GST)</span>
-          <span id="modalBottomTotal" class="text-xl sm:text-2xl font-black text-[#164e3f]">₹4,799</span>
+          <span class="text-xs text-gray-500 block">Total Payable (Inclusive of GST)</span>
+          <span id="modalBottomTotal" class="text-xl sm:text-2xl font-black text-[#164e3f]">₹2,900</span>
         </div>
         <button id="confirmRedirectBtn" class="bg-[#164e3f] hover:bg-[#0f382d] text-white font-bold py-3.5 px-8 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-950/20 transition active:scale-95 text-sm sm:text-base">
           <span>Confirm &amp; Proceed to Pay</span>
@@ -1106,9 +1094,9 @@
               <div>
                 <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Selected Package</span>
                 <h5 id="payModalPackageName" class="text-base font-black text-gray-900 mt-1">1 Person Camping Tent</h5>
-                <p id="payModalRate" class="text-xs text-gray-500 mt-0.5">₹2,499 per person + GST</p>
+                <p id="payModalRate" class="text-xs text-gray-500 mt-0.5">₹2,900 per person (Inclusive of GST)</p>
               </div>
-              <span id="payModalPackageSubtotal" class="text-lg font-black text-[#164e3f]">₹2,399</span>
+              <span id="payModalPackageSubtotal" class="text-lg font-black text-[#164e3f]">₹2,900</span>
             </div>
 
             <!-- Total Campers Display (Read-only Badge, no modification on payment page) -->
@@ -1151,17 +1139,17 @@
 
             <!-- Subtotal + GST -->
             <div class="p-3 bg-white rounded-xl border border-gray-200 shadow-2xs space-y-1.5 text-xs">
-              <div class="flex justify-between"><span class="text-gray-600">Subtotal (excl. GST)</span><span id="payModalSubtotalEx" class="font-bold text-gray-900">₹0</span></div>
-              <div class="flex justify-between"><span class="text-gray-600">GST (<span class="gst-pct">18</span>%)</span><span id="payModalGst" class="font-bold text-gray-900">₹0</span></div>
+              <div class="flex justify-between"><span class="text-gray-600">Subtotal (Inclusive of GST)</span><span id="payModalSubtotalEx" class="font-bold text-gray-900">₹0</span></div>
+              <div class="flex justify-between"><span class="text-gray-600">GST included (<span class="gst-pct">18</span>%)</span><span id="payModalGst" class="font-bold text-gray-900">₹0</span></div>
             </div>
 
             <!-- Total Amount Row inside Summary -->
             <div class="pt-3 border-t border-[#164e3f]/15 flex items-center justify-between bg-white p-3 rounded-xl border border-emerald-200 shadow-2xs">
               <div>
                 <span class="text-xs font-bold text-gray-900 block">Total Payable</span>
-                <span class="text-[10px] text-gray-500">Incl. <span class="gst-pct">18</span>% GST</span>
+                <span class="text-[10px] text-gray-500">(Inclusive of GST)</span>
               </div>
-              <span id="payModalTotalAmount" class="text-2xl font-black text-[#164e3f]">₹2,399</span>
+              <span id="payModalTotalAmount" class="text-2xl font-black text-[#164e3f]">₹2,900</span>
             </div>
 
           </div>
@@ -1274,7 +1262,7 @@
             class="w-full bg-[#164e3f] hover:bg-[#0f382d] active:scale-[0.99] text-white font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-emerald-950/20 transition duration-200 text-base sm:text-lg"
           >
             <i data-lucide="lock" class="w-5 h-5 text-emerald-300"></i>
-            <span>Pay <span id="payBtnAmount">₹2,399</span> &amp; Complete Booking</span>
+            <span>Pay <span id="payBtnAmount">₹2,900</span> (Inclusive of GST) &amp; Complete Booking</span>
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
           </button>
 
@@ -1363,16 +1351,16 @@
           <span id="successPayMethod" class="font-bold text-gray-900">Card / ATM</span>
         </div>
         <div class="flex justify-between items-center pt-2 border-t border-gray-200">
-          <span class="text-gray-500 font-medium">Package price <span class="text-gray-400">(excl. GST)</span>:</span>
+          <span class="text-gray-500 font-medium">Package price <span class="text-gray-400">(Inclusive of GST)</span>:</span>
           <span id="successSubtotal" class="font-bold text-gray-900">₹0</span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-gray-500 font-medium">GST (<span id="successGstPct">18</span>%):</span>
+          <span class="text-gray-500 font-medium">GST included (<span id="successGstPct">18</span>%):</span>
           <span id="successGst" class="font-bold text-gray-900">₹0</span>
         </div>
         <div class="flex justify-between items-center pt-2 border-t border-gray-200">
-          <span class="font-bold text-gray-800">Total Amount Paid:</span>
-          <span id="successTotalPaid" class="text-sm font-black text-[#164e3f]">₹2,399</span>
+          <span class="font-bold text-gray-800">Total Amount Paid <span class="text-gray-500 font-semibold">(Inclusive of GST)</span>:</span>
+          <span id="successTotalPaid" class="text-sm font-black text-[#164e3f]">₹2,900</span>
         </div>
         <div class="flex items-start gap-1.5 pt-2 border-t border-dashed border-red-200 text-red-700 font-bold">
           <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
@@ -1439,10 +1427,10 @@
               <div>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Primary Package</span>
                 <h4 id="cartPkgTitle" class="text-sm font-black text-gray-900 mt-0.5">1 Person Camping Tent</h4>
-                <p id="cartPkgRate" class="text-[11px] text-gray-500">₹2,499 per person + GST</p>
+                <p id="cartPkgRate" class="text-[11px] text-gray-500">₹2,900 per person (Inclusive of GST)</p>
               </div>
             </div>
-            <span id="cartPkgSubtotal" class="text-sm font-black text-[#164e3f]">₹2,399</span>
+            <span id="cartPkgSubtotal" class="text-sm font-black text-[#164e3f]">₹2,900</span>
           </div>
 
           <!-- Campers (fixed by the selected package) -->
@@ -1481,8 +1469,8 @@
       <div class="bg-gray-50 border-t border-gray-200 p-4 sm:p-5 space-y-3 shrink-0 shadow-lg">
         <div class="space-y-1.5 text-xs">
           <div class="flex justify-between text-gray-600">
-            <span>Package Subtotal:</span>
-            <span id="cartDrawerPkgTotal" class="font-bold text-gray-900">₹2,399</span>
+            <span>Package Subtotal (Inclusive of GST):</span>
+            <span id="cartDrawerPkgTotal" class="font-bold text-gray-900">₹2,900</span>
           </div>
           <div class="flex justify-between text-gray-600">
             <span>Food (<span id="cartFoodFooter">—</span>):</span>
@@ -1490,12 +1478,12 @@
             <span id="cartDrawerAddonsTotal" class="hidden">₹0</span>
           </div>
           <div class="flex justify-between text-gray-600">
-            <span>GST (<span class="gst-pct">18</span>%):</span>
+            <span>GST included (<span class="gst-pct">18</span>%):</span>
             <span id="cartDrawerGst" class="font-bold text-gray-900">₹0</span>
           </div>
           <div class="flex justify-between items-center pt-2 border-t border-gray-200 text-sm">
-            <span class="font-extrabold text-gray-900">Total Payable Amount:</span>
-            <span id="cartDrawerGrandTotal" class="text-xl font-black text-[#164e3f]">₹2,399</span>
+            <span class="font-extrabold text-gray-900">Total Payable Amount <span class="text-xs font-semibold text-gray-500">(Inclusive of GST)</span>:</span>
+            <span id="cartDrawerGrandTotal" class="text-xl font-black text-[#164e3f]">₹2,900</span>
           </div>
         </div>
 
@@ -1874,14 +1862,14 @@
   <div id="imageLightbox" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 select-none">
     <!-- Top Bar: Counter & Close -->
     <div class="absolute top-0 inset-x-0 flex items-center justify-between px-4 sm:px-6 py-4 text-white">
-      <span id="lightboxCounter" class="text-sm font-bold bg-white/10 px-3 py-1 rounded-full">1 / 5</span>
+      <span id="lightboxCounter" class="text-sm font-bold bg-white/10 px-3 py-1 rounded-full">1 / 6</span>
       <button id="lightboxCloseBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center transition" aria-label="Close image">
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
     </div>
 
     <!-- Large Image -->
-    <img id="lightboxImg" src="tent_1.jpg" alt="GOGOCamping tent photo" class="max-w-full max-h-[78vh] rounded-2xl shadow-2xl object-contain transition-opacity duration-200">
+    <img id="lightboxImg" src="camp_1.jpg" alt="Orange and grey tents pitched along the tree line" class="max-w-full max-h-[78vh] rounded-2xl shadow-2xl object-contain transition-opacity duration-200">
 
     <!-- Prev / Next -->
     <button id="lightboxPrevBtn" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition active:scale-95" aria-label="Previous image">
@@ -1918,7 +1906,7 @@
           <h4 class="font-extrabold text-gray-900">1. Payment &amp; tickets</h4>
           <ul class="list-disc pl-5 mt-1 space-y-1">
             <li>Pay online by <b>QR code / UPI</b> or <b>debit / credit card</b>.</li>
-            <li>Prices are per person and shown <b>excluding GST</b>; <b>18% GST</b> is added at checkout.</li>
+            <li>Prices are per person and <b>inclusive of GST</b> (18%); nothing extra is added at checkout.</li>
             <li>After payment you get an <b>instant ticket / receipt</b> that you can <b>download as a PDF</b>. It is also <b>sent to your Email and WhatsApp</b>.</li>
             <li>Show the ticket (PDF or WhatsApp) at the campsite entry.</li>
           </ul>
@@ -2011,8 +1999,9 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=1"></script>
-  <script src="calendar.js?v=4"></script>
+  <script src="pricing.js?v=2"></script>
+  <script src="demo-data.js?v=1"></script>
+  <script src="calendar.js?v=6"></script>
   <script src="../events/events-data.js?v=4"></script>
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=41"></script>
   <script src="../scroll-lock.js"></script>

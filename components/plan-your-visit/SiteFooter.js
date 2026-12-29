@@ -1,13 +1,13 @@
 import { MessageCircle } from "lucide-react";
 
 // Same footer as the home page (content/home.html, section 11), as a React component.
-// Home page anchors point back to the home page ("/#about" …).
+// Quick Links are the same pages as the navbar (components/SiteNav.js).
 const QUICK_LINKS = [
-  { label: "About GOGO", href: "/#about" },
-  { label: "Camp Activities", href: "/#experience" },
-  { label: "Astro-Camping & Observatory", href: "/#astrocamping" },
-  { label: "Book Dates", href: "/#booking" },
-  { label: "Field Guide & Packing", href: "/#fieldguide" },
+  { label: "Home", href: "/" },
+  { label: "Plan your visit", href: "/plan-your-visit/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Blogs", href: "/blogs/" },
+  { label: "Reserve your camp", href: "/book/" },
 ];
 
 const CAMP_RULES = [
@@ -67,12 +67,12 @@ export default function SiteFooter() {
             <a href="mailto:camp@gogojawadhu.in" className="block text-xs font-semibold text-[#173D2B] hover:underline">
               camp@gogojawadhu.in
             </a>
-            <a href="tel:+919876543210" className="mt-1 block text-xs text-[#222521]/80">
+            <a href="tel:+911234567890" className="mt-1 block text-xs text-[#222521]/80">
               +91 (Jawadhu Basecamp)
             </a>
             <div className="mt-4">
               <a
-                href="https://wa.me/"
+                href="https://wa.me/911234567890"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#173D2B] px-3 py-1.5 text-xs font-medium text-[#F8F4EA] transition-colors hover:bg-[#22533c]"

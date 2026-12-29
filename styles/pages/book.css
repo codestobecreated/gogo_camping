@@ -5,6 +5,46 @@ body { font-family: 'DM Sans', sans-serif; }
 /* body .font-serif beats Tailwind's own .font-serif (ui-serif) and font-bold: Fraunces, regular (400) like the home page */
 body .font-serif { font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
 
+/* Booking cards: a photo print on paper, taped to the page and slightly tilted */
+.bk-paper {
+  position: relative;
+  display: block;
+  padding: 16px 16px 30px;
+  background: #FFFDF6;
+  color: #1c211c;
+  box-shadow: 0 16px 32px -16px rgba(30, 40, 25, .5);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.bk-paper::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: 50%;
+  width: 96px;
+  height: 27px;
+  margin-left: -48px;
+  background: rgba(217, 199, 154, .85);
+  transform: rotate(-2deg);
+}
+.bk-paper--left { transform: rotate(-1deg); }
+.bk-paper--right { transform: rotate(1.2deg); }
+a.bk-paper:hover, a.bk-paper:focus-visible { transform: rotate(0) translateY(-4px); box-shadow: 0 24px 40px -18px rgba(30, 40, 25, .55); }
+.bk-hand {
+  margin: 26px 0 4px;
+  text-align: center;
+  font: 600 46px/1 'Caveat', cursive;
+  color: #A8462D;
+  transform: rotate(-4deg);
+}
+@media (max-width: 767px) {
+  .bk-paper--left { transform: rotate(-.6deg); }
+  .bk-paper--right { transform: rotate(.6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-paper { transition: none; }
+}
+
 /* Tailwind comes after the page styles, as it did with the Tailwind CDN */
 @tailwind base;
 @tailwind components;

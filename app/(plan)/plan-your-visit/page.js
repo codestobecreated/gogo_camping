@@ -12,7 +12,7 @@ import SiteFooter from "@/components/plan-your-visit/SiteFooter";
 export const metadata = {
   title: "Plan your visit – GOGOCamping | GOGO KT camping site, Jawadhu Hills",
   description:
-    "A low-light camping site above GOGO Enclave in the Jawadhu Hills: ₹2,500 per person per night with tent, two meals, activities and campfire. What to expect, what to pack and how to get there.",
+    "A low-light camping site above GOGO Enclave in the Jawadhu Hills: ₹2,900 (Inclusive of GST) per person per night with tent, two meals, activities and campfire. What to expect, what to pack and how to get there.",
 };
 
 export default function PlanYourVisitPage() {

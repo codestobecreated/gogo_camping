@@ -1,39 +1,22 @@
 <!-- Converted from rental/cms/calendar.html: the original <head> scripts and links come first, then the <body>. -->
 <script src="../../tablet-zoom.js?v=3"></script>
+<script src="access.js?v=4" data-page="calendar"></script>
+<script src="activity.js?v=2"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
 
-  <header class="bg-[#164e3f] text-white border-b border-emerald-800/60 sticky top-0 z-40 shadow-md">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[56px] flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-emerald-300 shrink-0">
-          <i data-lucide="calendar-range" class="w-5 h-5"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-xl font-black tracking-tight">GOGOCamping</span>
-            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold uppercase tracking-wider">Calendar Control</span>
-          </div>
-          <p class="text-[11px] text-emerald-200/80 font-medium truncate">Open or close dates · daily capacity · weekday rules</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <div id="adminChip" class="hidden sm:flex items-center gap-2 bg-white/10 border border-white/15 rounded-xl pl-1.5 pr-3 py-1">
-          <span id="adminAvatar" class="w-7 h-7 rounded-lg bg-amber-400 text-[#164e3f] font-black flex items-center justify-center text-sm">G</span>
-          <span class="leading-tight">
-            <span id="adminName" class="block text-xs font-extrabold">Gopal</span>
-            <span id="adminRole" class="block text-[10px] text-emerald-200">Calendar Admin</span>
-          </span>
-        </div>
-        <a href="index.html" class="bg-emerald-950/60 hover:bg-emerald-900 text-emerald-200 font-extrabold text-xs py-2.5 px-3 rounded-xl border border-emerald-700/50 flex items-center gap-1.5">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span class="hidden md:inline">Bookings CMS</span>
-        </a>
-        <a href="../" class="bg-emerald-950/60 hover:bg-emerald-900 text-emerald-200 font-extrabold text-xs py-2.5 px-3 rounded-xl border border-emerald-700/50 flex items-center gap-1.5">
-          <i data-lucide="external-link" class="w-4 h-4"></i><span class="hidden md:inline">Booking site</span>
-        </a>
+  <!-- Same navbar as the website; access.js fills in the pages and the user menu -->
+  <header class="gg-sitenav gg-sitenav--solid ad-nav">
+    <div class="gg-sitenav__bar">
+      <a id="adminLogo" href="./" class="gg-sitenav__logo" aria-label="GOGOCamping admin"><b>GOGO</b><span>Camping</span></a>
+      <div class="gg-sitenav__right">
+        <nav id="adminNav" class="gg-sitenav__links" aria-label="Admin pages"></nav>
+        <div id="adminUser" class="ad-nav__user"></div>
+        <button type="button" id="adminMenuBtn" class="gg-sitenav__menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="adminMenu"><i data-lucide="menu"></i></button>
       </div>
     </div>
+    <div id="adminMenu" class="gg-sitenav__menu" hidden></div>
   </header>
 
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -41,7 +24,7 @@
     <!-- Greeting + KPIs -->
     <section class="space-y-4">
       <div>
-        <h1 class="text-2xl font-extrabold text-gray-900">Hi <span id="greetName">Gopal</span> 👋</h1>
+        <h1 class="text-2xl font-extrabold text-gray-900">Hi <span id="greetName">there</span> 👋</h1>
         <p class="text-sm text-gray-500">Click any date to open or close it. Customers see these changes on the booking calendar right away.</p>
       </div>
       <div id="kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
@@ -54,7 +37,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-2">
             <button type="button" id="prevMonth" class="w-9 h-9 rounded-xl border border-gray-200 flex items-center justify-center hover:bg-gray-50" aria-label="Previous month"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-            <h2 id="monthLabel" class="text-lg font-extrabold text-gray-900 w-44 text-center">Month</h2>
+            <h2 id="monthLabel" class="text-base sm:text-lg font-extrabold text-gray-900 w-32 sm:w-44 text-center whitespace-nowrap">Month</h2>
             <button type="button" id="nextMonth" class="w-9 h-9 rounded-xl border border-gray-200 flex items-center justify-center hover:bg-gray-50" aria-label="Next month"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
             <button type="button" id="todayBtn" class="ml-1 px-3 h-9 rounded-xl border border-gray-200 text-xs font-bold hover:bg-gray-50">Today</button>
           </div>
@@ -112,23 +95,17 @@
 
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg z-50"></div>
 
-  <script src="../calendar.js?v=4"></script>
+  <script src="../demo-data.js?v=1"></script>
+  <script src="../calendar.js?v=6"></script>
   <script>
   (function () {
     var C = window.GogoCalendar;
     var $ = function (id) { return document.getElementById(id); };
 
-    // ---- Role: who is using this page ----
-    var params = new URLSearchParams(location.search);
-    var asId = (params.get("as") || localStorage.getItem("gogo_admin_user") || "gopal").toLowerCase();
-    var admin = C.ADMINS[asId] || C.ADMINS.gopal;
-    try { localStorage.setItem("gogo_admin_user", admin.id); } catch (e) {}
-    $("adminName").textContent = admin.name;
-    $("adminRole").textContent = admin.role;
-    $("adminAvatar").textContent = admin.name.charAt(0);
+    // Who is using this page (access.js); changes to the calendar are saved with this name
+    var admin = window.GogoAccess.current() || { name: "Admin" };
+    var esc = window.GogoAccess.esc;
     $("greetName").textContent = admin.name;
-    $("adminChip").classList.remove("hidden");
-    $("adminChip").classList.add("flex");
 
     var month = (function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
     var selected = C.todayISO();
@@ -231,13 +208,13 @@
         '<div><div class="flex justify-between text-xs font-bold text-gray-600 mb-1"><span>Booked</span><span>' + a.st.booked + ' / ' + cfg.dailyCapacity + ' campers · ' + a.st.left + ' left</span></div>' +
         '<div class="h-2.5 rounded-full bg-gray-100 overflow-hidden"><div class="h-full ' + BAR[a.tone] + '" style="width:' + Math.min(100, Math.round(a.st.booked / cfg.dailyCapacity * 100)) + '%"></div></div></div>' +
         actions +
-        '<div class="pt-3 border-t border-gray-100">' +
+        '<div data-perm="bookings" class="pt-3 border-t border-gray-100">' +
           '<div class="text-xs font-extrabold uppercase tracking-wide text-gray-500 mb-2">Bookings on this day (' + bks.length + ')' + (cancelled ? ' <span class="normal-case font-semibold text-gray-400">· ' + cancelled + ' cancelled not counted</span>' : "") + '</div>' +
           (bks.length ? bks.map(function (b) {
             return '<div class="flex items-center justify-between gap-2 py-2 border-b border-gray-50 text-xs">' +
-              '<div class="min-w-0"><div class="font-extrabold text-gray-900 truncate">' + b.leadName + ' <span class="text-gray-400 font-semibold">' + b.id + '</span></div>' +
+              '<div class="min-w-0"><div class="font-extrabold text-gray-900 truncate">' + esc(b.leadName) + ' <span class="text-gray-400 font-semibold">' + b.id + '</span></div>' +
               '<div class="text-gray-500">' + (b.camperCount || 1) + ' campers' + (b.food ? ' · ' + b.food : "") + (b.kidsUnder4 ? ' · ' + b.kidsUnder4 + ' kids <4' : "") + (b.phone ? ' · +91 ' + b.phone : "") + '</div></div>' +
-              '<div class="text-right shrink-0"><div class="font-black text-[#164e3f]">' + inr(b.grandTotal) + '</div><div class="text-[10px] font-bold text-gray-500">' + b.status + '</div></div></div>';
+              '<div class="text-right shrink-0"><div data-perm="revenue" class="font-black text-[#164e3f]">' + inr(b.grandTotal) + '</div><div class="text-[10px] font-bold text-gray-500">' + b.status + '</div></div></div>';
           }).join("") : '<p class="text-xs text-gray-400">No bookings yet.</p>') +
         '</div>';
     }

@@ -92,7 +92,7 @@
     var $ = function (id) { return document.getElementById(id); };
     var inr = function (n) { return "₹" + (Number(n) || 0).toLocaleString("en-IN"); };
     var digits = function (v) { return String(v || "").replace(/\D/g, "").slice(0, 10); };
-    var WA_NUMBER = "919876543210"; // same placeholder as the rental page – replace with the real WhatsApp number
+    var WA_NUMBER = "911234567890"; // same placeholder as the rental page – replace with the real WhatsApp number
 
     var slug = new URLSearchParams(location.search).get("e");
     var ev = slug ? E.bySlug(slug) : null;

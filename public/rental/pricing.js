@@ -1,16 +1,17 @@
 /* GOGOCamping pricing – shared by the rental page and the CMS.
-   Prices are per person and shown EXCLUDING GST ("+ GST"); GST is added at checkout.
-   The CMS "Pricing & GST" panel saves changes here (localStorage "gogo_pricing"),
+   Prices are per person and INCLUDE GST ("(Inclusive of GST)"); nothing is added at checkout.
+   The CMS "Pricing & GST" panel saves changes here (localStorage "gogo_pricing_incl"),
    and every open rental page updates automatically. */
 (function () {
-  var KEY = "gogo_pricing";
+  // new key when prices became GST-inclusive, so old saved prices (without GST) are not reused
+  var KEY = "gogo_pricing_incl";
   var DEFAULTS = {
     gstPct: 18,
     tiers: [
-      { min: 1, max: 25, rate: 2499 },
-      { min: 26, max: 50, rate: 2399 },
-      { min: 51, max: 100, rate: 2199 },
-      { min: 101, max: null, rate: 1999 }
+      { min: 1, max: 25, rate: 2900 },
+      { min: 26, max: 50, rate: 2784 },
+      { min: 51, max: 100, rate: 2552 },
+      { min: 101, max: null, rate: 2320 }
     ]
   };
 
@@ -65,7 +66,8 @@
   }
 
   /* Full price breakdown for n people:
-     rate (per person, ex-GST), subtotal (ex-GST), gst, total (incl. GST),
+     rate (per person), subtotal and total (all incl. GST),
+     taxable (the part before GST) and gst (the GST already inside the price),
      baseRate / baseSubtotal (1–25 rate, for the "was" price), savePerPerson, discountPct */
   function quote(n) {
     var cfg = get();
@@ -73,7 +75,7 @@
     var tier = tierFor(n, cfg);
     var baseRate = cfg.tiers[0].rate;
     var subtotal = tier.rate * n;
-    var gst = Math.round(subtotal * cfg.gstPct / 100);
+    var taxable = Math.round(subtotal / (1 + cfg.gstPct / 100));
     return {
       persons: n,
       rate: tier.rate,
@@ -81,8 +83,9 @@
       tierLabel: tierLabel(tier),
       subtotal: subtotal,
       gstPct: cfg.gstPct,
-      gst: gst,
-      total: subtotal + gst,
+      taxable: taxable,
+      gst: subtotal - taxable,
+      total: subtotal,
       baseRate: baseRate,
       baseSubtotal: baseRate * n,
       savePerPerson: Math.max(0, baseRate - tier.rate),

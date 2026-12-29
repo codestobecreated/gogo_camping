@@ -50,7 +50,8 @@ export default function Hero() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65">At a glance</p>
             <MoonStar className="h-[18px] w-[18px] text-plan-lemon" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <p className="mt-6 font-serif text-[36px] leading-none">₹2,500</p>
+          <p className="mt-6 font-serif text-[36px] leading-none">₹2,900</p>
+          <p className="mt-2 text-[12px] font-medium text-white/90">(Inclusive of GST)</p>
           <p className="mt-2 text-[11px] text-white/65">per person · per night</p>
           <ul className="mt-5 space-y-3 text-[13px] text-white/90">
             {GLANCE.map((item) => (

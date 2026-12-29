@@ -3,8 +3,8 @@ import SiteNav from "@/components/SiteNav";
 import "@/styles/pages/blogs-jawadhu-hills.css";
 
 export const metadata = {
-  title: "Jawadhu Hills – GOGOCamping Field Notes",
-  description: "Jawadhu Hills – forest roads, dark skies and around 87 types of butterflies after the monsoon.",
+  title: "When the Hills Take Flight: The Fascinating Butterfly Migration of Jawadhu Hills – GOGOCamping",
+  description: "Every year, nature sets millions of tiny travellers in motion. And sometimes, the Jawadhu Hills become part of their remarkable journey.",
 };
 
 export default function Page() {

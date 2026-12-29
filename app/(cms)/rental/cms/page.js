@@ -1,5 +1,7 @@
 import LegacyPage from "@/components/LegacyPage";
 import "@/styles/pages/rental-cms.css";
+import "@/styles/site-nav.css";
+import "@/styles/admin-nav.css";
 
 export const metadata = {
   title: "CMS Admin Dashboard & Analytics - GOGOCamping",

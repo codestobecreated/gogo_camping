@@ -95,67 +95,6 @@
     return Object.assign(res, { state: "open", bookable: true, label: left + " left", reason: "Open" });
   }
 
-  /* Demo data (runs once per browser): sample bookings on the coming days so every date shows a
-     different number of free slots – e.g. 2, 50, 45, 26 left – with 50 campers per day.
-     Demo bookings are named "Demo booking" and can be deleted from the CMS. */
-  var DEMO_FLAG = "gogo_calendar_demo_v1";
-  var DEMO_BOOKED = [48, 0, 5, 24, 30, 12, 40, 0, 20, 45, 8, 35, 18, 0, 27, 3, 44, 10, 0, 33, 15];
-  function seedDemo() {
-    try {
-      if (localStorage.getItem(DEMO_FLAG)) return;
-      var s = read(KEY, null);
-      if (!s || !(s.dailyCapacity >= 50)) {
-        s = s && typeof s === "object" ? s : {};
-        s.dailyCapacity = 50;
-        localStorage.setItem(KEY, JSON.stringify(s));
-      }
-      var list = read(BOOKINGS_KEY, []);
-      var today = new Date();
-      for (var i = 0; i < 45; i++) {
-        var n = DEMO_BOOKED[i % DEMO_BOOKED.length];
-        if (!n) continue;
-        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-        var date = iso(d);
-        list.push({
-          id: "#GOGO-DEMO-" + date.replace(/-/g, ""), demo: true,
-          leadName: "Demo booking", phone: "9000000000", email: "", isLoggedInUser: false,
-          packageName: n + " Person Camping Tent", camperCount: n, addons: [],
-          food: i % 2 ? "Veg" : "Non-Veg", camperSubtotal: n * 2499, gstRate: 18, gstAmount: Math.round(n * 2499 * 0.18),
-          grandTotal: n * 2499 + Math.round(n * 2499 * 0.18), paymentMethod: "UPI QR Code", status: "Confirmed",
-          date: todayISO(), tripDate: date
-        });
-      }
-      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list));
-      localStorage.setItem(DEMO_FLAG, new Date().toISOString());
-    } catch (e) {}
-  }
-  seedDemo();
-
-  /* Demo (runs once per browser): one sample "Closed" day – 3 days from today is filled up to the
-     daily capacity with a "Demo booking", so the calendar shows how a full day looks. Delete it from the CMS. */
-  function seedClosedDemo() {
-    try {
-      var FLAG = "gogo_calendar_demo_closed_v1";
-      if (localStorage.getItem(FLAG)) return;
-      var t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 3), date = iso(d);
-      var list = read(BOOKINGS_KEY, []);
-      var left = getSettings().dailyCapacity - bookedOn(date, list);
-      if (left > 0) {
-        list.push({
-          id: "#GOGO-DEMO-FULL-" + date.replace(/-/g, ""), demo: true,
-          leadName: "Demo booking (full day)", phone: "9000000000", email: "", isLoggedInUser: false,
-          packageName: left + " Person Camping Tent", camperCount: left, addons: [],
-          food: "Veg", camperSubtotal: left * 2499, gstRate: 18, gstAmount: Math.round(left * 2499 * 0.18),
-          grandTotal: left * 2499 + Math.round(left * 2499 * 0.18), paymentMethod: "UPI QR Code", status: "Confirmed",
-          date: todayISO(), tripDate: date
-        });
-        localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list));
-      }
-      localStorage.setItem(FLAG, new Date().toISOString());
-    } catch (e) {}
-  }
-  seedClosedDemo();
-
   function onChange(cb) {
     window.addEventListener("gogo-calendar-change", cb);
     window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === BOOKINGS_KEY || e.key === null) cb(); });

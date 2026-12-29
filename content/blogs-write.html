@@ -5,11 +5,11 @@
 
     <!-- Navbar: the shared home page navbar (components/SiteNav.js) is rendered above this page -->
 
-  <main class="max-w-[1200px] mx-auto px-6 pb-20 grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-start">
+  <main class="max-w-[1200px] mx-auto px-6 pt-10 pb-20 grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-start">
     <!-- Form -->
     <section>
       <p class="fn-label text-[#3b4a3c]">The pocket notebook / your page</p>
-      <h1 class="fn-display text-[40px] sm:text-[54px] leading-[1.02] mt-3">Write your field note.</h1>
+      <h1 id="nTitle" class="fn-display text-[40px] sm:text-[54px] leading-[1.02] mt-3">Write your field note.</h1>
       <p class="text-[15px] text-[#4f554c] mt-3 max-w-[520px]">Camped with us? Tell us what you saw, heard or felt. Your note appears at the bottom of the Field Notes page.</p>
 
       <form id="noteForm" class="fn-paper mt-8 p-6 sm:p-8 shadow-[0_14px_30px_-18px_rgba(0,0,0,.4)] space-y-5">
@@ -37,7 +37,7 @@
 
         <p id="nMsg" class="hidden text-[14px] font-semibold"></p>
         <div class="flex flex-wrap items-center gap-4 pt-2">
-          <button type="submit" class="inline-flex items-center gap-2 h-[50px] px-7 rounded-full bg-[#253D2F] hover:bg-[#1c3024] text-[#F6F2E8] text-[14px] font-bold uppercase tracking-wide"><i data-lucide="upload" class="w-4 h-4"></i> Post my note</button>
+          <button type="submit" class="inline-flex items-center gap-2 h-[50px] px-7 rounded-full bg-[#253D2F] hover:bg-[#1c3024] text-[#F6F2E8] text-[14px] font-bold uppercase tracking-wide"><i data-lucide="upload" class="w-4 h-4"></i> <span id="nSubmit">Post my note</span></button>
           <span class="fn-hand text-[22px] text-[#8A5242]">no essays needed.</span>
         </div>
       </form>
@@ -75,6 +75,27 @@
     }
     ['nName', 'nPlace', 'nHeadline', 'nStory'].forEach(function (id) { $(id).addEventListener('input', preview); });
 
+    // Opened from "Edit" on a saved note: fill the form with it, and save over it
+    var editId = new URLSearchParams(location.search).get('edit');
+    var editing = null;
+    if (editId) {
+      try { editing = JSON.parse(localStorage.getItem(KEY) || '[]').find(function (n) { return n.id === editId; }) || null; } catch (err) {}
+    }
+    if (editing) {
+      $('nName').value = editing.name || ''; $('nPlace').value = editing.place || '';
+      $('nHeadline').value = editing.headline || ''; $('nStory').value = editing.story || '';
+      photo = editing.photo || null;
+      if (photo) {
+        $('nPreview').src = photo; $('nPreview').classList.remove('hidden'); $('nPhotoIcon').classList.add('hidden');
+        $('nPhotoLabel').textContent = 'Change the photo';
+        $('pPhoto').src = photo; $('pPhoto').classList.remove('hidden');
+      }
+      $('pDate').textContent = new Date(editing.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+      $('nTitle').textContent = 'Update your field note.';
+      $('nSubmit').textContent = 'Save changes';
+      preview();
+    }
+
     // Shrink the photo so it fits in the browser's storage
     $('nPhoto').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0];
@@ -100,7 +121,8 @@
       if (!note.headline) { msg.textContent = 'Please write your one-line note.'; msg.className = 'text-[14px] font-semibold text-red-700'; return; }
       try {
         var list = JSON.parse(localStorage.getItem(KEY) || '[]');
-        list.push(note);
+        var at = editing ? list.findIndex(function (n) { return n.id === editing.id; }) : -1;
+        if (at >= 0) { note.id = editing.id; note.createdAt = editing.createdAt; list[at] = note; } else list.push(note);
         localStorage.setItem(KEY, JSON.stringify(list));
       } catch (err) { msg.textContent = 'Could not save – try a smaller photo.'; msg.className = 'text-[14px] font-semibold text-red-700'; return; }
       location.href = './#guestNotesWrap';

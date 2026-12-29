@@ -3,8 +3,8 @@ import SiteNav from "@/components/SiteNav";
 import "@/styles/pages/book.css";
 
 export const metadata = {
-  title: "Book - GOGOCamping | Regular Camping or Events",
-  description: "Choose a regular camping stay on any open date, or join one of our special events.",
+  title: "Book - GOGOCamping | Regular Camping at GoGo KT",
+  description: "Book a regular camping stay at GoGo KT on any open date. Container camping at GoGo Enclave is coming soon.",
 };
 
 export default function Page() {

@@ -4,29 +4,29 @@ const PACKAGES = {
     persons: 1,
     name: "1 Person Camping Tent",
     desc: "Ultra-compact, lightweight solo tent – ideal for solo campers, trekkers and bikepackers.",
-    original: 3199,
-    price: 2399
+    original: 2900,
+    price: 2900
   },
   2: {
     persons: 2,
     name: "2 Person Camping Tent",
     desc: "Cozy, weather-resistant duo tent – perfect for couples and hiking duos seeking adventure.",
-    original: 6398,
-    price: 4798
+    original: 5800,
+    price: 5800
   },
   3: {
     persons: 3,
     name: "3 Person Camping Tent",
     desc: "Roomy three-person tent with extra vestibule storage – great for friends and small groups.",
-    original: 9597,
-    price: 7197
+    original: 8700,
+    price: 8700
   },
   4: {
     persons: 4,
     name: "4 Person Camping Tent",
     desc: "Spacious, durable and easy to set up – perfect for family trips, weekend getaways and outdoor adventures.",
-    original: 12796,
-    price: 9596
+    original: 11600,
+    price: 11600
   }
 };
 
@@ -34,12 +34,14 @@ let selectedPackage = PACKAGES[1];
 let currentQuantity = 1;
 let currentImageIndex = 0;
 
+// focus = which part of the photo stays in view when it is cropped to the frame
 const galleryImages = [
-  "tent_1.jpg",
-  "tent_2.jpg",
-  "tent_3.jpg",
-  "tent_4.jpg",
-  "tent_5.jpg"
+  { src: "camp_1.jpg", thumb: "camp_1-sm.jpg", alt: "Orange and grey tents pitched along the tree line", focus: "50% 60%" },
+  { src: "camp_2.jpg", thumb: "camp_2-sm.jpg", alt: "Row of tents beside the campsite path", focus: "50% 75%" },
+  { src: "camp_3.jpg", thumb: "camp_3-sm.jpg", alt: "Campers gathered around the evening campfire", focus: "50% 60%" },
+  { src: "camp_5.jpg", thumb: "camp_5-sm.jpg", alt: "Kayaking on the lake in a yellow kayak", focus: "50% 10%" },
+  { src: "camp_6.jpg", thumb: "camp_6-sm.jpg", alt: "Blue hills under evening clouds", focus: "50% 50%" },
+  { src: "camp_7.jpg", thumb: "camp_7-sm.jpg", alt: "Sunset light through the thatched dining hut", focus: "50% 50%" }
 ];
 
 // Add-ons data
@@ -104,7 +106,8 @@ function formatCurrency(amount) {
   return "₹" + amount.toLocaleString("en-IN");
 }
 
-// ===== Pricing (rental/pricing.js): group tiers per person, + GST at checkout =====
+// ===== Pricing (rental/pricing.js): group tiers per person, GST already included =====
+const GST_NOTE = "(Inclusive of GST)";
 function priceQuote(n) { return window.GogoPricing.quote(n); }
 function packageFor(persons) {
   const base = PACKAGES[persons] || {
@@ -135,7 +138,7 @@ function renderPricingUI() {
     const current = window.GogoPricing.tierFor(camperCount, cfg);
     tierList.innerHTML = cfg.tiers.map((t) => {
       const on = camperCount >= 4 && current.min === t.min;
-      return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${on ? "bg-[#164e3f] text-white border-[#164e3f]" : "bg-white text-gray-700 border-gray-200"}">${window.GogoPricing.tierLabel(t)}: ${formatCurrency(t.rate)}</span>`;
+      return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${on ? "bg-[#164e3f] text-white border-[#164e3f]" : "bg-white text-gray-700 border-gray-200"}">${window.GogoPricing.tierLabel(t)}: ${formatCurrency(t.rate)} ${GST_NOTE}</span>`;
     }).join("");
   }
   const maxDiscount = priceQuote(cfg.tiers[cfg.tiers.length - 1].min).discountPct;
@@ -369,7 +372,7 @@ function selectPackageByPersons(persons, triggerToast = false) {
   if (typeof renderPaymentModalUI === "function") renderPaymentModalUI();
   if (typeof renderCartDrawerUI === "function") renderCartDrawerUI();
   if (triggerToast) {
-    showToast(`Selected ${selectedPackage.name} (${formatCurrency(selectedPackage.price)} + GST)`);
+    showToast(`Selected ${selectedPackage.name} – ${formatCurrency(selectedPackage.price)} ${GST_NOTE}`);
   }
 }
 
@@ -425,7 +428,10 @@ function setActiveImage(index) {
   // Fade effect
   mainGalleryImg.style.opacity = "0.7";
   setTimeout(() => {
-    mainGalleryImg.src = galleryImages[currentImageIndex];
+    const photo = galleryImages[currentImageIndex];
+    mainGalleryImg.src = photo.src;
+    mainGalleryImg.alt = photo.alt;
+    mainGalleryImg.style.objectPosition = photo.focus;
     mainGalleryImg.style.opacity = "1";
   }, 100);
 
@@ -463,9 +469,9 @@ const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCounter = document.getElementById("lightboxCounter");
 const lightboxThumbs = document.getElementById("lightboxThumbs");
 
-lightboxThumbs.innerHTML = galleryImages.map((src, i) => `
+lightboxThumbs.innerHTML = galleryImages.map((photo, i) => `
   <button data-index="${i}" class="lightbox-thumb w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden border-2 shrink-0 transition">
-    <img src="${src}" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover">
+    <img src="${photo.thumb}" alt="${photo.alt}" class="w-full h-full object-cover" style="object-position:${photo.focus}">
   </button>`).join("");
 const lightboxThumbItems = lightboxThumbs.querySelectorAll(".lightbox-thumb");
 
@@ -473,7 +479,8 @@ function showLightboxImage(index) {
   setActiveImage(index);
   lightboxImg.style.opacity = "0.4";
   setTimeout(() => {
-    lightboxImg.src = galleryImages[currentImageIndex];
+    lightboxImg.src = galleryImages[currentImageIndex].src;
+    lightboxImg.alt = galleryImages[currentImageIndex].alt;
     lightboxImg.style.opacity = "1";
   }, 100);
   lightboxCounter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
@@ -482,11 +489,14 @@ function showLightboxImage(index) {
     thumb.classList.toggle("border-transparent", i !== currentImageIndex);
     thumb.classList.toggle("opacity-50", i !== currentImageIndex);
   });
+  // Keep the selected thumbnail in view when the strip is wider than the screen
+  const active = lightboxThumbItems[currentImageIndex];
+  lightboxThumbs.scrollLeft = active.offsetLeft - lightboxThumbs.offsetLeft - (lightboxThumbs.clientWidth - active.clientWidth) / 2;
 }
 
 function openLightbox() {
-  showLightboxImage(currentImageIndex);
   imageLightbox.classList.remove("hidden");
+  showLightboxImage(currentImageIndex);
 }
 
 function closeLightbox() {
@@ -1477,7 +1487,7 @@ function renderPaymentModalUI() {
   const camperSubtotal = q.subtotal;
   const grandTotal = q.total + addonsSum;
   const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-  setText("payModalRate", `${formatCurrency(q.rate)} per person + GST (${q.tierLabel})`);
+  setText("payModalRate", `${formatCurrency(q.rate)} per person ${GST_NOTE} · ${q.tierLabel}`);
   setText("payModalSubtotalEx", formatCurrency(camperSubtotal));
   setText("payModalGst", formatCurrency(q.gst));
 
@@ -1490,7 +1500,7 @@ function renderPaymentModalUI() {
   if (payNowBtn) {
     payNowBtn.innerHTML = `
       <i data-lucide="lock" class="w-5 h-5 text-emerald-300"></i>
-      <span>Pay ${formatCurrency(grandTotal)} &amp; Complete Booking</span>
+      <span>Pay ${formatCurrency(grandTotal)} ${GST_NOTE} &amp; Complete Booking</span>
       <i data-lucide="arrow-right" class="w-5 h-5"></i>
     `;
   }
@@ -1602,7 +1612,7 @@ window.changePayModalCampers = function(delta) {
   renderPaymentModalUI();
   if (typeof renderCartDrawerUI === "function") renderCartDrawerUI();
   updatePrice();
-  showToast(delta === 1 ? `Added Camper (${camperCount} Persons, ${formatCurrency(priceQuote(camperCount).subtotal)} + GST)` : `Reduced Campers to ${camperCount}`);
+  showToast(delta === 1 ? `Added Camper (${camperCount} Persons) – ${formatCurrency(priceQuote(camperCount).subtotal)} ${GST_NOTE}` : `Reduced Campers to ${camperCount}`);
 };
 
 // Explicit Click Listeners for Camper Stepper Buttons
@@ -1839,7 +1849,7 @@ if (payNowBtn) {
           kidsDob: kidsDob.slice(0, kidsUnder4),
           kidsMenus: kidsMenus.slice(0, kidsUnder4),
           addons: addonsFormatted,
-          camperSubtotal: camperSubtotal,
+          camperSubtotal: payQuote.taxable, // before GST, so subtotal + gstAmount = total
           addonsSubtotal: totalAddonsSum,
           ratePerPerson: payQuote.rate,
           gstRate: payQuote.gstPct,
@@ -1874,7 +1884,7 @@ if (payNowBtn) {
       // Restore payNowBtn text
       payNowBtn.innerHTML = `
         <i data-lucide="lock" class="w-5 h-5 text-emerald-300"></i>
-        <span>Pay <span id="payBtnAmount">${formatCurrency(grandTotal)}</span> &amp; Complete Booking</span>
+        <span>Pay <span id="payBtnAmount">${formatCurrency(grandTotal)}</span> ${GST_NOTE} &amp; Complete Booking</span>
         <i data-lucide="arrow-right" class="w-5 h-5"></i>
       `;
       if (window.lucide) lucide.createIcons();
@@ -1919,7 +1929,7 @@ function ticketLines(bk) {
     ["Events & activities", extras.length ? extras.join(", ") : "-"],
     ["Subtotal (excl. GST)", rs(bk.camperSubtotal)],
     ["GST (" + (bk.gstRate || 18) + "%)", rs(bk.gstAmount)],
-    ["Total paid", rs(bk.grandTotal)],
+    ["Total paid " + GST_NOTE, rs(bk.grandTotal)],
     ["Paid by", bk.paymentMethod],
     ["Booked on", new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })]
   ];
@@ -2479,7 +2489,7 @@ function renderBookingHistory(filter = 'all') {
             <span>${b.status}</span>
           </span>
         </div>
-        <span class="text-xs font-black text-[#164e3f]">${formatCurrency(b.grandTotal)}</span>
+        <span class="text-xs font-black text-[#164e3f]">${formatCurrency(b.grandTotal)} <span class="text-[10px] font-semibold text-gray-500">${GST_NOTE}</span></span>
       </div>
 
       <div class="bg-gray-50 p-2.5 rounded-xl border border-gray-100 space-y-1">
@@ -2704,7 +2714,7 @@ function renderCartDrawerUI() {
   const cartQuote = priceQuote(camperCount);
   const camperSubtotal = cartQuote.subtotal;
   const cartRateEl = document.getElementById("cartPkgRate");
-  if (cartRateEl) cartRateEl.textContent = `${formatCurrency(cartQuote.rate)} per person + GST`;
+  if (cartRateEl) cartRateEl.textContent = `${formatCurrency(cartQuote.rate)} per person ${GST_NOTE}`;
   const cartGstEl = document.getElementById("cartDrawerGst");
   if (cartGstEl) cartGstEl.textContent = formatCurrency(cartQuote.gst);
 

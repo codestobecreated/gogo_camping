@@ -19,156 +19,13 @@ function mealBadges(b) {
 
 // GOGOCamping Admin CMS & Analytics Dashboard Engine
 
-// Initial Mock Bookings Dataset (saved to localStorage if empty)
-const INITIAL_MOCK_BOOKINGS = [
-  {
-    id: "#GOGO-2026-89412",
-    leadName: "Vijay Kumar",
-    phone: "9876543210",
-    email: "vijay.camper@gmail.com",
-    isLoggedInUser: true,
-    packageName: "2 Person Camping Tent",
-    camperCount: 2,
-    addons: [
-      { name: "Camping Chair", qty: 2, unitPrice: 1200, total: 2400 },
-      { name: "LED Lantern", qty: 1, unitPrice: 800, total: 800 }
-    ],
-    camperSubtotal: 4798,
-    addonsSubtotal: 3200,
-    grandTotal: 7998,
-    paymentMethod: "Card / ATM",
-    status: "Confirmed",
-    date: "2026-09-19",
-    tripDate: "2026-10-05"
-  },
-  {
-    id: "#GOGO-2026-77321",
-    leadName: "Anitha Ramesh",
-    phone: "9123456780",
-    email: "anitha.ramesh@gmail.com",
-    isLoggedInUser: true,
-    packageName: "4 Person Camping Tent",
-    camperCount: 4,
-    addons: [
-      { name: "Camping Chair", qty: 4, unitPrice: 1200, total: 4800 },
-      { name: "Sleeping Bag", qty: 2, unitPrice: 1500, total: 3000 },
-      { name: "Rope Set", qty: 1, unitPrice: 600, total: 600 }
-    ],
-    camperSubtotal: 9596,
-    addonsSubtotal: 8400,
-    grandTotal: 17996,
-    paymentMethod: "UPI / GPay",
-    status: "Confirmed",
-    date: "2026-09-18",
-    tripDate: "2026-10-12"
-  },
-  {
-    id: "#GOGO-2026-65109",
-    leadName: "Karthik Raja",
-    phone: "9443218765",
-    email: "karthik.raja@yahoo.com",
-    isLoggedInUser: false,
-    packageName: "1 Person Camping Tent",
-    camperCount: 1,
-    addons: [
-      { name: "Sleeping Bag", qty: 1, unitPrice: 1500, total: 1500 }
-    ],
-    camperSubtotal: 2399,
-    addonsSubtotal: 1500,
-    grandTotal: 3899,
-    paymentMethod: "QR Code Pay",
-    status: "Completed",
-    date: "2026-09-15",
-    tripDate: "2026-09-22"
-  },
-  {
-    id: "#GOGO-2026-54890",
-    leadName: "Priya Sundaram",
-    phone: "9789012345",
-    email: "priya.sundaram@outlook.com",
-    isLoggedInUser: true,
-    packageName: "3 Person Camping Tent",
-    camperCount: 3,
-    addons: [
-      { name: "Camping Chair", qty: 3, unitPrice: 1200, total: 3600 },
-      { name: "LED Lantern", qty: 2, unitPrice: 800, total: 1600 }
-    ],
-    camperSubtotal: 7197,
-    addonsSubtotal: 5200,
-    grandTotal: 12397,
-    paymentMethod: "Net Banking",
-    status: "Confirmed",
-    date: "2026-09-17",
-    tripDate: "2026-10-01"
-  },
-  {
-    id: "#GOGO-2026-43218",
-    leadName: "Suresh Babu",
-    phone: "9845098765",
-    email: "suresh.babu@gmail.com",
-    isLoggedInUser: false,
-    packageName: "2 Person Camping Tent",
-    camperCount: 2,
-    addons: [
-      { name: "Rope Set", qty: 2, unitPrice: 600, total: 1200 }
-    ],
-    camperSubtotal: 4798,
-    addonsSubtotal: 1200,
-    grandTotal: 5998,
-    paymentMethod: "Card / ATM",
-    status: "Completed",
-    date: "2026-09-10",
-    tripDate: "2026-09-18"
-  },
-  {
-    id: "#GOGO-2026-32109",
-    leadName: "Meenakshi Nathan",
-    phone: "9940123456",
-    email: "meena.nathan@gmail.com",
-    isLoggedInUser: true,
-    packageName: "1 Person Camping Tent",
-    camperCount: 1,
-    addons: [],
-    camperSubtotal: 2399,
-    addonsSubtotal: 0,
-    grandTotal: 2399,
-    paymentMethod: "UPI / GPay",
-    status: "Confirmed",
-    date: "2026-09-19",
-    tripDate: "2026-10-15"
-  },
-  {
-    id: "#GOGO-2026-21045",
-    leadName: "Rahul Dravid",
-    phone: "9811223344",
-    email: "rahul.d@gmail.com",
-    isLoggedInUser: true,
-    packageName: "2 Person Camping Tent",
-    camperCount: 2,
-    addons: [
-      { name: "Camping Chair", qty: 2, unitPrice: 1200, total: 2400 }
-    ],
-    camperSubtotal: 4798,
-    addonsSubtotal: 2400,
-    grandTotal: 7198,
-    paymentMethod: "Card / ATM",
-    status: "Cancelled",
-    date: "2026-09-08",
-    tripDate: "2026-09-14"
-  }
-];
-
 // Load Bookings from localStorage
 function getBookings() {
-  const stored = localStorage.getItem("gogo_bookings_db");
-  if (!stored) {
-    localStorage.setItem("gogo_bookings_db", JSON.stringify(INITIAL_MOCK_BOOKINGS));
-    return INITIAL_MOCK_BOOKINGS;
-  }
+  // the 5 sample bookings come from ../demo-data.js
   try {
-    return JSON.parse(stored);
+    return JSON.parse(localStorage.getItem("gogo_bookings_db") || "[]");
   } catch (e) {
-    return INITIAL_MOCK_BOOKINGS;
+    return [];
   }
 }
 
@@ -176,6 +33,11 @@ function getBookings() {
 function saveBookings(bookings) {
   localStorage.setItem("gogo_bookings_db", JSON.stringify(bookings));
 }
+
+// Access: what this admin may see and do (access.js). bookingsData always holds every booking, because it is
+// what gets saved; anything shown on the page goes through visibleBookings().
+const can = (perm) => window.GogoAccess.can(perm);
+const visibleBookings = () => window.GogoAccess.visible("bookings", bookingsData);
 
 // Global Variables & Chart Instances
 let bookingsData = [];
@@ -188,6 +50,7 @@ let paymentChartInstance = null;
 
 // Currency Formatter
 // ===== Pricing & GST panel (saved via rental/pricing.js -> booking page updates live) =====
+const GST_NOTE = "(Inclusive of GST)";
 function renderPricingPanel() {
   const P = window.GogoPricing;
   const wrap = document.getElementById("pricingTierInputs");
@@ -204,8 +67,8 @@ function renderPricingPanel() {
     </label>`;
   wrap.innerHTML = cfg.tiers.map((t, i) => {
     const disc = i > 0 && cfg.tiers[0].rate > t.rate ? `${Math.round((1 - t.rate / cfg.tiers[0].rate) * 100)}% off` : "base rate";
-    return field(P.tierLabel(t), `per person + GST · ${disc}`, `tierRate${i}`, t.rate, "₹");
-  }).join("") + field("GST", "added at checkout", "gstPctInput", cfg.gstPct, "%");
+    return field(P.tierLabel(t), `per person ${GST_NOTE} · ${disc}`, `tierRate${i}`, t.rate, "₹");
+  }).join("") + field("GST", "already inside the prices", "gstPctInput", cfg.gstPct, "%");
   wrap.querySelectorAll(".pricing-input").forEach((inp) => inp.addEventListener("input", updatePricingPreview));
   const badge = document.getElementById("pricingUpdatedBadge");
   if (badge) badge.textContent = cfg.updatedAt ? `Updated ${new Date(cfg.updatedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}` : "Default prices";
@@ -224,9 +87,9 @@ function updatePricingPreview() {
   const el = document.getElementById("pricingPreview");
   if (!el) return;
   const cfg = readPricingInputs();
-  const r = cfg.tiers[0].rate, g = Math.round(r * cfg.gstPct / 100);
+  const r = cfg.tiers[0].rate, g = r - Math.round(r / (1 + cfg.gstPct / 100));
   el.innerHTML = Number.isFinite(r) && r > 0 && Number.isFinite(g)
-    ? `Example: 1 person = <b>${formatINR(r)}</b> + ${formatINR(g)} GST (${cfg.gstPct}%) = <b>${formatINR(r + g)}</b>`
+    ? `Example: 1 person = <b>${formatINR(r)}</b> ${GST_NOTE} – ${formatINR(r - g)} + ${formatINR(g)} GST (${cfg.gstPct}%)`
     : `<span class="text-red-600 font-bold">Enter valid prices</span>`;
 }
 
@@ -235,11 +98,12 @@ function syncPackageOptionLabels() {
   if (!sel || !window.GogoPricing) return;
   [...sel.options].forEach((o) => {
     const n = parseInt(o.dataset.persons, 10);
-    if (n) o.textContent = `${n} Person Camping Tent (${formatINR(window.GogoPricing.quote(n).subtotal)} + GST)`;
+    if (n) o.textContent = `${n} Person Camping Tent – ${formatINR(window.GogoPricing.quote(n).subtotal)} ${GST_NOTE}`;
   });
 }
 
 document.addEventListener("click", (e) => {
+  if (!can("pricing")) return;
   if (e.target.closest("#savePricingBtn")) {
     try {
       window.GogoPricing.save(readPricingInputs());
@@ -329,7 +193,7 @@ function formatINR(amount) {
 document.addEventListener("DOMContentLoaded", () => {
   renderPricingPanel();
   bookingsData = getBookings();
-  filteredBookings = [...bookingsData];
+  filteredBookings = visibleBookings();
   
   initLucideIcons();
   renderKPIs();
@@ -357,6 +221,7 @@ function initLucideIcons() {
 
 // Render Top KPI Metrics & Bookings Summary Badges
 function renderKPIs() {
+  const bookingsData = visibleBookings();
   const totalRevenue = bookingsData.reduce((acc, b) => acc + (b.grandTotal || 0), 0);
   const totalBookings = bookingsData.length;
   const confirmedBookings = bookingsData.filter(b => b.status === "Confirmed").length;
@@ -399,8 +264,8 @@ function renderBookingsTable() {
   if (filteredBookings.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="8" class="text-center py-10 text-gray-400 text-sm font-medium">
-          No booking records matching search filter.
+        <td colspan="9" class="text-center py-10 text-gray-400 text-sm font-medium">
+          No bookings to show here.
         </td>
       </tr>
     `;
@@ -422,7 +287,7 @@ function renderBookingsTable() {
       Completed: "bg-blue-100 text-blue-800 border-blue-200",
       Cancelled: "bg-red-100 text-red-800 border-red-200"
     };
-    const statusBadge = `
+    const statusBadge = !can("bookingsEdit") ? `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${statusColors[b.status] || statusColors.Confirmed}">${b.status}</span>` : `
       <div class="relative inline-flex items-center">
         <select onchange="setBookingStatus('${b.id}', this.value)" aria-label="Booking status for ${b.id}"
           class="appearance-none cursor-pointer pl-2.5 pr-7 py-1 rounded-full text-[11px] font-extrabold border focus:outline-none focus:ring-2 focus:ring-[#164e3f]/30 ${statusColors[b.status] || statusColors.Confirmed}">
@@ -451,17 +316,20 @@ function renderBookingsTable() {
         ${(b.events || []).length || (b.activities || []).length ? `<div class="flex flex-wrap gap-1 mt-1">${(b.events || []).map(ev => `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-extrabold">✨ ${ev.name}</span>`).join("")}${(b.activities || []).map(a => `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">${a.name}</span>`).join("")}</div>` : ""}
       </td>
       <td class="py-3.5 px-4 text-gray-700 font-medium max-w-[180px] truncate">${addonsText}</td>
-      <td class="py-3.5 px-4 font-black text-[#164e3f] text-sm">${formatINR(b.grandTotal)}</td>
+      <td data-perm="revenue" class="py-3.5 px-4 font-black text-[#164e3f] text-sm">${formatINR(b.grandTotal)}</td>
       <td class="py-3.5 px-4">
         <span class="font-semibold text-gray-700 block">${b.paymentMethod || 'Card / ATM'}</span>
         <span class="text-[10px] text-gray-400">${b.date || '2026-09-19'}</span>
       </td>
       <td class="py-3.5 px-4">${statusBadge}</td>
-      <td class="py-3.5 px-4 text-right space-x-1">
+      <td data-main class="py-3.5 px-4">
+        <select onchange="assignBooking('${b.id}', this.value)" aria-label="Assign ${b.id}" class="cursor-pointer w-[120px] px-2 py-1.5 rounded-lg border text-[11px] font-bold bg-white focus:outline-none focus:border-[#164e3f] ${b.assignedTo ? "border-[#164e3f]/40 text-[#164e3f]" : "border-gray-300 text-gray-500"}">${window.GogoAccess.assignOptions(b.assignedTo)}</select>
+      </td>
+      <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
         <button type="button" onclick="viewBookingDetails(${index})" class="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#164e3f] transition font-bold" title="View Details">
           <i data-lucide="eye" class="w-4 h-4"></i>
         </button>
-        <button type="button" onclick="deleteBooking('${b.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition font-bold" title="Delete Record">
+        <button type="button" data-perm="bookingsEdit" onclick="deleteBooking('${b.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition font-bold" title="Delete Record">
           <i data-lucide="trash-2" class="w-4 h-4"></i>
         </button>
       </td>
@@ -475,6 +343,7 @@ function renderBookingsTable() {
 
 // Render Chart.js Analytics Visualizations
 function renderCharts() {
+  const bookingsData = visibleBookings();
   // Chart 1: Monthly / Recent Revenue Trend
   const ctxRevenue = document.getElementById("chartRevenue")?.getContext("2d");
   if (ctxRevenue) {
@@ -623,40 +492,16 @@ function renderCharts() {
   }
 }
 
-// Sample login-only accounts (dummy data), added once alongside any real logins
-const SAMPLE_MEMBERS = [
-  { name: "Deepika Raman", phone: "9840011223", email: "deepika.raman@gmail.com", loginMethod: "Google", firstLogin: "2026-11-02T09:14:00", lastLogin: "2026-11-16T20:41:00", loginCount: 4 },
-  { name: "Harish Kannan", phone: "9003344556", email: "harish.k@yahoo.com", loginMethod: "Mobile", firstLogin: "2026-11-10T18:05:00", lastLogin: "2026-11-15T11:22:00", loginCount: 2 },
-  { name: "Sneha Iyer", phone: "9884455667", email: "sneha.iyer@outlook.com", loginMethod: "Google", firstLogin: "2026-11-14T07:48:00", lastLogin: "2026-11-14T07:48:00", loginCount: 1 },
-  { name: "Mohammed Riyaz", phone: "9566778899", email: "riyaz.m@gmail.com", loginMethod: "Mobile", firstLogin: "2026-10-28T21:30:00", lastLogin: "2026-11-12T19:05:00", loginCount: 6 },
-  { name: "Lakshmi Prabhu", phone: "9442233445", email: "lakshmi.prabhu@gmail.com", loginMethod: "Mobile", firstLogin: "2026-11-08T13:10:00", lastLogin: "2026-11-09T16:55:00", loginCount: 3 },
-  { name: "Arjun Mehta", phone: "9176655443", email: "arjun.mehta@gmail.com", loginMethod: "Google", firstLogin: "2026-11-05T10:02:00", lastLogin: "2026-11-05T10:02:00", loginCount: 1 }
-];
-
-function seedSampleMembers() {
-  if (localStorage.getItem("gogo_members_seeded")) return;
-  let saved = [];
-  try {
-    saved = JSON.parse(localStorage.getItem("gogo_members_db") || "[]");
-  } catch (e) {}
-  SAMPLE_MEMBERS.forEach(s => {
-    if (!saved.some(m => m.phone === s.phone)) saved.push(s);
-  });
-  localStorage.setItem("gogo_members_db", JSON.stringify(saved));
-  localStorage.setItem("gogo_members_seeded", "1");
-}
-
 // Logged-in members: accounts that logged in on the booking site ("gogo_members_db")
 // but have not made a single booking yet (matched to bookings by phone or email).
 function getMembers() {
-  seedSampleMembers();
   let saved = [];
   try {
     saved = JSON.parse(localStorage.getItem("gogo_members_db") || "[]");
   } catch (e) {}
   const sameMember = (m, b) => (m.phone && m.phone === b.phone) || (m.email && m.email === b.email);
   return saved
-    .filter(m => !bookingsData.some(b => sameMember(m, b)))
+    .filter(m => !bookingsData.some(b => !b.demo && sameMember(m, b))) // sample bookings do not count
     .sort((a, b) => String(b.lastLogin || "").localeCompare(String(a.lastLogin || "")));
 }
 
@@ -701,11 +546,11 @@ function renderMembersTable(members) {
 // Insight panels under the Add-on and Payment charts.
 // Revenue and averages leave out cancelled bookings; the cancellation rate counts every booking.
 function renderInsights() {
-  const all = bookingsData;
+  const all = visibleBookings();
   const active = all.filter(b => b.status !== "Cancelled");
   const pct = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0);
-  const tile = (label, value, sub) => `
-    <div class="bg-gray-50 border border-gray-100 rounded-xl p-3">
+  const tile = (label, value, sub, perm) => `
+    <div ${perm ? `data-perm="${perm}"` : ""} class="bg-gray-50 border border-gray-100 rounded-xl p-3">
       <div class="text-[10px] font-bold uppercase tracking-wide text-gray-500">${label}</div>
       <div class="text-base font-black text-gray-900 mt-0.5 leading-tight">${value}</div>
       <div class="text-[11px] text-gray-500 font-semibold mt-0.5">${sub}</div>
@@ -732,7 +577,7 @@ function renderInsights() {
       tile("Veg campers", `${pct(veg, recorded)}%`, `${veg} of ${recorded} campers`) +
       tile("Non-Veg campers", `${pct(nonVeg, recorded)}%`, `${nonVeg} of ${recorded} campers`) +
       tile("Children under 4", `${kids}`, `free · in ${withKids} booking${withKids === 1 ? "" : "s"}`) +
-      tile("GST collected", formatINR(gstCollected), "from online bookings");
+      tile("GST collected", formatINR(gstCollected), "from online bookings", "revenue");
   }
   const addonBars = document.getElementById("addonRevenueBars");
   if (addonBars) {
@@ -938,7 +783,7 @@ window.viewBookingDetails = function(index) {
         </div>` : `<div class="text-gray-500">Solo booking – no other camper IDs needed.</div>`}
       </div>` : ""}
 
-      <div class="bg-white p-3.5 rounded-xl border border-gray-200 space-y-2">
+      <div data-perm="revenue" class="bg-white p-3.5 rounded-xl border border-gray-200 space-y-2">
         <h4 class="text-xs font-black text-gray-900 uppercase">Itemized Pricing Summary</h4>
         <div class="flex justify-between text-xs py-1 border-b border-gray-100">
           <span class="font-bold text-gray-800">${b.packageName} (${b.camperCount} Campers)</span>
@@ -955,7 +800,7 @@ window.viewBookingDetails = function(index) {
         <div class="text-[11px] font-extrabold text-red-700 py-1">No refund on cancellation (100% deduction)</div>
         <div class="flex justify-between text-sm pt-2 border-t border-gray-200 font-black">
           <span>Total Paid (${b.paymentMethod || 'Card / ATM'}):</span>
-          <span class="text-[#164e3f]">${formatINR(b.grandTotal)}</span>
+          <span class="text-[#164e3f]">${formatINR(b.grandTotal)} <span class="text-[10px] font-semibold text-gray-500">${GST_NOTE}</span></span>
         </div>
       </div>
     </div>
@@ -967,6 +812,7 @@ window.viewBookingDetails = function(index) {
 
 // Set Booking Status from the status dropdown (Confirmed / Completed / Cancelled)
 window.setBookingStatus = function(id, status) {
+  if (!can("bookingsEdit")) return;
   const b = bookingsData.find(item => item.id === id);
   if (b && b.status !== status) {
     b.status = status;
@@ -977,8 +823,20 @@ window.setBookingStatus = function(id, status) {
   }
 };
 
+// Main admin: give a booking to an admin
+window.assignBooking = function(id, adminId) {
+  if (!window.GogoAccess.isMain()) return;
+  const b = bookingsData.find(item => item.id === id);
+  if (!b) return;
+  b.assignedTo = adminId;
+  saveBookings(bookingsData);
+  filterAndRender();
+  showToast(adminId ? `${id} assigned to ${window.GogoAccess.adminName(adminId)}` : `${id} is unassigned`);
+};
+
 // Delete Booking
 window.deleteBooking = function(id) {
+  if (!can("bookingsEdit")) return;
   if (confirm(`Are you sure you want to delete booking ${id}?`)) {
     bookingsData = bookingsData.filter(item => item.id !== id);
     saveBookings(bookingsData);
@@ -991,7 +849,7 @@ window.deleteBooking = function(id) {
 function filterAndRender() {
   const searchTerm = document.getElementById("searchInput")?.value.toLowerCase().trim() || "";
 
-  filteredBookings = bookingsData.filter(b => {
+  filteredBookings = visibleBookings().filter(b => {
     let matchesStatus = true;
     if (currentFilterStatus === "confirmed") matchesStatus = b.status === "Confirmed";
     else if (currentFilterStatus === "completed") matchesStatus = b.status === "Completed";
@@ -1106,7 +964,7 @@ function setupEventListeners() {
     const q = window.GogoPricing.quote(Math.max(1, campers));
     totalEl.textContent = isCustom && campers < 5
       ? "Enter 5 or more campers"
-      : `${formatINR(q.subtotal)} + ${formatINR(q.gst)} GST = ${formatINR(q.total)}${isCustom ? ` (${campers} × ${formatINR(q.rate)})` : ""}`;
+      : `${formatINR(q.total)} ${GST_NOTE}${isCustom ? ` (${campers} × ${formatINR(q.rate)})` : ""}`;
   }
   if (pkgSelect) pkgSelect.addEventListener("change", () => syncAddBookingForm());
   if (qtyInput) {
@@ -1152,7 +1010,7 @@ function setupEventListeners() {
         food: document.getElementById("newCamperFood")?.value || "Veg",
         kidsUnder4: Math.max(0, Math.min(10, parseInt(document.getElementById("newCamperKids")?.value || "0", 10) || 0)),
         addons: [],
-        camperSubtotal: window.GogoPricing.quote(campers).subtotal,
+        camperSubtotal: window.GogoPricing.quote(campers).taxable,
         addonsSubtotal: 0,
         ratePerPerson: window.GogoPricing.quote(campers).rate,
         gstRate: window.GogoPricing.quote(campers).gstPct,
@@ -1160,6 +1018,7 @@ function setupEventListeners() {
         grandTotal: window.GogoPricing.quote(campers).total,
         paymentMethod: paymentMethod,
         status: "Confirmed",
+        assignedTo: window.GogoAccess.isMain() ? "" : window.GogoAccess.current().id,
         date: new Date().toISOString().split("T")[0],
         tripDate: "2026-10-05"
       };
@@ -1183,6 +1042,8 @@ function setupEventListeners() {
 
 // Export Bookings to CSV file download
 function exportBookingsCSV() {
+  if (!can("revenue")) return;
+  const bookingsData = visibleBookings();
   if (bookingsData.length === 0) {
     showToast("No data to export");
     return;

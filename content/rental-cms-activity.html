@@ -1,0 +1,37 @@
+<!-- Admin page: rental/cms/activity.html -->
+<script src="../../tablet-zoom.js?v=3"></script>
+<script src="access.js?v=4" data-page="activity"></script>
+<script src="activity.js?v=2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Same navbar as the website; access.js fills in the pages and the user menu -->
+  <header class="gg-sitenav gg-sitenav--solid ad-nav">
+    <div class="gg-sitenav__bar">
+      <a id="adminLogo" href="./" class="gg-sitenav__logo" aria-label="GOGOCamping admin"><b>GOGO</b><span>Camping</span></a>
+      <div class="gg-sitenav__right">
+        <nav id="adminNav" class="gg-sitenav__links" aria-label="Admin pages"></nav>
+        <div id="adminUser" class="ad-nav__user"></div>
+        <button type="button" id="adminMenuBtn" class="gg-sitenav__menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="adminMenu"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+    <div id="adminMenu" class="gg-sitenav__menu" hidden></div>
+  </header>
+
+  <main class="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+    <div>
+      <h1 class="text-2xl font-extrabold text-gray-900">Activity</h1>
+      <p class="text-sm text-gray-500">Every change and note from the other two admins, newest first.</p>
+    </div>
+    <div id="whoFilters" role="group" aria-label="Admin" class="flex flex-wrap gap-2"></div>
+    <section class="bg-white rounded-2xl border border-gray-200 shadow-2xs">
+      <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-gray-100">
+        <div id="areaFilters" role="group" aria-label="Kind of change" class="flex flex-wrap gap-1.5"></div>
+        <input type="search" id="activitySearch" aria-label="Search activity" placeholder="Search name or note" class="lg:w-52 px-3.5 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#164e3f]">
+      </div>
+      <div id="activityList" class="pb-2"></div>
+      <div class="p-4 text-center"><button type="button" id="moreBtn" class="hidden px-4 py-2.5 rounded-xl border border-gray-300 hover:bg-gray-50 text-xs font-bold text-gray-700">Show more</button></div>
+    </section>
+  </main>
+
+  <script src="activity-page.js?v=1"></script>

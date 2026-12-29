@@ -1,0 +1,47 @@
+/* Admin navbar: the website navbar (site-nav.css) with the admin's pages and a user menu.
+   The links and the user menu are filled in by public/rental/cms/access.js */
+.ad-nav { z-index: 40; }
+.ad-nav .gg-sitenav__bar { max-width: 1440px; min-height: 4.25rem; padding: 0.75rem 1rem; gap: 1rem; }
+.ad-nav .gg-sitenav__right { gap: 1.75rem; }
+.ad-nav .gg-sitenav__links { gap: 1.75rem; font-size: 0.875rem; line-height: 1.25rem; }
+.ad-nav .gg-sitenav__links a { position: relative; display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.625rem 0; white-space: nowrap; }
+.ad-nav .gg-sitenav__links a[aria-current="page"] { font-weight: 700; }
+.ad-nav .gg-sitenav__links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.25rem; height: 2px; border-radius: 2px; background: #e9b949; }
+.ad-nav a:focus-visible, .ad-nav button:focus-visible { outline: 2px solid #e9b949; outline-offset: 3px; border-radius: 6px; }
+
+.ad-nav__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.125rem; height: 1.125rem; padding: 0 0.3rem; border-radius: 9999px; background: #c2410c; color: #fff; font-size: 0.6875rem; line-height: 1; font-weight: 800; }
+.ad-nav__badge[hidden] { display: none; }
+
+/* User button and its menu */
+.ad-nav__user { position: relative; }
+.ad-nav .ad-nav__user-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.75rem 0.3rem 0.3rem; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+.ad-nav .ad-nav__user-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.ad-nav .ad-nav__user-btn:focus-visible { border-radius: 9999px; }
+.ad-nav .ad-nav__user-btn > span:nth-child(2) { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-nav .ad-nav__user-btn svg { width: 1rem; height: 1rem; transition: transform 0.15s ease; }
+.ad-nav .ad-nav__user-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ad-nav__avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2rem; height: 2rem; border-radius: 9999px; background: #f8f4ea; color: #173d2b; font-size: 0.875rem; font-weight: 800; }
+.ad-nav__drop { position: absolute; right: 0; top: calc(100% + 0.625rem); width: 14rem; padding: 0.375rem; border-radius: 1rem; background: #fff; color: #1f2937; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22); }
+.ad-nav__drop[hidden] { display: none; }
+.ad-nav__who { padding: 0.625rem 0.75rem; margin-bottom: 0.375rem; border-bottom: 1px solid #eee7d8; font-size: 0.875rem; font-weight: 700; overflow-wrap: anywhere; }
+.ad-nav__who small { display: block; font-size: 0.75rem; font-weight: 500; color: #6b7280; }
+.ad-nav .ad-nav__drop a, .ad-nav .ad-nav__drop button { display: flex; align-items: center; gap: 0.625rem; width: 100%; padding: 0.625rem 0.75rem; border: 0; border-radius: 0.625rem; background: none; color: inherit; font-size: 0.875rem; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+.ad-nav .ad-nav__drop a:hover, .ad-nav .ad-nav__drop button:hover { background: #f5f0e3; }
+.ad-nav__drop svg { width: 1rem; height: 1rem; color: #173d2b; }
+
+/* Phones and tablets: everything moves into the ☰ menu */
+.ad-nav .gg-sitenav__menu-btn { position: relative; }
+.ad-nav .gg-sitenav__menu-btn .ad-nav__badge { position: absolute; top: -0.3rem; right: -0.3rem; }
+.ad-nav .gg-sitenav__menu { max-height: calc(100vh - 4.25rem); overflow-y: auto; padding-left: 1rem; padding-right: 1rem; }
+.ad-nav .gg-sitenav__menu a, .ad-nav .gg-sitenav__menu button { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.85rem 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: none; color: #e7e5e4; font-size: 1rem; font-weight: 500; text-align: left; cursor: pointer; }
+.ad-nav .gg-sitenav__menu a[aria-current="page"] { color: #fff; font-weight: 700; }
+.ad-nav__menu-user { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0 0.5rem; color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+.ad-nav__menu-user small { display: block; font-size: 0.8125rem; font-weight: 500; color: #d6d3d1; }
+.ad-nav .gg-sitenav__menu > :last-child { border-bottom: 0; }
+@media (max-width: 1023px) {
+  .ad-nav .gg-sitenav__links, .ad-nav .ad-nav__user { display: none; }
+  .ad-nav .gg-sitenav__menu-btn { display: inline-flex !important; }
+  .ad-nav .gg-sitenav__menu:not([hidden]) { display: flex !important; }
+}
+@media (min-width: 640px) { .ad-nav .gg-sitenav__bar, .ad-nav .gg-sitenav__menu { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1024px) { .ad-nav .gg-sitenav__bar { padding-left: 2rem; padding-right: 2rem; } }
